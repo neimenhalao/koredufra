@@ -1,0 +1,10 @@
+{
+  "name": "Kor e du frå? – daglig dialektspill",
+  "short_name": "Kor e du frå?",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef2f1",
+  "theme_color": "#0f4c5c",
+  "lang": "nb",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

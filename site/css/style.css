@@ -1,0 +1,184 @@
+:root {
+  --bunn: #eef2f1; --kort: #ffffff; --blekk: #17262b; --dempet: #5b6b70; --linje: #d5dfdd;
+  --fjord: #0f4c5c; --fjord-2: #16687c; --sol: #ffc23d; --sol-blekk: #3b2a00; --korall: #e4572e;
+  --hav: #d9e9ec; --land: #f6f3ea; --landlinje: #a9b8b4; --nabo: #e6e9e6; --gjett: #1f6fd1; --ok: #2f8a4f;
+  --rund: 18px;
+  --sans: 'Avenir Next', 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bunn: #0d1719; --kort: #152226; --blekk: #e6efed; --dempet: #9db0b1; --linje: #2a3c40;
+    --fjord: #5fb6c8; --fjord-2: #7cc8d8; --sol: #ffc23d; --sol-blekk: #2a1d00; --korall: #ff7a52;
+    --hav: #10262c; --land: #1f2d2f; --landlinje: #4b6064; --nabo: #172123; --gjett: #6fb0ff; --ok: #6fcf8f;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bunn); color: var(--blekk); font: 16px/1.55 var(--sans); }
+a { color: var(--fjord-2); }
+h1, h2, h3 { line-height: 1.2; font-weight: 750; letter-spacing: -.01em; }
+.liten { font-size: .9rem; color: var(--dempet); }
+
+/* topp */
+.topp { background: var(--fjord); color: #fff; }
+@media (prefers-color-scheme: dark) { .topp { background: #0a3a46; } }
+.topp .indre { max-width: 1180px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 14px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 1.3rem; letter-spacing: -.02em; white-space: nowrap; }
+.logo svg { width: 34px; height: 34px; flex: none; }
+.topp nav { margin-left: auto; display: flex; gap: 4px; }
+.topp nav a { color: #d8eef2; text-decoration: none; padding: 8px 10px; border-radius: 10px; font-size: .95rem; }
+.topp nav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+@media (max-width: 520px) { .logo span { font-size: 1.1rem; } .topp nav a { padding: 8px 7px; font-size: .9rem; } .topp .indre { gap: 6px; } }
+
+main { max-width: 1180px; margin: 0 auto; padding: 14px 16px 24px; }
+.kort { background: var(--kort); border: 1px solid var(--linje); border-radius: var(--rund); padding: 16px; }
+
+/* spillhode */
+.spillhode { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.spillhode h1 { font-size: 1.15rem; margin: 0; }
+.spillhode .dato { color: var(--dempet); }
+.spillhode .poeng { margin-left: auto; font-variant-numeric: tabular-nums; }
+.merke { background: var(--korall); color: #fff; border-radius: 99px; padding: 1px 9px; font-size: .8rem; }
+.prikker { display: flex; gap: 6px; margin: 0 0 12px; }
+.prikk { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--kort); border: 1px solid var(--linje); font-weight: 700; font-size: .9rem; color: var(--dempet); }
+.prikk.na { border: 2px solid var(--fjord); color: var(--blekk); }
+.prikk.ferdig { background: transparent; border-color: transparent; font-size: 1.2rem; }
+
+/* spillflate */
+.spillflate { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 14px; align-items: start; }
+@media (max-width: 820px) { .spillflate { grid-template-columns: 1fr; } }
+.venstre { display: grid; gap: 12px; }
+.lyd { display: flex; align-items: center; gap: 16px; }
+.spillerknapp { --p: 0; position: relative; width: 92px; height: 92px; flex: none; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: conic-gradient(var(--sol) calc(var(--p) * 360deg), color-mix(in srgb, var(--sol) 25%, transparent) 0); display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.spillerknapp::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: var(--fjord); transition: transform .15s; }
+.spillerknapp:active::before { transform: scale(.94); }
+.spillerknapp svg { position: relative; width: 34px; height: 34px; fill: #fff; }
+.spillerknapp .pause { display: none; }
+.spiller .spillerknapp .pause { display: block; }
+.spiller .spillerknapp .play { display: none; }
+.spillerknapp:focus-visible { outline: 3px solid var(--gjett); outline-offset: 3px; }
+#spiller:not(.spiller):not(.hort) .spillerknapp { animation: puls 2s ease-in-out infinite; }
+@keyframes puls { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--sol) 30%, transparent); } }
+@media (prefers-reduced-motion: reduce) { #spiller .spillerknapp { animation: none !important; } }
+.boelger { display: flex; gap: 3px; align-items: center; height: 34px; }
+.boelger i { width: 4px; border-radius: 2px; background: var(--fjord-2); height: 30%; opacity: .45; }
+.spiller .boelger i { animation: boelge 1s ease-in-out infinite; opacity: 1; }
+.boelger i:nth-child(2n) { animation-delay: -.3s; } .boelger i:nth-child(3n) { animation-delay: -.6s; } .boelger i:nth-child(5n) { animation-delay: -.8s; }
+@keyframes boelge { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+.lydtekst b { display: block; font-size: 1.05rem; }
+.lydtekst span { color: var(--dempet); font-size: .92rem; }
+
+.kartboks { position: relative; padding: 0; overflow: hidden; }
+#kart { height: min(68vh, 720px); min-height: 380px; background: var(--hav); touch-action: none; }
+@media (max-width: 820px) { #kart { height: 62vh; min-height: 340px; } }
+svg.kart { width: 100%; height: 100%; display: block; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.kart .nabo { fill: var(--nabo); stroke: none; }
+.kart .fylke { fill: var(--land); stroke: var(--landlinje); stroke-linejoin: round; }
+.kart .by { fill: var(--dempet); }
+.kart .bynavn { fill: var(--dempet); font-family: var(--sans); pointer-events: none; }
+.kart .gjett { fill: var(--gjett); stroke: #fff; stroke-width: calc(2px * var(--s, 1)); }
+.kart .fasit { fill: var(--korall); stroke: #fff; stroke-width: calc(2px * var(--s, 1)); }
+.kart .avstand { stroke: var(--blekk); fill: none; opacity: .6; }
+.kart .fasitnavn { fill: var(--blekk); stroke: var(--kort); paint-order: stroke; font-weight: 700; text-anchor: middle; font-family: var(--sans); pointer-events: none; }
+.kartknapper { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; }
+.kartknapper button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--linje); background: var(--kort); color: var(--blekk); font-size: 1.25rem; cursor: pointer; }
+.kartinfo { position: absolute; left: 10px; top: 10px; max-width: calc(100% - 80px); background: color-mix(in srgb, var(--kort) 88%, transparent); padding: 4px 10px; border-radius: 99px; font-size: .85rem; color: var(--dempet); pointer-events: none; }
+
+button { font: inherit; }
+.knapp, #gjett, #neste { display: inline-block; border-radius: 14px; border: 1px solid var(--linje); background: var(--kort); color: var(--blekk); padding: 12px 18px; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 48px; }
+.knapp.hoved, #gjett, #neste { background: var(--sol); color: var(--sol-blekk); border-color: transparent; }
+#gjett { width: 100%; font-size: 1.05rem; }
+#gjett:disabled { background: var(--kort); color: var(--dempet); border: 1px dashed var(--landlinje); cursor: default; font-weight: 600; }
+#neste { width: 100%; }
+@media (max-width: 820px) {
+  .handling { position: sticky; bottom: 0; padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bunn) 30%); z-index: 5; }
+}
+.fasitkort .treff { margin: 0; font-weight: 700; color: var(--ok); }
+.fasitkort h2 { margin: 4px 0; font-size: 1.5rem; }
+.fasitkort h2 small { display: block; font-size: .95rem; color: var(--dempet); font-weight: 600; }
+.fasitkort .tall { margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+.sagt { border-top: 1px solid var(--linje); padding-top: 8px; margin-bottom: 8px; }
+.sagt summary { cursor: pointer; font-weight: 650; padding: 6px 0; }
+.sagt p { margin: 6px 0; }
+[data-fase="ferdig"] .venstre > :not(#sammendrag) { display: none; }
+[data-fase="fasit"] .lydkort .lydtekst span::after { content: ''; }
+
+/* resultat */
+#sammendrag { display: grid; gap: 12px; }
+.resultat .overtittel { margin: 0; color: var(--dempet); font-weight: 650; }
+.resultat .stor { font-size: 2.4rem; font-weight: 800; margin: 0; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.resultat .stor small { font-size: 1rem; color: var(--dempet); font-weight: 600; }
+.deletekst { background: var(--bunn); border-radius: 12px; padding: 10px 12px; white-space: pre-wrap; font: .95rem/1.45 var(--sans); margin: 12px 0; }
+.kopiert { color: var(--ok); font-weight: 650; }
+.fasitliste { list-style: none; margin: 0; padding: 0; }
+.fasitliste li { display: grid; grid-template-columns: 26px 1fr auto 44px; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--linje); }
+.fasitliste li:first-child { border-top: 0; }
+.fasitliste .nr { width: 24px; height: 24px; border-radius: 50%; background: var(--korall); color: #fff; display: grid; place-items: center; font-size: .8rem; font-weight: 700; }
+.fasitliste .hvor a { display: block; font-size: .88rem; }
+.fasitliste .res { font-size: .88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lytt { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--fjord); color: #fff; cursor: pointer; }
+.kryss { background: color-mix(in srgb, var(--sol) 14%, var(--kort)); }
+.kryss p { margin: 0; }
+.melding { max-width: 560px; }
+
+/* tekstsider */
+.tekst { max-width: 760px; }
+.tekst h1 { font-size: 2rem; margin: 8px 0 6px; }
+.ingress { font-size: 1.15rem; color: var(--dempet); }
+.slik { margin-top: 28px; }
+.cta { background: var(--fjord); color: #fff; border-radius: var(--rund); padding: 18px; margin: 24px 0; }
+.cta b { font-size: 1.15rem; }
+.cta p { margin: 6px 0 12px; color: #d8eef2; }
+.kjennetegn li { margin: 8px 0; }
+.kjennetegn a, .kilder a { font-size: .8rem; color: var(--dempet); }
+.lydeksempel { display: flex; gap: 14px; align-items: center; margin: 14px 0; }
+.lydeksempel .spillerknapp { width: 64px; height: 64px; }
+.lydeksempel .spillerknapp svg { width: 24px; height: 24px; }
+.lydeksempel blockquote { margin: 0; font-style: italic; }
+.minikart { max-width: 340px; margin: 12px 0; }
+.minikart svg { width: 100%; height: auto; display: block; background: var(--hav); border-radius: 14px; }
+.minikart .fylke { fill: var(--land); stroke: var(--landlinje); stroke-width: 1.2; }
+.minikart .nabo { fill: var(--nabo); }
+.minikart .punkt { fill: var(--korall); stroke: #fff; stroke-width: 3; }
+.minikart .punkt.annet { fill: var(--landlinje); stroke: none; }
+.omradeliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; padding: 0; list-style: none; }
+.omradeliste a { display: block; background: var(--kort); border: 1px solid var(--linje); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: var(--blekk); font-weight: 650; }
+.omradeliste a small { display: block; color: var(--dempet); font-weight: 400; }
+.klippliste { list-style: none; padding: 0; }
+.klippliste li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--linje); }
+.dagsliste { list-style: none; padding: 0; }
+.dagsliste li { display: flex; gap: 10px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--linje); flex-wrap: wrap; }
+.dagsliste a { font-weight: 700; }
+.dagsliste .ok { color: var(--ok); margin-left: auto; font-size: .9rem; }
+
+.bunn { border-top: 1px solid var(--linje); margin-top: 32px; }
+.bunn .indre { max-width: 1180px; margin: 0 auto; padding: 16px; font-size: .88rem; color: var(--dempet); }
+.lydeksempel.spiller .spillerknapp .pause, li.spiller .spillerknapp .pause { display: block; }
+.lydeksempel.spiller .spillerknapp .play, li.spiller .spillerknapp .play { display: none; }
+.klippliste .spillerknapp { width: 44px; height: 44px; }
+.klippliste .spillerknapp::before { inset: 4px; }
+.klippliste .spillerknapp svg { width: 18px; height: 18px; }
+[hidden] { display: none !important; }
+[data-fase="fasit"] .byer text, [data-fase="ferdig"] .byer text { display: none; }
+[data-fase="ferdig"] .kartinfo, [data-fase="fasit"] .kartinfo { display: none; }
+@media (max-width: 820px) {
+  main { padding-top: 10px; }
+  .spillhode { margin-bottom: 4px; }
+  .spillhode h1 { font-size: 1.05rem; }
+  .prikker { margin-bottom: 8px; }
+  .prikk { width: 30px; height: 30px; font-size: .85rem; }
+  .spillflate { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+  .venstre { display: contents; }
+  #spiller { order: 1; padding: 10px 12px; }
+  .spillflate > div:last-child { order: 2; }
+  #fasit { order: 3; }
+  #sammendrag { order: 0; }
+  #spiller .spillerknapp { width: 64px; height: 64px; }
+  #spiller .spillerknapp::before { inset: 5px; }
+  #spiller .spillerknapp svg { width: 26px; height: 26px; }
+  .lydtekst b { font-size: 1rem; }
+  .boelger { height: 22px; }
+  #kart { height: calc(100svh - 390px); min-height: 300px; max-height: 640px; }
+}

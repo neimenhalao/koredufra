@@ -1,0 +1,384 @@
+{
+  "finnmark": {
+    "hoved": "Nordnorsk – finnmarksmål, med tydelig skille mellom kysten og indre Finnmark",
+    "ingress": "Dialektene i Finnmark hører til nordnorsk, men det er stor forskjell på målet langs kysten og i indre strøk. Norsk har her lenge levd side om side med samisk og kvensk, og det har satt spor i uttalen.",
+    "kjennetegn": [
+      { "tekst": "Nektingsordet er «ikke» i Finnmark, ikke «ikkje» som i mye av resten av Nord-Norge.", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Finnmark" },
+      { "tekst": "Langs kysten heter det «æ» og «mæ» for jeg og meg, og «dæm» for de er vanlig i hele Finnmark.", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Finnmark" },
+      { "tekst": "I mye av Finnmark skiller man ikke mellom de to tonelagene, slik at ord som «bønder» og «bønner» kan høres like ut.", "kilde": "https://snl.no/nordnorsk" },
+      { "tekst": "Palatalisering av konsonanter er vanlig i fjordstrøkene i Vest-Finnmark, men det er lite av den i indre Finnmark (blant annet Karasjok, Porsanger og Tana) og rundt Varangerfjorden.", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Finnmark" },
+      { "tekst": "Kystmålene senker ofte korte vokaler: «fesk», «mett», «sønge», «trøkke».", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Finnmark" },
+      { "tekst": "p, t og k kan uttales uten pust etter seg. Kilden regner dette som påvirkning fra samisk og finsk.", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Finnmark" }
+    ],
+    "variasjon": "Hovedskillet går mellom kystmålet og østfinnmarksmålet på den ene siden og målet i indre Finnmark på den andre, og bygder som Kiby og Ekkerøy ved Vadsø skiller seg ut med «ikkje».",
+    "kilder": [
+      "https://snl.no/dialekter_og_spr%C3%A5k_i_Finnmark",
+      "https://snl.no/nordnorsk"
+    ]
+  },
+  "troms": {
+    "hoved": "Nordnorsk – tromsmål, med østnorske innslag i indre Troms",
+    "ingress": "Dialektene i Troms er nordnorske og har mye til felles med Finnmark og Nordland. Tromsø bymål skiller seg lite fra bygdene rundt byen.",
+    "kjennetegn": [
+      { "tekst": "Palatalisering av konsonanter er vanlig i hele Troms: «mannj», «ballj», «reddj», «kvittj».", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Troms" },
+      { "tekst": "I det meste av Troms sier man «ikkje», mens Nord-Troms har «ikke».", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Troms" },
+      { "tekst": "Mange steder heter det «e(g)» og «me(g)» for jeg og meg, og «dæm» for de.", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Troms" },
+      { "tekst": "I Tromsø heter pronomenene «æ», «mæ», «dæ» og «sæ».", "kilde": "https://snl.no/Troms%C3%B8_bym%C3%A5l" },
+      { "tekst": "Svake verb mister r-en i presens: «æ kjøpe», «æ tænke».", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Troms" },
+      { "tekst": "Fra Lyngen og nordover skiller man ikke mellom de to tonelagene.", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Troms" }
+    ],
+    "variasjon": "Nord-Troms (blant annet Kvænangen, Nordreisa, Skjervøy, Kåfjord og Lyngen) har e-mål og «ikke», Harstad har e/a-mål («å kjøpe seg ei kåfta»), og samisk står fortsatt sterkt i blant annet Kåfjord.",
+    "kilder": [
+      "https://snl.no/dialekter_og_spr%C3%A5k_i_Troms",
+      "https://snl.no/Troms%C3%B8_bym%C3%A5l",
+      "https://snl.no/nordnorsk"
+    ]
+  },
+  "ofoten-vesteralen-lofoten": {
+    "hoved": "Nordnorsk – nordlandsk",
+    "ingress": "Dialektene i Ofoten, Vesterålen og Lofoten hører til nordlandsk, en del av nordnorsk. Midt i Lofoten og sør i Vesterålen faller endevokalen ofte bort, mens dette er sjeldnere i Ofoten og nord i Vesterålen.",
+    "kjennetegn": [
+      { "tekst": "Apokope (endevokalen faller bort) i infinitiv og svake hunkjønnsord: «å kast», «ei vis». Dette er sterkest midt i Lofoten og sør i Vesterålen.", "kilde": "https://snl.no/dialekter_i_Nordland" },
+      { "tekst": "I Ofoten og Vesterålen er apokopen svakere: svake hunkjønnsord beholder ofte -a («ei visa»), mens infinitiv kan ende på -e. Dette kalles e/a-mål.", "kilde": "https://snl.no/dialekter_i_Nordland" },
+      { "tekst": "Ordet for «jeg» varierer: «eg» midt i Lofoten, «æ» i Svolvær og «e» på Værøy og Røst.", "kilde": "https://snl.no/dialekter_i_Nordland" },
+      { "tekst": "Der endevokalen faller bort, finnes en egen tone (sirkumfleks) som skiller korte ord, som «ei sol» og «å sôl».", "kilde": "https://snl.no/dialekter_i_Nordland" },
+      { "tekst": "Palatalisering av konsonanter («å finnje», «kvittj») har tradisjonelt vært vanlig i hele Nordland.", "kilde": "https://snl.no/dialekter_i_Nordland" },
+      { "tekst": "Ubestemt flertall har ofte mistet -r: «fleir båta».", "kilde": "https://snl.no/dialekter_i_Nordland" }
+    ],
+    "variasjon": "Apokopen er sterkest midt i Lofoten og sør i Vesterålen og svakere i Ofoten og nord i Vesterålen, og også ordene for «jeg» og «dere» («dåkk» eller «dåkker») skifter fra sted til sted.",
+    "kilder": [
+      "https://snl.no/dialekter_i_Nordland",
+      "https://snl.no/nordnorsk"
+    ]
+  },
+  "salten": {
+    "hoved": "Nordnorsk – nordlandsk",
+    "ingress": "Salten er kjerneområdet for apokope i Nord-Norge, det vil si at mange ord mister endevokalen. Bodø bymål har mye felles med bygdene rundt, men har også egne trekk.",
+    "kjennetegn": [
+      { "tekst": "Sterk apokope: «å kast», «ei vis», og i Salten også «ein han» (hane) og «eit stykkj» (stykke).", "kilde": "https://snl.no/dialekter_i_Nordland" },
+      { "tekst": "Bygdene i Salten har «e», «me», «de» for jeg, meg, deg, mens Bodø har «æ», «mæ», «dæ».", "kilde": "https://snl.no/Bod%C3%B8_bym%C3%A5l" },
+      { "tekst": "I Bodø sier mange «nu» og «ikke», der bygdene ellers i Salten har «no» og «ikkje».", "kilde": "https://snl.no/Bod%C3%B8_bym%C3%A5l" },
+      { "tekst": "Palatalisering av konsonanter hører med i bodømålet: «mannj», «reddj».", "kilde": "https://snl.no/Bod%C3%B8_bym%C3%A5l" },
+      { "tekst": "Tjukk l bare i noen ord: kilden nevner «bLo(d)» med tjukk l, men «gar» (gard) uten.", "kilde": "https://snl.no/nordnorsk" },
+      { "tekst": "Der infinitiven har mistet endevokalen, brukes ofte en egen tone (sirkumfleks).", "kilde": "https://snl.no/Bod%C3%B8_bym%C3%A5l" }
+    ],
+    "variasjon": "Apokopen er mindre levende i Bodø enn ellers i Salten og er på retur i byen, der det også kommer inn flere former fra bokmål og andre bymål.",
+    "kilder": [
+      "https://snl.no/dialekter_i_Nordland",
+      "https://snl.no/Bod%C3%B8_bym%C3%A5l",
+      "https://snl.no/nordnorsk"
+    ]
+  },
+  "helgeland": {
+    "hoved": "Nordnorsk – helgelandsk, med enkelte trøndertrekk i sør",
+    "ingress": "Helgelandsdialektene er nordnorske, men har flere fellestrekk med trøndersk enn resten av Nord-Norge. Det er mye variasjon mellom kyst og innland og mellom nord og sør.",
+    "kjennetegn": [
+      { "tekst": "Tjukk l finnes over hele Helgeland, for eksempel i «bLo», «soL» og «gaL».", "kilde": "https://snl.no/nordnorsk" },
+      { "tekst": "Mange steder (blant annet Vefsn, Vega, Herøy og Lurøy) ender infinitiv og svake hunkjønnsord på -æ: «å vedæ», «ei visæ».", "kilde": "https://snl.no/dialekter_i_Nordland" },
+      { "tekst": "Rester av kløyvd infinitiv som i trøndersk: i blant annet Rana, Grane og Brønnøy heter det «å lesa», men «å kast».", "kilde": "https://snl.no/nordnorsk" },
+      { "tekst": "Ubestemt flertall beholder ofte -r, ulikt resten av Nord-Norge: «fleir jentår», «fleir flaskår».", "kilde": "https://snl.no/nordnorsk" },
+      { "tekst": "Ordet for «jeg» er «eg» i Rana, men «e» i distriktene sør for Rana.", "kilde": "https://snl.no/dialekter_i_Nordland" },
+      { "tekst": "I Brønnøy skiller man ikke mellom de to tonelagene, så «bønder» og «bønner» høres like ut.", "kilde": "https://snl.no/dialekter_i_Nordland" }
+    ],
+    "variasjon": "Formene varierer mye mellom Rana, Vefsn og Brønnøy, og Vefsn har tradisjonelt hatt bløte konsonanter (p, t, k blir b, d, g), noe som nå er på retur.",
+    "kilder": [
+      "https://snl.no/dialekter_i_Nordland",
+      "https://snl.no/nordnorsk"
+    ]
+  },
+  "trondheim": {
+    "hoved": "Trøndersk – bymål som står nærmest uttrøndersk",
+    "ingress": "Trondheimsdialekten er et trøndersk bymål med enklere grammatikk og lydsystem enn bygdemålene rundt. Mange former er hentet fra Fosen-målet.",
+    "kjennetegn": [
+      { "tekst": "Pronomen: «æ – mæ», «du – dæ», «hannj», «hu», «vi – åss», «dåkker», «dæmm».", "kilde": "https://snl.no/Trondheim_bym%C3%A5l" },
+      { "tekst": "Noen infinitiver ender på vokal («å værra», «å kåmma»), mens andre har mistet endevokalen («å kast», «å kjøp»).", "kilde": "https://snl.no/Trondheim_bym%C3%A5l" },
+      { "tekst": "Palatalisering kommer bare fram i den trykksterke første stavelsen, ikke i endingene slik som i bygdene innenfor.", "kilde": "https://snl.no/Trondheim_bym%C3%A5l" },
+      { "tekst": "Lågtone: tonen starter lavt og stiger mot slutten av ordet, som på Østlandet.", "kilde": "https://snl.no/Trondheim_bym%C3%A5l" },
+      { "tekst": "Sterke verb har korte presensformer: «hannj kjæmm», «søv», «græv».", "kilde": "https://snl.no/Trondheim_bym%C3%A5l" },
+      { "tekst": "Dativ er borte i bymålet, i motsetning til i mange bygder rundt.", "kilde": "https://snl.no/Trondheim_bym%C3%A5l" }
+    ],
+    "variasjon": "Bymålet er i endring: apokopen sprer seg til former som «å værr» og «å vett», og unge bruker det folkelige trondheimsmålet mer, mens «fintrøndersk» har tapt prestisje.",
+    "kilder": [
+      "https://snl.no/Trondheim_bym%C3%A5l",
+      "https://snl.no/tr%C3%B8ndersk"
+    ]
+  },
+  "trondelag": {
+    "hoved": "Trøndersk – inntrøndersk og uttrøndersk",
+    "ingress": "Trøndersk kjennetegnes blant annet av at mange ord mister endevokalen, av palatalisering og av tjukk l. Det går et skille mellom uttrøndersk ytterst, som på Fosen og i ytre Namdalen, og inntrøndersk lenger inne.",
+    "kjennetegn": [
+      { "tekst": "Apokope: endevokalen faller bort i mange ord, som «å kast», «å kjøp», «ei vis», «ei kist».", "kilde": "https://snl.no/tr%C3%B8ndersk" },
+      { "tekst": "Jamning: i ord som «være» blir vokalene like eller nesten like, som «å vårrå» inne i Trøndelag og «værra» og «ei vækka» lenger ut.", "kilde": "https://snl.no/tr%C3%B8ndersk" },
+      { "tekst": "Palatalisering av lange konsonanter: «mannj», «vinnj», «hånnj» (horn).", "kilde": "https://snl.no/dialekter_i_S%C3%B8r-Tr%C3%B8ndelag" },
+      { "tekst": "Tjukk l, i tidligere Nord-Trøndelag i ord som «stoL», «æLv», «guL» og «boL» (bord).", "kilde": "https://snl.no/dialekter_i_Nord-Tr%C3%B8ndelag" },
+      { "tekst": "Ordet for «jeg» er «æ(g)» i store deler av området, men «eig» i indre Namdalen og «i» i Lierne og Snåsa.", "kilde": "https://snl.no/dialekter_i_Nord-Tr%C3%B8ndelag" },
+      { "tekst": "Inntrøndersk har tradisjonelt dativ («hannj ga hæstom høy»), men den er på vei ut og fantes ikke på Fosen og i ytre Namdalen.", "kilde": "https://snl.no/tr%C3%B8ndersk" }
+    ],
+    "variasjon": "Det er tydelige forskjeller mellom kyst og innland og mellom sør og nord – Sør-Trøndelag har for eksempel palatalisering også i endinger («gutanj»), mens Nord-Trøndelag har «gutan» – og trondheimsmålet påvirker bygdene rundt.",
+    "kilder": [
+      "https://snl.no/tr%C3%B8ndersk",
+      "https://snl.no/dialekter_i_S%C3%B8r-Tr%C3%B8ndelag",
+      "https://snl.no/dialekter_i_Nord-Tr%C3%B8ndelag"
+    ]
+  },
+  "nordmore": {
+    "hoved": "Trøndersk – nordmørsk regnes som trøndersk, men har vestnorsk tonegang",
+    "ingress": "Nordmørsk ligner mye på trøndersk og regnes derfor som en trøndersk dialekt, selv om Nordmøre ligger i Møre og Romsdal. Kristiansund er det språklige sentrumet i regionen.",
+    "kjennetegn": [
+      { "tekst": "Vestnorsk tonegang: i ord som «soLa», «boka» og «døra» starter tonen høyt, ulikt resten av Trøndelag.", "kilde": "https://snl.no/dialekter_p%C3%A5_Nordm%C3%B8re" },
+      { "tekst": "Apokope i infinitiv og fortid, som i trøndersk: «kjøpt», «mått», «brenjt».", "kilde": "https://snl.no/dialekter_p%C3%A5_Nordm%C3%B8re" },
+      { "tekst": "Palatalisering av lange konsonanter: «hannj», «ballj», «villj», «reddj».", "kilde": "https://snl.no/dialekter_p%C3%A5_Nordm%C3%B8re" },
+      { "tekst": "Ikke tjukk l i ord som «bor» (bord) og «gar» (gard).", "kilde": "https://snl.no/dialekter_p%C3%A5_Nordm%C3%B8re" },
+      { "tekst": "Pronomen: «æ» eller «æg» for jeg, «vi» for vi, og både «ho» og «hu» for hun.", "kilde": "https://snl.no/dialekter_p%C3%A5_Nordm%C3%B8re" },
+      { "tekst": "Svake hunkjønnsord kan hete «ei vekku», «ei vøkku», «ei vækkå» eller «ei vokko».", "kilde": "https://snl.no/dialekter_p%C3%A5_Nordm%C3%B8re" }
+    ],
+    "variasjon": "Bygdemålene tar opp former fra Kristiansund, som «bækken» og «å tenke» for eldre «bækkjinj» og «å tenkje», og levende dativ brukes nå mest av eldre.",
+    "kilder": [
+      "https://snl.no/dialekter_p%C3%A5_Nordm%C3%B8re",
+      "https://snl.no/tr%C3%B8ndersk"
+    ]
+  },
+  "romsdal": {
+    "hoved": "Vestnorsk – nordvestlandsk e-mål",
+    "ingress": "Romsdalsk hører til de nordvestlandske e-målene, med infinitiv på -e. I motsetning til nabodialektene på Sunnmøre har romsdalsk tjukk l.",
+    "kjennetegn": [
+      { "tekst": "Infinitiv ender på -e.", "kilde": "https://snl.no/dialekter_i_Romsdal" },
+      { "tekst": "Romsdalsk har et eget ord for «jeg»: «i».", "kilde": "https://snl.no/dialekter_i_Romsdal" },
+      { "tekst": "Tjukk l i ord med gammel l: «soL» og «bLo» (blod), men «gar» (gard) og «har» (hard).", "kilde": "https://snl.no/dialekter_i_Romsdal" },
+      { "tekst": "ld er blitt til palatal llj: «kvellj», «sillj», «hallje» (kveld, sild, halde).", "kilde": "https://snl.no/dialekter_i_Romsdal" },
+      { "tekst": "Diftongene ei og øy blir ofte til æ og ø foran konsonant: «sæn», «kjøre», «ræste» (sein, køyre, reiste).", "kilde": "https://snl.no/dialekter_i_Romsdal" },
+      { "tekst": "Levende dativbruk, og flertallsordet for «vi» er «me».", "kilde": "https://snl.no/dialekter_i_Romsdal" }
+    ],
+    "variasjon": "Molde skiller seg ut ved å bruke «vi» der resten av Romsdal har «me», og det er forskjeller nord og sør for Romsdalsfjorden, for eksempel «strannj» nord for fjorden.",
+    "kilder": [
+      "https://snl.no/dialekter_i_Romsdal",
+      "https://snl.no/vestlandsk"
+    ]
+  },
+  "sunnmore": {
+    "hoved": "Vestnorsk – nordvestlandsk e-mål",
+    "ingress": "Sunnmørsmålet er vestnorsk med infinitiv på -e, mye palatalisering og tradisjonelt et svært rikt vokalsystem. Det har tradisjonelt ikke tjukk l, noe som skiller det fra romsdalsk.",
+    "kjennetegn": [
+      { "tekst": "Infinitiv og svake hunkjønnsord ender på -e: «å kome», «å lese», «ei vike», «ei vise».", "kilde": "https://snl.no/dialekter_p%C3%A5_Sunnm%C3%B8re" },
+      { "tekst": "Ordet for «jeg» har flere former etter hvor trykket ligger: «ej», «e», «ei», «ai» eller «i».", "kilde": "https://snl.no/dialekter_p%C3%A5_Sunnm%C3%B8re" },
+      { "tekst": "Palatalisering av lange konsonanter både i trykksterke og trykksvake stavelser: «ballj», «mannj», «mannjenj». Dette er delvis i ferd med å forsvinne hos unge.", "kilde": "https://snl.no/dialekter_p%C3%A5_Sunnm%C3%B8re" },
+      { "tekst": "Tradisjonelt ingen tjukk l og ingen retroflekser, men retroflekser i ord som «ferdig» og «surt» brer seg, særlig i Ålesund.", "kilde": "https://snl.no/dialekter_p%C3%A5_Sunnm%C3%B8re" },
+      { "tekst": "Levende dativ: «hannj sat på hesta».", "kilde": "https://snl.no/dialekter_p%C3%A5_Sunnm%C3%B8re" },
+      { "tekst": "Høgtone: i ord som «sola» starter tonen høyt og faller mot slutten av ordet.", "kilde": "https://snl.no/dialekter_p%C3%A5_Sunnm%C3%B8re" }
+    ],
+    "variasjon": "Det er forskjeller mellom Nordre og Søre Sunnmøre, for eksempel «køl» og «ømn» (kol, omn) i nord mot «kål» og «åmn» i sør, og «oss» eller «øss» for vi i nord mot «vi» i sør.",
+    "kilder": [
+      "https://snl.no/dialekter_p%C3%A5_Sunnm%C3%B8re",
+      "https://snl.no/vestlandsk"
+    ]
+  },
+  "nordfjord-sunnfjord": {
+    "hoved": "Vestnorsk – nordvestlandsk e-mål",
+    "ingress": "Dialektene i Nordfjord og Sunnfjord hører til de vestnorske e-målene, med infinitiv på -e. De har mange trekk felles med Sunnmøre og ytre Sogn.",
+    "kjennetegn": [
+      { "tekst": "Infinitiv på -e: «å fare», «å skrive».", "kilde": "https://snl.no/dialekter_i_Sogn_og_Fjordane" },
+      { "tekst": "Flertallsordet for «vi» er «vi» i Nordfjord og det meste av Sunnfjord.", "kilde": "https://snl.no/dialekter_i_Sogn_og_Fjordane" },
+      { "tekst": "Palatalisering av ll og nn: «hannj fannj allje bånnja på vållja».", "kilde": "https://snl.no/dialekter_i_Sogn_og_Fjordane" },
+      { "tekst": "Innskutt vokal i sterke hankjønnsord: «det va ein fin'e hest'e». Dette er på vei bort hos unge.", "kilde": "https://snl.no/dialekter_i_Sogn_og_Fjordane" },
+      { "tekst": "Bestemt flertall av intetkjønnsord har den særegne endingen -å: «allje eplå», «allje huså».", "kilde": "https://snl.no/dialekter_i_Sogn_og_Fjordane" },
+      { "tekst": "Nektingsordet er «ikkje», som ellers på Vestlandet.", "kilde": "https://snl.no/vestlandsk" }
+    ],
+    "variasjon": "Indre Nordfjord har egne diftonger («ai» for ei og «ei» for øy, som i «dai kjeire hei»), mens au blir forenklet i mange ord i Sunnfjord, som «dråm» og «håg».",
+    "kilder": [
+      "https://snl.no/dialekter_i_Sogn_og_Fjordane",
+      "https://snl.no/vestlandsk"
+    ]
+  },
+  "sogn": {
+    "hoved": "Vestnorsk – ytre Sogn har e-mål, Balestrand og bygdene innover har a-mål",
+    "ingress": "Sognemålene er vestnorske. Ytre Sogn har infinitiv på -e som Fjordane, mens Balestrand og bygdene innover har a-mål.",
+    "kjennetegn": [
+      { "tekst": "Fra Balestrand og innover ender infinitiv og svake hunkjønnsord på -a.", "kilde": "https://snl.no/dialekter_i_Sogn_og_Fjordane" },
+      { "tekst": "ll blir til dl i hele a-målsområdet i Sogn: «adle» (alle).", "kilde": "https://snl.no/dialekter_i_Sogn_og_Fjordane" },
+      { "tekst": "Lange vokaler, særlig å, blir til diftonger: «baot», «skaol», «pao», «frao».", "kilde": "https://snl.no/dialekter_i_Sogn_og_Fjordane" },
+      { "tekst": "ei og øy uttales «ai» og «åy»: «bait», «haim», «glåyma».", "kilde": "https://snl.no/dialekter_i_Sogn_og_Fjordane" },
+      { "tekst": "Flertallsordet for «vi» er «me» i indre og ytre Sogn og «mi» i midtre Sogn, og indre Sogn har «e» for eg.", "kilde": "https://snl.no/dialekter_i_Sogn_og_Fjordane" }
+    ],
+    "variasjon": "Det er tydelige forskjeller mellom ytre, midtre og indre Sogn, og blant unge i Sogndal bruker mange ikke lenger ao-lyden, og noen har gått over til infinitiv på -e.",
+    "kilder": [
+      "https://snl.no/dialekter_i_Sogn_og_Fjordane",
+      "https://snl.no/vestlandsk"
+    ]
+  },
+  "bergen": {
+    "hoved": "Vestnorsk – bymål som skiller seg sterkt fra bygdene rundt",
+    "ingress": "Bergensdialekten skiller seg sterkt fra de andre dialektene i Hordaland. Den har bare to grammatiske kjønn og mange ord og trekk fra kontakten med nedertysk i hansatiden.",
+    "kjennetegn": [
+      { "tekst": "Infinitiv på -æ: «å skrivæ», «å kåmmæ», mens bygdene rundt har -a.", "kilde": "https://snl.no/Bergen_bym%C3%A5l" },
+      { "tekst": "Bare to grammatiske kjønn: «solen», «jenten», der mange andre dialekter sier «sola», «jenta».", "kilde": "https://snl.no/Bergen_bym%C3%A5l" },
+      { "tekst": "Flertall ender som regel på -ar: «guttar», «jæntar», «bøndar».", "kilde": "https://snl.no/Bergen_bym%C3%A5l" },
+      { "tekst": "hv- er blitt til kv-: «kvit», «kværr».", "kilde": "https://snl.no/Bergen_bym%C3%A5l" },
+      { "tekst": "Ordet for «jeg» er «eg».", "kilde": "https://snl.no/Bergen_bym%C3%A5l" },
+      { "tekst": "Personnavn kan bøyes, noe få norske dialekter har.", "kilde": "https://snl.no/Bergen_bym%C3%A5l" }
+    ],
+    "variasjon": "Bymålet er i endring, og for eksempel er e-uttalen i ord som skrives med æ på vei ut blant unge.",
+    "kilder": [
+      "https://snl.no/Bergen_bym%C3%A5l",
+      "https://snl.no/dialekter_i_Hordaland"
+    ]
+  },
+  "hordaland": {
+    "hoved": "Vestnorsk – sørvestlandsk a-mål",
+    "ingress": "Hele Hordaland unntatt Bergen hører til det sørvestlandske a-målet, med infinitiv på -a. Mange steder uttales ll og rn som «dl» og «dn».",
+    "kjennetegn": [
+      { "tekst": "Infinitiv på -a: «å fara», «å kasta».", "kilde": "https://snl.no/dialekter_i_Hordaland" },
+      { "tekst": "I Nordhordland og Sunnhordland blir ll og rn til dl og dn: «adle», «vidle» (ville).", "kilde": "https://snl.no/dialekter_i_Hordaland" },
+      { "tekst": "Palatalisering i Nordhordland: «fjellj», «honnj», «å rennje».", "kilde": "https://snl.no/dialekter_i_Hordaland" },
+      { "tekst": "Palatalisering av k og g, som i «stakk – stakkjen», har tradisjonelt vært utbredt, men forsvinner hos unge.", "kilde": "https://snl.no/dialekter_i_Hordaland" },
+      { "tekst": "Ubestemt flertall har mange steder mistet -r, men Hardanger og søndre Sunnhordland beholder den: «gutar», «bilar».", "kilde": "https://snl.no/dialekter_i_Hordaland" },
+      { "tekst": "«eg» for jeg og «ikkje» som nektingsord, som ellers på Vestlandet.", "kilde": "https://snl.no/vestlandsk" }
+    ],
+    "variasjon": "Det er forskjeller mellom Nordhordland, Sunnhordland og Hardanger/Voss, og unge legger bort mange tradisjonelle trekk (for eksempel blir «kvedl» til «kvell»), samtidig som bergensk påvirker bygdene rundt byen.",
+    "kilder": [
+      "https://snl.no/dialekter_i_Hordaland",
+      "https://snl.no/vestlandsk"
+    ]
+  },
+  "haugalandet": {
+    "hoved": "Vestnorsk – sørvestlandsk a-mål",
+    "ingress": "Dialektene på Haugalandet og i Ryfylke hører til det sørvestlandske a-målet. Gjennom området går grensen mellom harde konsonanter i nord og bløte i sør.",
+    "kjennetegn": [
+      { "tekst": "Infinitiv på -a: «å kasta», «å rydda».", "kilde": "https://snl.no/dialekter_i_Rogaland" },
+      { "tekst": "I Haugesund bøyes hunkjønnsord slik: «ei jenta – jentå – flærre jentårr – alle jentene». Slike bymålsformer sprer seg til bygdene rundt.", "kilde": "https://snl.no/dialekter_i_Rogaland" },
+      { "tekst": "Nord i Ryfylke og nord på Haugalandet ender bestemt form av hunkjønnsord på -o: «solo», «viso».", "kilde": "https://snl.no/dialekter_i_Ryfylke" },
+      { "tekst": "ll og rn blir til dl og dn: «fjedl» (fjell), «adle» (alle), «bad'n» (barn).", "kilde": "https://snl.no/dialekter_p%C3%A5_Karm%C3%B8y" },
+      { "tekst": "Grensen for bløte konsonanter går over Karmøy: nord på øya heter det «bok – bokjå», sør på øya «bog – bogjå».", "kilde": "https://snl.no/dialekter_i_Rogaland" },
+      { "tekst": "Hjelmeland og nabobygdene har r-ending både i flertall og i presens: «eg kjenner ein som har to hestar».", "kilde": "https://snl.no/dialekter_i_Rogaland" }
+    ],
+    "variasjon": "Det er fortsatt tydelige forskjeller mellom de gamle kommunene på Karmøy og mellom indre og ytre Ryfylke, og skarre-r er i dag dominerende på hele Karmøy.",
+    "kilder": [
+      "https://snl.no/dialekter_i_Rogaland",
+      "https://snl.no/dialekter_i_Ryfylke",
+      "https://snl.no/dialekter_p%C3%A5_Karm%C3%B8y"
+    ]
+  },
+  "stavanger-jaeren": {
+    "hoved": "Vestnorsk – sørvestlandsk a-mål",
+    "ingress": "Folkemålet i Stavanger er et klart vestnorsk talemål med mye til felles med bygdene rundt. Jærmålet er kjent for den breie æ-lyden og flertallsformer uten -r.",
+    "kjennetegn": [
+      { "tekst": "Infinitiv på -a: «å vera», «å lesa», «å kasta», «å skriva».", "kilde": "https://snl.no/dialekter_p%C3%A5_J%C3%A6ren" },
+      { "tekst": "«eg» og «me» for jeg og vi.", "kilde": "https://snl.no/dialekter_p%C3%A5_J%C3%A6ren" },
+      { "tekst": "Skarre-r er gjennomført i det folkelige stavangermålet, og den gamle rulle-r-en på Jæren er borte.", "kilde": "https://snl.no/Stavanger_bym%C3%A5l" },
+      { "tekst": "Tradisjonelt bløte konsonanter: «å bida» og «å veda» (bita og veta).", "kilde": "https://snl.no/dialekter_p%C3%A5_J%C3%A6ren" },
+      { "tekst": "Flertall med -r i Stavanger («fleire hestar»), men uten -r i Sandnes og på Jæren («fleire hesta»).", "kilde": "https://snl.no/Stavanger_bym%C3%A5l" },
+      { "tekst": "Den breie æ-lyden er et hovedkjennetegn ved jærmålet.", "kilde": "https://snl.no/dialekter_p%C3%A5_J%C3%A6ren" }
+    ],
+    "variasjon": "Stavanger-målet påvirker Sandnes og bygdene rundt, unge i Stavanger tar i bruk infinitiv på -e, og sør for Håelva har eldre brukt de gamle formene «okke» og «okka».",
+    "kilder": [
+      "https://snl.no/Stavanger_bym%C3%A5l",
+      "https://snl.no/dialekter_p%C3%A5_J%C3%A6ren",
+      "https://snl.no/dialekter_i_Rogaland"
+    ]
+  },
+  "sorlandet": {
+    "hoved": "Sørlandsk – kystmålene på Agder, med vestnorske trekk i vest og østnorske trekk i øst",
+    "ingress": "Kystmålene på Agder har mange felles trekk og kalles ofte sørlandsk. Vest i landsdelen ligner de mer på vestnorsk, mens det er flere østnorske trekk østover mot Arendal og Risør.",
+    "kjennetegn": [
+      { "tekst": "Bløte konsonanter: p, t, k blir til b, d, g etter lang vokal, som i «å tabe», «å gabe», «å bide».", "kilde": "https://snl.no/dialekter_p%C3%A5_Agder" },
+      { "tekst": "Skarre-r vest for Risør.", "kilde": "https://snl.no/dialekter_p%C3%A5_Agder" },
+      { "tekst": "Grensen mellom høgtone og lågtone går ved Lillesand: vest for starter ord som «sola» med høy tone, øst for med lav tone.", "kilde": "https://snl.no/dialekter_p%C3%A5_Agder" },
+      { "tekst": "Øst i Agder ender infinitiv og svake hunkjønnsord på -e («å kaste», «ei vise»), vest i Agder på -a («å kasta», «ei visa»).", "kilde": "https://snl.no/dialekter_p%C3%A5_Agder" },
+      { "tekst": "Ordet for «jeg» er ofte «e», og noen steder brukes «du» også som objekt: «kan e få kjøre med du?».", "kilde": "https://snl.no/s%C3%B8rlandsk" },
+      { "tekst": "Vest for Kristiansand faller -r bort i flertall og presens: «fleire heste», «e kaste».", "kilde": "https://snl.no/dialekter_p%C3%A5_Agder" }
+    ],
+    "variasjon": "Østover blir målene mer østnorske (Arendal og Grimstad har retroflekser), og de bløte konsonantene er på retur i Kristiansand og Arendal.",
+    "kilder": [
+      "https://snl.no/dialekter_p%C3%A5_Agder",
+      "https://snl.no/s%C3%B8rlandsk",
+      "https://snl.no/Kristiansand_bym%C3%A5l"
+    ]
+  },
+  "vestfold-telemark": {
+    "hoved": "Østnorsk – vikværsk i Vestfold og Grenland, med andre dialekttyper lenger opp i Telemark",
+    "ingress": "Dialektene i Vestfold og Grenland hører til vikværsk, en del av østnorsk. Lenger opp i Telemark blir dialektene mer ulike, med blant annet e-mål i sørvest og tydelige forskjeller mellom øst og vest.",
+    "kjennetegn": [
+      { "tekst": "Tjukk l, for eksempel i «soL», «fjøL», «boL» (bord) og «gåL» (gård).", "kilde": "https://snl.no/dialekter_i_Vestfold" },
+      { "tekst": "Lågtone: ord som «soLa» og «boka» starter med lav tone som stiger.", "kilde": "https://snl.no/dialekter_i_Vestfold" },
+      { "tekst": "Kløyvd infinitiv i bygdemålene: «å sittæ», «å lesæ», «å bakæ», men «å ligge», «å skrive». Unge sier oftere «å sitte», «å lese».", "kilde": "https://snl.no/dialekter_i_Vestfold" },
+      { "tekst": "Flertall av hankjønnsord på -ær og -ane: «båtær», «båtane». Dette går nå mest over til -er og -ene.", "kilde": "https://snl.no/dialekter_i_Vestfold" },
+      { "tekst": "Grenland har «jæi» eller «jæ» for jeg og «vi», mens øvre og midtre Telemark har «eg», «e» og «me».", "kilde": "https://snl.no/dialekter_i_Telemark" },
+      { "tekst": "Nektingsordet har i indre bygder i Vestfold tradisjonelt formene «ikke», «inte» og «itte».", "kilde": "https://snl.no/dialekter_i_Vestfold" }
+    ],
+    "variasjon": "Larvik bymål har infinitiv på -e i alle tostavelsesverb, og i Telemark går grensen for tjukk l omtrent midt gjennom fylket, slik at øst har den og vest ikke.",
+    "kilder": [
+      "https://snl.no/dialekter_i_Vestfold",
+      "https://snl.no/dialekter_i_Telemark",
+      "https://snl.no/%C3%B8stlandsk"
+    ]
+  },
+  "ostfold": {
+    "hoved": "Østnorsk – vikværsk",
+    "ingress": "Østfold-dialektene hører til vikværsk på Østlandet. Det går et tydelig skille mellom ytre Østfold, med e-mål, og indre Østfold, med a-endinger i en del infinitiver.",
+    "kjennetegn": [
+      { "tekst": "Tjukk l i ord som «dæL», «fæL», «stoL», «bLi» og «fLat». Den er særlig tydelig i Sarpsborg–Fredrikstad-distriktet.", "kilde": "https://snl.no/dialekter_i_%C3%98stfold" },
+      { "tekst": "Indre Østfold har infinitiver som «å kåmma», «å væra», mens ytre Østfold har -e i de samme ordene.", "kilde": "https://snl.no/dialekter_i_%C3%98stfold" },
+      { "tekst": "Flertall av hankjønnsord ender på -ær og -ane/-æne.", "kilde": "https://snl.no/dialekter_i_%C3%98stfold" },
+      { "tekst": "Mange svake verb bøyes som «å danse – dansær – dansa – har dansa».", "kilde": "https://snl.no/dialekter_i_%C3%98stfold" },
+      { "tekst": "I ytre Østfold, blant annet fra Sarpsborg, er diftongene forenklet: «ben», «sten», «fet».", "kilde": "https://snl.no/dialekter_i_%C3%98stfold" },
+      { "tekst": "De tradisjonelle nektingsordene er «ente» (mest i ytre bygder) og «ette» (mest i indre), men «ikke» blir stadig vanligere.", "kilde": "https://snl.no/dialekter_i_%C3%98stfold" }
+    ],
+    "variasjon": "Halden hører til ytre Østfold, mens Sarpsborg og Fredrikstad ligger i et overgangsområde midt i fylket, og rundt Halden er en trykklett t i slutten av ord som «huset» og «vannet» tydelig.",
+    "kilder": [
+      "https://snl.no/dialekter_i_%C3%98stfold",
+      "https://snl.no/%C3%B8stlandsk"
+    ]
+  },
+  "innlandet": {
+    "hoved": "Østnorsk – opplandsk (Hedmarken, Toten, Solør), med fjellbygdmål i Gudbrandsdalen",
+    "ingress": "Dialektene på Hedmarken, Toten og i Solør hører til opplandsk, mens Gudbrandsdalen har fjellbygdmål med egne trekk. Felles er blant annet kløyvd infinitiv, tjukk l og palatalisering.",
+    "kjennetegn": [
+      { "tekst": "Kløyvd infinitiv: «å læsa», «å fara», men «å bite», «kaste».", "kilde": "https://snl.no/opplandsm%C3%A5l" },
+      { "tekst": "Tjukk l, og g uttales som j etter r og tjukk l: «kørj» (korg), «æLj» (elg).", "kilde": "https://snl.no/opplandsm%C3%A5l" },
+      { "tekst": "Rundt Mjøsa er palataliseringen så svak at den blir en diftonglyd: «æille» (alle), «hæinn» (han), «mæinn» (mann).", "kilde": "https://snl.no/opplandsm%C3%A5l" },
+      { "tekst": "«je» og «vi» for jeg og vi, og «hu» eller «ho» for hun.", "kilde": "https://snl.no/opplandsm%C3%A5l" },
+      { "tekst": "Bestemt flertall av hankjønnsord er tostavet: «æille gutta», «æille hesta».", "kilde": "https://snl.no/opplandsm%C3%A5l" },
+      { "tekst": "I Solør blir y tradisjonelt til i (itakisme), som i «stiggmie» (styggmye). Dette er på vei ut.", "kilde": "https://snl.no/dialekter_i_Hedmark" }
+    ],
+    "variasjon": "Gudbrandsdalen skiller seg fra flatbygdene i sør med infinitiver som «å fårå» og «å lågå», og Nord-Gudbrandsdalen, der Sel ligger, har bevart korte stavelser i ord som «vet».",
+    "kilder": [
+      "https://snl.no/opplandsm%C3%A5l",
+      "https://snl.no/dialekter_i_Hedmark",
+      "https://snl.no/dialekter_i_Oppland",
+      "https://snl.no/dialekter_i_Gudbrandsdalen"
+    ]
+  },
+  "oslo": {
+    "hoved": "Østnorsk – midtøstlandsk bymål",
+    "ingress": "I Oslo har det lenge vært to hovedvarianter: det tradisjonelle østkantmålet og et mer riksmålspreget vestkantmål. I dag glir forskjellene mer over i hverandre, og mange unge blander trekk fra begge.",
+    "kjennetegn": [
+      { "tekst": "Tjukk l og retroflekser i østkantmålet, som i «surt», «gult», «soL» og «daL».", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Oslo" },
+      { "tekst": "Bestemt form av hunkjønnsord ender på -a: «boka», «jenta». Dette brukes nå også mer på vestkanten.", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Oslo" },
+      { "tekst": "Fortid av verb som kaste: «kasta» i østkantmålet, «kastet» i riksmålsvarianten.", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Oslo" },
+      { "tekst": "Tradisjonelt kløyvd infinitiv på østkanten: «komma», «værra», «sitta», men «bite», «kaste». Former på -e tar over.", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Oslo" },
+      { "tekst": "Riksmålsvarianten på vestkanten har bare to grammatiske kjønn og lite tjukk l.", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Oslo" },
+      { "tekst": "Blant unge i flerspråklige bydeler finnes en multietnolekt med staccato-rytme og ofte uten inversjon: «i går jeg ikke gikk på jobben».", "kilde": "https://snl.no/dialekter_og_spr%C3%A5k_i_Oslo" }
+    ],
+    "variasjon": "De tradisjonelle forskjellene mellom øst og vest er i ferd med å viskes ut, og kilden beskriver en «samling på midten» der ungdom blander trekk fra begge.",
+    "kilder": [
+      "https://snl.no/dialekter_og_spr%C3%A5k_i_Oslo",
+      "https://snl.no/%C3%B8stlandsk"
+    ]
+  },
+  "akershus": {
+    "hoved": "Østnorsk – midtøstlandsk",
+    "ingress": "Dialektene i Akershus er midtøstlandske og ligger nær Oslo-målet. Asker og Bærum preges av riksmålsvarianten fra Oslo vest, mens Romerike og Follo tradisjonelt har mer bygdemål.",
+    "kjennetegn": [
+      { "tekst": "Tradisjonelt kløyvd infinitiv: «å kaste», «å bite», men «å lesa», «å kåmma». Unge sier oftere «kåmme» og «være».", "kilde": "https://snl.no/dialekter_i_Akershus" },
+      { "tekst": "Tjukk l i «soL», «bLå», «eLv», tradisjonelt også i «boL» og «haL» (bord, hard).", "kilde": "https://snl.no/dialekter_i_Akershus" },
+      { "tekst": "Retroflekser i ord som «svart», «surt», «færdig», «fælt» og «hals».", "kilde": "https://snl.no/dialekter_i_Akershus" },
+      { "tekst": "«je» for jeg i bygdemål og «jæi» i byer og tettsteder, «hu» for hun og «dom» eller «døm» for de.", "kilde": "https://snl.no/dialekter_i_Akershus" },
+      { "tekst": "På Romerike og i nordre Akershus blir g til j etter r og tjukk l: «kørj», «æLj».", "kilde": "https://snl.no/dialekter_i_Akershus" },
+      { "tekst": "Fortid: Follo, Asker og Bærum har «kasta», mens det meste av Romerike har «kaste».", "kilde": "https://snl.no/dialekter_i_Akershus" }
+    ],
+    "variasjon": "Det er forskjeller mellom Follo i sør og Romerike i nord, og riksmålsvarianten fra Oslo vest står sterkt i Bærum.",
+    "kilder": [
+      "https://snl.no/dialekter_i_Akershus",
+      "https://snl.no/dialekter_og_spr%C3%A5k_i_Oslo"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "koredufra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "schedule": "node tools/schedule.mjs",
+    "serve": "node tools/serve.mjs 4322"
+  },
+  "devDependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "sharp": "^0.34.1"
+  }
+}
