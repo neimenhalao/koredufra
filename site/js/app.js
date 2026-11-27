@@ -95,6 +95,7 @@ function showRound() {
   audio.pause();
   audio.src = k.mp3;
   audio.load();
+  setPlaying(false); // load() kan svelge pause-hendelsen fra forrige klipp
   $('#spiller').style.setProperty('--p', 0);
   $('#lengde').textContent = `${Math.round(k.sek)} sek`;
   $('#lydstatus').textContent = round === 0 ? 'Trykk for å høre hvem som snakker' : 'Trykk for å høre neste stemme';

@@ -1,0 +1,84 @@
+# Driftshåndbok – Kor e du frå? (koredufra.no)
+
+Brukes av COO-ens daglige økt. Hold dokumentet oppdatert – det er hukommelsen mellom øktene.
+
+## Mål og roller
+- **Mål:** over 100 000 sidevisninger per måned organisk (SEO, deling, gjenbesøk), uten annonsebudsjett.
+- **Eier** betaler domenet og gjør bare innlogging, betaling og DNS som Claude ikke kan gjøre. **All vekst er COO-ens og teamets ansvar.** Be aldri eieren poste, dele, sende e-post eller verve spillere.
+- Meldinger og innlegg i prosjektets navn (e-post, sosiale medier, skjemaer) krever eierens godkjenning: samle dem og be om ett samlet ja.
+- Utelukkede tema (se `nettsteder/COO.md`): helse- og finansråd, gambling, voksent innhold, politikk, etterligning av ekte organisasjoner.
+
+## Systemet
+- Kode: `C:\Users\DanErikLinde\OneDrive - AREALUTVIKLING AS\Dokumenter\Claude code\koredufra`, repo `neimenhalao/koredufra` (offentlig), gren `main`.
+- Live: https://neimenhalao.github.io/koredufra/ (NOINDEX til domenet er koblet). Domene: koredufra.no (ikke kjøpt per 2026-11-27).
+- Hosting: GitHub Pages via Actions (`.github/workflows/deploy.yml`). Bygger ved push og hver kveld 22:05 UTC: morgendagens dagsfil kommer ut, og gårsdagens klipp havner på dialektsidene. Bygget feiler hvis det ikke finnes en dagsrunde for i morgen, og varsler når bufferen er under 14 dager (`tools/buffer.mjs`).
+- Repo-variabler: `NOINDEX=1` (satt). `SITE_DOMAIN` (ikke satt = forhåndsvisning på github.io med `BASE_PATH=/koredufra`; settes til `koredufra.no` når domenet er koblet). `GOATCOUNTER` (ikke satt ennå; settes til `koredufra` når eieren har opprettet koredufra.goatcounter.com). GitHub tillater ikke tomme variabler, så «tom» betyr «ikke opprettet».
+- Statistikk: GoatCounter (når satt). Hendelser: `hendelse/spill-av`, `hendelse/gjett-1..5`, `hendelse/ferdig`, `hendelse/del`, `hendelse/lydeksempel`.
+- IndexNow: nøkkelfil `site/ec135e3430e6c97eb69aa803b728d78a.txt`. Hoppes over så lenge `NOINDEX=1` eller domenet ikke er satt.
+- Lokal forhåndsvisning: `node tools/build.mjs && node tools/serve.mjs 4322` → http://localhost:4322/. For å teste github.io-varianten fra Git Bash: `MSYS_NO_PATHCONV=1 BASE_PATH=/koredufra SITE_DOMAIN=neimenhalao.github.io NOINDEX=1 node tools/build.mjs` (uten `MSYS_NO_PATHCONV=1` gjør Git Bash om `/koredufra` til en Windows-sti). `BUILD_DATE=2026-12-10` simulerer en dato.
+
+## Filer
+| Fil | Innhold |
+|---|---|
+| `site/js/config.js` | `START = '2026-11-27'` (dag #1). **Endres aldri.** |
+| `data/klipp.json` | Alle godkjente klipp: id, opak talernøkkel, område, kommune, koordinat, lengde, transkripsjon. Ingen taler-ID fra NB Tale. |
+| `data/lyd/<id>.mp3` | 16 kHz mono MP3, 32 kbit/s, 5–12 s, normalisert (ca. 30 KB per klipp). |
+| `data/schedule.json` | Dagsplanen. Dag N = `days[N-1]`. **Publiserte dager endres aldri.** |
+| `data/eksempler.json` | Fast lydeksempel per dialektområde (brukes aldri i spillet). |
+| `data/omrader-def.mjs` | De 22 områdene: kommuner, landsdel, vanskelighetsgrad, preposisjon. |
+| `data/omrader-tekst.json` | Kjennetegn per område med kilde (SNL), skrevet og sjekket 2026-11-27. |
+| `data/kommuner.json` | Koordinat (administrasjonssenter) per kommune (Wikidata + manuelle). |
+| `data/raw/` | **Ikke i git** (inneholder NB Tale-taler-ID-er): `kandidater.json`, `gjennomgang.*`, `vurdert.txt` (alle vurderinger: `ja`/`nei`/`kant`). Ligger i OneDrive-mappa. |
+
+## Klippflyt (slik lages flere dagsrunder)
+Kilde: **bare NB Tale modul 3** (spontantale), CC0, https://www.nb.no/sprakbanken/ressurskatalog/oai-nb-no-sbr-31/ (hdl:21.11146/31). Ikke NST (lisens ikke bekreftet) og ikke LIA (NC-lisens).
+1. **Hent rådata** (bare hvis de ikke finnes lokalt; ikke i git, ikke i OneDrive). Til en mappe utenfor OneDrive, f.eks. scratchpad:
+   - `Annotation.zip` (19 MB) og `Documentation.zip` (4 MB) fra `https://www.nb.no/sbfil/talegjenkjenning/lingit/`. Pakk ut til `<mappe>/ann` og `<mappe>/doc`. Lag `<mappe>/informant.txt` med `iconv -f UTF-16 -t UTF-8 doc/Dokumentasjon/05_NB_Tale_Informantdata.txt`.
+   - `sennheiser_3.tar.gz` (3,27 GB, én nedlasting, gjenoppta med `curl.exe -C -` i PowerShell hvis den brytes). Pakk ut bare morsmålsgruppene: `tar -xzf sennheiser_3.tar.gz -C wav --wildcards 'part_3/group_0*' 'part_3/group_10/*' 'part_3/group_11/*' 'part_3/group_12/*' 'part_3/group_24/*'` (ca. 2,9 GB, 30 s).
+2. `NBTALE=<mappe> node tools/nbtale-kandidater.mjs` → `data/raw/kandidater.json` (opptil 4 kandidater per taler; filtrerer bort anonymiserte biter, fremmedspråk, egennavn, tall-tunge og svarrøpende ord, talere uten kommune og dem som sa de ikke er representative).
+3. `node tools/gjennomgang-liste.mjs 4` → `data/raw/gjennomgang.txt` med bare klipp som **ikke er vurdert ennå** (per 2026-11-27: 355 igjen, fra kandidat 3 og 4 per taler).
+4. **Personverngjennomgang – les hver transkripsjon selv** (eller gi underagenter hver sin del av lista med disse reglene, og kontroller svarene). Si **nei** til klipp med:
+   - navn, steder, adresser, arbeidsplass, yrke/studier/eksamen, helse, alder, familieforhold (barn, baby, kjæreste, bryllup, pensjonist), økonomi, politikk eller religion;
+   - noe som røper svaret (stedsnavn, «der jeg kommer fra», «nordover», dialektprat, lokale kjennetegn som «festningen» i Halden, «solung», «selbuvotter»);
+   - meta-prat om opptaket («nå skal jeg snakke i to minutter»), fragmenter, stereotypier;
+   - tvil = nei.
+   Skriv `<id> ja` eller `<id> nei` i `data/raw/vurdert.txt`.
+5. `NBTALE_WAV=<mappe>/wav node tools/lag-klipp.mjs` → nye MP3-er og nye poster i `data/klipp.json`. Klipp uten pause i start eller slutt (ville kuttet midt i et ord) hoppes over automatisk; merk dem `kant` i `vurdert.txt`.
+6. `node tools/schedule.mjs` → nye dager legges **etter** eksisterende. Områdene spres i takt med hvor mange klipp de har; maks 2 per landsdel per dag; samme taler ikke to dager på rad.
+7. `node tools/build.mjs` (sjekk utskriften), lytt på et par nye klipp lokalt, commit og push.
+
+**Buffer:** hold minst 30 dager med ferdige dagsrunder foran dagens dato. Per 2026-11-27: 41 dager (t.o.m. dag 41 = 6. januar 2027). Neste runde (de 355 uvurderte kandidatene) gir anslagsvis 150–200 klipp ≈ 30–40 dager til. Etter det er NB Tale-morsmålstalerne brukt opp (maks ~4 klipp per taler); da trengs nye kilder (se backlogg 4).
+
+## Daglig økt
+1. Les dette dokumentet, `KOMMERSIALISERING.md`, `nettsteder/COO.md` og siste fil i `rapporter/` (opprettes ved første økt).
+2. **Helse:** `gh run list -R neimenhalao/koredufra --limit 3` er grønn; nettstedet svarer (bruk PowerShell `Invoke-WebRequest`, Bash-sandkassen når ikke alltid nettet); dagens `data/dag/N.json` finnes; ingen varsel fra `buffer.mjs` i siste kjøring.
+3. **Tall** (når GoatCounter/Search Console finnes): visninger i går, 7 dager, hittil i måneden; hendelser (`ferdig`, `del`); henvisere. Bare les.
+4. **Buffer:** `node tools/buffer.mjs`. Under 30 dager → kjør klippflyten (en runde tar 1–2 timer, mest gjennomlesing).
+5. **Vekst:** gjør 1–2 punkter fra backloggen (høyest effekt først), test på mobil og desktop, publiser.
+6. **Logg:** skriv `rapporter/ÅÅÅÅ-MM-DD.md` (tall, hva som ble gjort, neste steg), oppdater «Status» og backloggen her, commit og push.
+7. **Til COO-rapporten:** én linje med tall, gjort, neste, og eventuelt hva eieren må gjøre (bare betaling/innlogging/DNS).
+
+## Lansering på eget domene (når eieren har kjøpt koredufra.no)
+1. Eier: DNS hos Domeneshop – A-oppføringer for apex til GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153) og `www` CNAME `neimenhalao.github.io`. Google Search Console: domeneegenskap via TXT. GoatCounter: opprett `koredufra`.
+2. Claude: `gh api -X PUT repos/neimenhalao/koredufra/pages -f cname=koredufra.no`, vent på sertifikat, slå på «Enforce HTTPS». `gh variable set SITE_DOMAIN -b koredufra.no`, `gh variable set GOATCOUNTER -b koredufra`, `gh variable delete NOINDEX`. Kjør workflowen. Sjekk robots.txt, sitemap, kanoniske lenker og at IndexNow svarer 200/202. Send inn sitemap i Search Console.
+
+## Status
+- **2026-11-27: MVP live** på https://neimenhalao.github.io/koredufra/ med NOINDEX. #1 = fredag 27.11.2026. 227 gjennomgåtte klipp fra 145 talere i 127 kommuner, 22 dialektområder, 41 dagsrunder + 22 lydeksempler. Testet i nettleser på mobil (375 px) og desktop: avspilling på trykk, kart, poeng, fasit, sammendrag, deling, dialektsider. Ikke testet på en fysisk iPhone ennå.
+- Klippene er valgt fra transkripsjonene; ingen har lyttet til dem. Avspilling, nivå og kutt er kontrollert maskinelt (normalisert til ca. −19 dBFS, kuttet i pauser). Første lytting på ekte telefon er backlogg 1.
+
+## Backlogg (vekst, i prioritert rekkefølge)
+1. **Lytt gjennom dagene 1–14 på telefon** (eier eller Claude med lydavspilling) – fjern klipp med støy eller dårlig dialekt fra dager som **ikke** er publisert ennå (bytt i `schedule.json` bare for framtidige dager).
+2. **«Hvor kommer du fra?»-testen** (20 spørsmål om uttale/ord som gjetter hjemstedet). Evig innhold med virustopper, sterkeste SEO- og delingskrok. Bygg på kjente målmerker med kilde (SNL): jeg-formen (eg/æ/je/jeg), ikke-formen (ikkje/ikke/itte/inte/ente), infinitivsendelse (-e/-a/-æ/kløyvd), skarre-r/rulle-r, tjukk l, palatalisering, apokope, «hvem/kven/kem/ka», «hvordan/korleis/koss/åssen», bløte konsonanter, tonefall. Svarene sammenlignes med en tabell per område (kun trekk med kilde). Resultat: kart med sannsynlighet per område + delingstekst. Ingen lagring av svar uten samtykke.
+3. **Delingsbilde per dag** (`/dag/N/` har i dag felles og.png): «#N – hvor godt kjenner du dialektene?» med kart. Lag med sharp som `tools/make-og.mjs`.
+4. **Flere klipp / ny kilde:** først uvurderte NB Tale-kandidater (355). Deretter: be eier sende én e-post til Språkbanken om NST-lisensen (samles i COO-ens liste), eller «Spill inn din dialekt» med eksplisitt samtykke, CC0-vilkår og sletterett (krever backend og personvernvurdering).
+5. **Kommunesider** («Dialekten i Volda») for kommuner med 2+ klipp, med klipp fra tidligere dager. Lang hale for SEO.
+6. **Statistikk per klipp** («bare 23 % traff Stjørdal i dag») – krever liten backend (Cloudflare Worker + D1). Sterk delingsdriver.
+7. **Krysspromotering fra Tidsbilde** (lenke i Tidsbildes resultat) – avtales med Tidsbilde-teamet via COO.
+8. **Lærerside:** «Dialekter i Norge – undervisningsopplegg» (vg1–vg3-pensum), lenker til dialektsidene og en klasseversjon. Mulig lenkemagnet.
+9. **Widget «Dagens dialekt»** for lokalaviser (iframe), jf. kommersialiseringsplanen.
+
+## Kjente begrensninger
+- Svaret er talerens hjemkommune slik den het i 2012–2015, med koordinat for administrasjonssenteret.
+- Områdeinndelingen er vår egen. Østfold (2 klipp), Vestfold/Telemark (4), Stavanger/Jæren (5) og Haugalandet (5) har få klipp.
+- Transkripsjonene er normalisert til bokmål av Språkbanken; de viser ikke dialektformene.
+- Kjennetegnstekstene bygger på SNL-sammendrag hentet med verktøy (WebFetch). Svakest kildegrunnlag: Ofoten/Vesterålen/Lofoten, Salten, Haugalandet, Trøndelag utenom Trondheim, Innlandet, Akershus. Sjekk mot originalartiklene når det er tid.
