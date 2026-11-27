@@ -5,6 +5,7 @@ import { readFile, writeFile, mkdir, cp, rm, copyFile, access } from 'node:fs/pr
 import path from 'node:path';
 import { OMRADER, LANDSDEL, VISNING, iNavn } from '../data/omrader-def.mjs';
 import { project } from './proj.mjs';
+import { SPORSMAL } from '../data/test.mjs';
 import { VIEWBOX, FYLKER, NABO } from '../site/js/norge.js';
 
 const exists = (p) => access(p).then(() => true, () => false);
@@ -69,12 +70,12 @@ ${GOAT ? `<script data-goatcounter="https://${GOAT}.goatcounter.com/count" async
 <body>
 <header class="topp"><div class="indre">
 <a class="logo" href="/">${LOGO}<span>${NAVN}</span></a>
-<nav><a href="/dialekt/">Dialekter</a><a href="/arkiv/">Arkiv</a><a href="/om/">Om</a></nav>
+<nav><a href="/test/">Test</a><a href="/dialekt/">Dialekter</a><a href="/arkiv/">Arkiv</a><a href="/om/">Om</a></nav>
 </div></header>
 ${body}
 <footer class="bunn"><div class="indre">
 <p>${NAVN} er et gratis daglig dialektspill. Lydklippene er spontantale fra NB Tale, Språkbanken ved Nasjonalbiblioteket (CC0). Kart: © Kartverket (CC BY 4.0).</p>
-<p><a href="/om/">Om spillet</a> · <a href="/personvern/">Personvern</a> · <a href="/dialekt/">Dialekter i Norge</a> · <a href="/arkiv/">Arkiv</a></p>
+<p><a href="/test/">Dialekttesten</a> · <a href="/om/">Om spillet</a> · <a href="/personvern/">Personvern</a> · <a href="/dialekt/">Dialekter i Norge</a> · <a href="/arkiv/">Arkiv</a></p>
 </div></footer>
 ${scripts}
 </body>
@@ -244,6 +245,7 @@ await write('dialekt/index.html', layout({
   canonical: '/dialekt/',
   body: `<main class="tekst"><h1>Dialekter i Norge</h1>
 <p class="ingress">Norske dialekter deles gjerne i fire hovedgrupper: nordnorsk, trøndersk, vestnorsk og østnorsk. Her kan du høre ekte stemmer fra 22 områder og lese hva som kjennetegner dem.</p>
+<p><a class="knapp" href="/test/">Ta dialekttesten: Hvor kommer du fra?</a></p>
 ${miniKart(alle, 'Kart over Norge med alle kommunene som har stemmer i spillet')}
 ${lands.map((l) => `<h2>${esc(LANDSDEL[l])}</h2><ul class="omradeliste">${OMRADER.filter((o) => o.land === l).map((o) => `<li><a href="/dialekt/${o.slug}/">${esc(o.navn)}<small>${esc(tekster[o.slug].hoved.split(' – ')[0])}</small></a></li>`).join('')}</ul>`).join('')}
 ${playCta}
@@ -251,6 +253,42 @@ ${playCta}
   scripts: lyttScript,
 }));
 urls.push(['/dialekt/', 'weekly']);
+
+// dialekttesten «Hvor kommer du fra?»
+{
+  const snl = (s) => `https://snl.no/${s}`;
+  const testData = {
+    omr: Object.fromEntries(OMRADER.map((o) => [o.slug, { navn: o.navn, i: iNavn(o), land: o.land }])),
+    land: LANDSDEL,
+    sp: SPORSMAL.map(({ id, sp, hjelp, valg }) => ({ id, sp, hjelp, valg })),
+  };
+  const dots = OMRADER.flatMap((o) => [...kommunerIOmr(o.slug).values()].map(([lon, lat]) => { const [x, y] = project(lon, lat); return `<circle class="punkt" data-omr="${o.slug}" cx="${Math.round(x)}" cy="${Math.round(y)}" r="13"/>`; })).join('');
+  const alleKilder = [...new Set(SPORSMAL.flatMap((q) => q.kilder))];
+  await write('test/index.html', layout({
+    title: `Dialekttesten: Hvor kommer du fra? ${SPORSMAL.length} spørsmål om dialekten din | ${NAVN}`,
+    description: `Svar på ${SPORSMAL.length} raske spørsmål om hvordan du sier «jeg», «ikke», «mann» og «sola», så gjetter vi hvilken dialekt du har. Gratis, uten innlogging.`,
+    canonical: '/test/', image: '/og-test.png',
+    body: `<main class="tekst">
+<h1>Dialekttesten: Hvor kommer du fra?</h1>
+<p class="ingress">Svar på ${SPORSMAL.length} raske spørsmål om hvordan du snakker, så gjetter testen hvilket av Norges 22 dialektområder du hører hjemme i.</p>
+<div id="test" data-fase="start"><div class="kort testkort"><p>Svar slik du snakker til vanlig med familie og venner, ikke slik du skriver. Er du usikker, trykker du «Vet ikke». Ingenting lagres.</p><button id="start" class="knapp hoved">Start testen</button></div></div>
+<figure class="minikart testkart" id="testkart" hidden><svg viewBox="${VIEWBOX.join(' ')}" role="img" aria-label="Kart over Norge der de mest sannsynlige dialektområdene er tydeligst"><path class="nabo" d="${MINI_NABO}"/><path class="fylke" d="${MINI_LAND}"/>${dots}</svg><figcaption class="liten">Jo sterkere farge, jo mer ligner svarene dine på dialektene der.</figcaption></figure>
+<script type="application/json" id="testdata">${JSON.stringify(testData).replace(/</g, '\\u003c')}</script>
+<h2>Slik virker dialekttesten</h2>
+<p>Hvert spørsmål handler om et kjent dialekttrekk: ordet for «jeg» og «ikke», hvordan verbene slutter, tjukk l, skarre-r, j-lyd i «mannj», bløte konsonanter og tonen i «sola». For hvert svar sjekker testen hvilke av de 22 dialektområdene som har det trekket ifølge Store norske leksikon. Områdene som passer best med alle svarene dine, får høyest sannsynlighet.</p>
+<p>Testen er en lek, ikke en fagdialektologisk analyse. Dialektene varierer mye fra bygd til bygd og mellom generasjoner, og mange unge snakker mer likt enn foreldrene. Trekk som ikke er beskrevet for et område, teller verken for eller mot det.</p>
+<h2>Spørsmålene</h2>
+<ol class="testliste">${SPORSMAL.map((q) => `<li><b>${esc(q.sp)}</b> ${q.valg.map((v) => esc(v.t)).join(' · ')}</li>`).join('')}</ol>
+<p>Vil du høre forskjellene? På <a href="/dialekt/">dialektsidene</a> finner du lydeksempler og kjennetegn for hvert område.</p>
+${playCta}
+<h2>Kilder</h2>
+<ul class="kilder">${alleKilder.map((s) => `<li><a href="${snl(s)}" rel="noopener">${esc(decodeURIComponent(s).replace(/_/g, ' '))} – Store norske leksikon</a></li>`).join('')}</ul>
+</main>`,
+    scripts: '<script type="module" src="/js/test.js"></script>',
+    jsonld: { '@context': 'https://schema.org', '@type': 'Quiz', name: 'Dialekttesten: Hvor kommer du fra?', url: `${BASE}/test/`, inLanguage: 'nb', about: 'Norske dialekter', educationalLevel: 'Alle', description: `${SPORSMAL.length} spørsmål om uttale og ord som gjetter hvilken norsk dialekt du har.` },
+  }));
+  urls.push(['/test/', 'monthly']);
+}
 
 // arkiv
 const days = []; for (let n = todayN - 1; n >= 1; n--) if (schedule.days[n - 1]) days.push(n);

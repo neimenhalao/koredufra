@@ -161,6 +161,31 @@ button { font: inherit; }
 .klippliste .spillerknapp::before { inset: 4px; }
 .klippliste .spillerknapp svg { width: 18px; height: 18px; }
 [hidden] { display: none !important; }
+
+/* dialekttesten */
+.testkort h2 { margin: 4px 0 6px; font-size: 1.35rem; }
+.testkort .overtittel { margin: 0; color: var(--dempet); font-weight: 650; font-size: .9rem; }
+.framdrift { height: 6px; background: var(--bunn); border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+.framdrift i { display: block; height: 100%; background: var(--sol); transition: width .2s; }
+.valg { display: grid; gap: 8px; margin-top: 12px; }
+.valg button { text-align: left; min-height: 50px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--linje); background: var(--kort); color: var(--blekk); font-weight: 650; cursor: pointer; }
+.valg button:hover { border-color: var(--fjord-2); }
+.valg button.valgt { border: 2px solid var(--fjord); background: color-mix(in srgb, var(--sol) 18%, var(--kort)); }
+.valg .vetikke { color: var(--dempet); font-weight: 500; border-style: dashed; }
+.testnav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.testnav:empty { display: none; }
+.testresultat .stor { font-size: 2.1rem; }
+.sannsynlig { list-style: none; padding: 0; margin: 12px 0; }
+.sannsynlig li { display: grid; grid-template-columns: minmax(0, 11rem) 1fr 3.2rem; gap: 10px; align-items: center; padding: 5px 0; }
+.sannsynlig a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sannsynlig b { text-align: right; font-variant-numeric: tabular-nums; }
+.stolpe { height: 10px; background: var(--bunn); border-radius: 99px; overflow: hidden; }
+.stolpe i { display: block; height: 100%; background: var(--fjord-2); }
+.lenkeknapp { background: none; border: 0; padding: 0; color: var(--fjord-2); text-decoration: underline; cursor: pointer; }
+.testkart .punkt { fill: var(--fjord-2); stroke: none; }
+.testkart .punkt.topp1 { fill: var(--korall); }
+.testliste li { margin: 8px 0; color: var(--dempet); }
+.testliste b { display: block; color: var(--blekk); }
 [data-fase="fasit"] .byer text, [data-fase="ferdig"] .byer text { display: none; }
 [data-fase="ferdig"] .kartinfo, [data-fase="fasit"] .kartinfo { display: none; }
 @media (max-width: 820px) {

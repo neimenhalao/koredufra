@@ -1,0 +1,18 @@
+﻿// Persona-simulering for dialekttesten: node tools/test-sim.mjs. Hver typisk taler skal få riktig område øverst.
+import { pathToFileURL } from 'node:url'; const { SPORSMAL: SP } = await import(pathToFileURL('data/test.mjs').href);
+const { OMRADER } = await import(pathToFileURL('data/omrader-def.mjs').href);
+const SL = OMRADER.map(o=>o.slug); const OTHER=0.2, NEUTRAL=0.45, T=0.9;
+const f=(q,v,s)=>{const w=q.valg[v].o[s]; if(w!=null) return OTHER+(1-OTHER)*w; return q.valg.some(x=>x.o[s]!=null)?OTHER:NEUTRAL;};
+function run(name, ans){ const log=Object.fromEntries(SL.map(s=>[s,0])); SP.forEach((q,n)=>{const t=ans[q.id]; if(t==null) return; const v=q.valg.findIndex(x=>x.t.includes(t)); if(v<0) throw q.id+t; for(const s of SL) log[s]+=Math.log(f(q,v,s));});
+ const m=Math.max(...Object.values(log)); const e=SL.map(s=>[s,Math.exp(T*(log[s]-m))]); const sum=e.reduce((a,b)=>a+b[1],0);
+ console.log(name.padEnd(12), e.sort((a,b)=>b[1]-a[1]).slice(0,4).map(([s,p])=>s+' '+Math.round(p/sum*100)).join(', '));}
+run('Bergen',{jeg:'«eg»',ikke:'«ikkje»',infinitiv:'kastæ',tjukkl:'Nei',palatal:'Rett',de:'«dei»',vi:'«vi»',skarre:'Ja',blote:'Nei',tone:'høyt',flertall:'«båtar»',dl:'«alle»',stein:'«stein»',presens:'«… kjøper',dativ:'Nei',korg:'«korg»',tonelag:'Nei',baot:'Nei'});
+run('Oslo',{jeg:'«jæ»',ikke:'«ikke»',infinitiv:'begge på -e',tjukkl:'Ja',palatal:'Rett',de:'«dom»',vi:'«vi»',skarre:'Nei',blote:'Nei',tone:'lavt',flertall:'«båter»',dl:'«alle»',stein:'«stein»',presens:'«… kjøper',dativ:'Nei',korg:'«korg»',tonelag:'Nei',baot:'Nei'});
+run('Trondheim',{jeg:'«æ»',ikke:'«itj»',infinitiv:'uten ending',tjukkl:'Ja',palatal:'mannj',de:'«dæm»',vi:'«vi»',skarre:'Nei',blote:'Nei',tone:'lavt',flertall:'«båter»',dl:'«alle»',stein:'«sten»',presens:'«… kjøper',dativ:'Nei',korg:'«korg»',tonelag:'Nei',baot:'Nei'});
+run('Tromsø',{jeg:'«æ»',ikke:'«ikkje»',infinitiv:'begge på -e',tjukkl:'Nei',palatal:'mannj',de:'«dæm»',vi:'«vi»',skarre:'Nei',blote:'Nei',tone:'høyt',flertall:'«båta»',dl:'«alle»',stein:'«stein»',presens:'uten r',dativ:'Nei',korg:'«korg»',tonelag:'Nei',baot:'Nei'});
+run('Stavanger',{jeg:'«eg»',ikke:'«ikkje»',infinitiv:'begge på -a',tjukkl:'Nei',palatal:'Rett',de:'«dei»',vi:'«me»',skarre:'Ja',blote:'Ja',tone:'høyt',flertall:'«båtar»',dl:'«alle»',stein:'«stein»',presens:'«… kjøper',dativ:'Nei',korg:'«korg»',tonelag:'Nei',baot:'Nei'});
+run('Sunnmøre',{jeg:'«i»',ikke:'«ikkje»',infinitiv:'begge på -e',tjukkl:'Nei',palatal:'mannj',de:'«dei»',vi:'«vi»',skarre:'Nei',blote:'Nei',tone:'høyt',flertall:'«båter»',dl:'«alle»',stein:'«stein»',presens:'«… kjøper',dativ:'Ja',korg:'«korg»',tonelag:'Nei',baot:'Nei'});
+run('Kristiansand',{jeg:'«e»',ikke:'«ikke»',infinitiv:'begge på -e',tjukkl:'Nei',palatal:'Rett',de:'«dei»',vi:'«vi»',skarre:'Ja',blote:'Ja',tone:'høyt',flertall:'«båter»',dl:'«alle»',stein:'«stein»',presens:'«… kjøper',dativ:'Nei',korg:'«korg»',tonelag:'Nei',baot:'Nei'});
+run('Hamar',{jeg:'«je»',ikke:'«ikke»',infinitiv:'men «å lesa»',tjukkl:'Ja',palatal:'glidelyd',de:'«dom»',vi:'«vi»',skarre:'Nei',blote:'Nei',tone:'lavt',flertall:'«båter»',dl:'æille',stein:'«stein»',presens:'«… kjøper',dativ:'Nei',korg:'kørj',tonelag:'Nei',baot:'Nei'});
+run('Bodø',{jeg:'«æ»',ikke:'«ikke»',infinitiv:'uten ending',tjukkl:'Nei',palatal:'mannj',de:'«dæm»',vi:'«vi»',skarre:'Nei',blote:'Nei',tone:'høyt',flertall:'«båta»',dl:'«alle»',stein:'«stein»',presens:'«… kjøper',dativ:'Nei',korg:'«korg»',tonelag:'Nei',baot:'Nei'});
+run('Finnmark',{jeg:'«æ»',ikke:'«ikke»',infinitiv:'begge på -e',tjukkl:'Nei',palatal:'Rett',de:'«dæm»',vi:'«vi»',skarre:'Nei',blote:'Nei',tone:'høyt',flertall:'«båter»',dl:'«alle»',stein:'«stein»',presens:'«… kjøper',dativ:'Nei',korg:'«korg»',tonelag:'Ja',baot:'Nei'});

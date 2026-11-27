@@ -182,6 +182,7 @@ function showSummary() {
       ${isToday ? `<p class="liten">Fem nye stemmer kommer ved midnatt. <a href="${BASE}/arkiv/">Spill tidligere dager</a></p>` : `<p><a class="knapp" href="${BASE}/">Spill dagens</a> <a class="knapp" href="${BASE}/arkiv/">Arkivet</a></p>`}
     </div>
     <div class="kort"><h2>Dagens stemmer</h2><ul class="fasitliste">${rows}</ul></div>
+    <div class="kort kryss"><p><b>Hvor kommer du selv fra?</b> <a href="${BASE}/test/">Ta dialekttesten</a> – raske spørsmål om hvordan du snakker.</p></div>
     <div class="kort kryss"><p><b>Kjenner du Norge på bildene også?</b> Prøv <a href="https://tidsbilde.no/" rel="noopener">Tidsbilde</a> – fem gamle foto hver dag. Gjett når og hvor de er tatt.</p></div>`;
   $('#sammendrag').hidden = false;
   $('#del').addEventListener('click', share);
