@@ -1,8 +1,9 @@
 // Bygger dist/: spillet, dagsfiler t.o.m. i morgen, dialektsider, arkiv, om og personvern.
 // Bruk: node tools/build.mjs   (BUILD_DATE=2026-12-24 for å simulere en dato)
 // Miljø: SITE_DOMAIN (standard koredufra.no), BASE_PATH (f.eks. /koredufra på github.io), NOINDEX=1, GOATCOUNTER=<kode>
-import { readFile, writeFile, mkdir, cp, rm, copyFile, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp, rm, copyFile, access, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { OMRADER, LANDSDEL, VISNING, iNavn } from '../data/omrader-def.mjs';
 import { project } from './proj.mjs';
 import { byggTest } from './sider/test.mjs';
@@ -331,4 +332,12 @@ try {
   await build({ entryPoints: ['app', 'duell', 'nordsor', 'fritt', 'test', 'lytt', 'statistikk'].map((n) => `dist/js/${n}.js`), outdir: 'dist/js', allowOverwrite: true, bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'error' });
   console.log('Skriptene er pakket i én fil per side');
 } catch (e) { console.log(`::warning::Skriptene er ikke pakket (${e.message.split('\n')[0]}). Løse filer publiseres.`); }
+// Stilark og skript får innholdets versjon i adressen. GitHub Pages lar nettleseren gjenbruke filer i ti minutter,
+// og uten dette kan en side få nytt skript og gammelt stilark rett etter en oppdatering.
+const versjon = new Map();
+for (const m of ['css', 'js']) for (const f of await readdir(`dist/${m}`)) versjon.set(`/${m}/${f}`, createHash('sha256').update(await readFile(`dist/${m}/${f}`)).digest('hex').slice(0, 8));
+for (const f of (await readdir('dist', { recursive: true })).filter((x) => x.endsWith('.html'))) {
+  const html = await readFile(path.join('dist', f), 'utf8');
+  await writeFile(path.join('dist', f), html.replace(/((?:href|src)="[^"?]*?)(\/(?:css|js)\/[\w-]+\.(?:css|js))"/g, (hel, foer, fil) => (versjon.has(fil) ? `${foer}${fil}?v=${versjon.get(fil)}"` : hel)));
+}
 console.log(`Bygget ${TODAY} (dag ${todayN}): ${maxDay} dagsfiler, ${copied.size} lydfiler, ${published.length} publiserte klipp, ${OMRADER.length} dialektsider. Dager i plan: ${schedule.days.length} (buffer: ${schedule.days.length - todayN} dager etter i dag)`);
