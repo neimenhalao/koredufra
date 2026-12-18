@@ -1,13 +1,19 @@
 // SVG-kart over Norge med panorering, zoom og nål. Kartmotoren er gjenbrukt fra Tidsbilde.
 import { VIEWBOX, FYLKER, NABO } from './norge.js';
 import { project, unproject } from './proj.js';
+import { STEDER } from './steder.js';
+import { plasserNavn, beskrivSted } from './sted.js';
 
 const NS = 'http://www.w3.org/2000/svg';
-const BYER = [
-  ['Oslo', 10.75, 59.91], ['Bergen', 5.32, 60.39], ['Trondheim', 10.4, 63.43], ['Stavanger', 5.73, 58.97],
-  ['Kristiansand', 7.99, 58.15], ['Tromsø', 18.96, 69.65], ['Bodø', 14.4, 67.28], ['Ålesund', 6.15, 62.47],
-  ['Lillehammer', 10.47, 61.12], ['Alta', 23.27, 69.97], ['Kirkenes', 30.05, 69.73], ['Narvik', 17.43, 68.44],
+const FYLKESNAVN = [
+  ['Finnmark', 25.3, 69.75], ['Troms', 19.6, 69.05], ['Nordland', 14.6, 66.75], ['Trøndelag', 11.6, 64.05], ['Møre og Romsdal', 8.3, 62.75],
+  ['Vestland', 6.6, 60.95], ['Innlandet', 9.9, 61.55], ['Rogaland', 6.45, 59.2], ['Agder', 7.7, 58.6], ['Telemark', 8.5, 59.45],
+  ['Buskerud', 9.1, 60.2], ['Vestfold', 10.05, 59.3], ['Akershus', 11.2, 60.15], ['Østfold', 11.3, 59.4],
 ];
+// Alle steder som kan få navn på kartet, viktigste først. Fylkesnavnene kommer rett etter de største byene.
+const STED = STEDER.map(([navn, lon, lat], nr) => { const [x, y] = project(lon, lat); return { navn, x, y, nr }; });
+const FYLKE = FYLKESNAVN.map(([navn, lon, lat]) => { const [x, y] = project(lon, lat); return { navn: navn.toUpperCase(), x, y, fylke: true }; });
+const NAVN = [...STED.slice(0, 11), ...FYLKE, ...STED.slice(11)];
 const el = (n, a = {}) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
 
 export class NorgesKart {
@@ -19,12 +25,8 @@ export class NorgesKart {
     this.g.append(el('path', { d: NABO, class: 'nabo' }));
     for (const f of FYLKER) { const p = el('path', { d: f.d, class: 'fylke' }); const t = el('title'); t.textContent = f.name; p.append(t); this.g.append(p); }
     this.byer = el('g', { class: 'byer' });
-    for (const [navn, lon, lat] of BYER) {
-      const [x, y] = project(lon, lat);
-      const c = el('circle', { cx: x, cy: y, r: 2.5, class: 'by' });
-      const t = el('text', { x: x + 6, y: y + 3, class: 'bynavn' }); t.textContent = navn;
-      this.byer.append(c, t);
-    }
+    this.byer.setAttribute('aria-hidden', 'true');
+    this.navn = new Map(); // sted → elementer, laget første gang navnet får plass
     this.lag = el('g');
     this.svg.append(this.g, this.byer, this.lag);
     host.append(this.svg);
@@ -41,12 +43,47 @@ export class NorgesKart {
     const s = this.scale();
     this.svg.style.setProperty('--s', s);
     this.lag.querySelectorAll('[data-r]').forEach((c) => c.setAttribute('r', c.dataset.r * s));
-    this.byer.querySelectorAll('circle').forEach((c) => c.setAttribute('r', 2.6 * s));
-    this.byer.querySelectorAll('text').forEach((t) => { t.style.fontSize = 11 * s + 'px'; });
     this.svg.querySelectorAll('.fylke').forEach((p) => p.style.strokeWidth = 0.8 * s);
     this.lag.querySelectorAll('line').forEach((l) => { l.style.strokeWidth = 2.2 * s; l.style.strokeDasharray = `${6 * s} ${4 * s}`; });
     this.lag.querySelectorAll('.fasitnavn').forEach((t) => { t.style.fontSize = 13 * s + 'px'; t.setAttribute('dy', -t.dataset.dy * s); t.style.strokeWidth = 3.5 * s; });
+    this.#ramme ||= requestAnimationFrame(() => { this.#ramme = 0; this.#tegnNavn(this.scale()); });
   }
+
+  // Stedsnavn: flere jo lenger inn man zoomer, aldri oppå hverandre eller oppå fasiten.
+  // Tegnes høyst én gang per skjermoppdatering, og bare navnene i og rett utenfor utsnittet.
+  #navnS = 0; #plassS = 0; #nyeNavn = true; #ramme = 0; #plass = new Map();
+  #tegnNavn(s) {
+    if (this.#nyeNavn || Math.abs(s / this.#plassS - 1) > 0.03) {
+      this.#nyeNavn = false; this.#plassS = s;
+      const hindre = [...this.lag.querySelectorAll('.fasitnavn')].map((t) => {
+        const x = +t.getAttribute('x'), y = +t.getAttribute('y'), w = (t.textContent.length * 4.2 + 6) * s;
+        return { x0: x - w, x1: x + w, y0: y - (+t.dataset.dy + 13) * s, y1: y + 9 * s };
+      });
+      this.#plass = plasserNavn(NAVN, s, hindre, [VIEWBOX[0] - 60, VIEWBOX[0] + VIEWBOX[2]]);
+    }
+    const nyS = s !== this.#navnS; this.#navnS = s;
+    if (nyS) { this.byer.style.fontSize = 11 * s + 'px'; this.byer.style.strokeWidth = 3 * s + 'px'; }
+    const w = (this.svg.clientWidth || 300) * s, h = (this.svg.clientHeight || 300) * s, mx = this.vb[0] + this.vb[2] / 2, my = this.vb[1] + this.vb[3] / 2, kant = 130 * s;
+    const iBildet = (st) => Math.abs(st.x - mx) < w / 2 + kant && Math.abs(st.y - my) < h / 2 + kant;
+    for (const [st, e] of this.navn) if (!this.#plass.has(st) || !iBildet(st)) { e.t.remove(); e.c?.remove(); this.navn.delete(st); }
+    for (const [st, side] of this.#plass) {
+      if (!iBildet(st)) continue;
+      let e = this.navn.get(st); const ny = !e;
+      if (ny) {
+        e = { t: el('text', { class: st.fylke ? 'fylkesnavn' : 'bynavn' }), c: st.fylke ? null : el('circle', { cx: st.x, cy: st.y, class: 'by' }) };
+        e.t.textContent = st.navn; this.navn.set(st, e);
+      }
+      if (ny || nyS || e.side !== side) {
+        e.side = side;
+        e.t.setAttribute('x', st.x + (side === 'h' ? 6 : side === 'v' ? -6 : 0) * s); e.t.setAttribute('y', st.y + 3.8 * s);
+        e.t.setAttribute('text-anchor', side === 'h' ? 'start' : side === 'v' ? 'end' : 'middle');
+        e.c?.setAttribute('r', 2.4 * s);
+      }
+      if (ny) { if (e.c) this.byer.append(e.c); this.byer.append(e.t); }
+    }
+  }
+  // «Vestland, nær Førde» for nåla, til hjelp når man gjetter
+  beskrivNaal() { return this.guess ? beskrivSted(STED, ...this.guess) : ''; }
   scale() { const w = this.svg.clientWidth || 300, h = this.svg.clientHeight || 300; return Math.max(this.vb[2] / w, this.vb[3] / h); }
 
   toMap(cx, cy) {
@@ -136,9 +173,10 @@ export class NorgesKart {
       this.lag.append(el('circle', { cx: a[0], cy: a[1], class: 'fasit', 'data-r': 7 }));
       const t = el('text', { x: a[0], y: a[1], class: 'fasitnavn', 'data-dy': 13 }); t.textContent = merke; this.lag.append(t);
     }
+    this.#nyeNavn = true;
     this.locked = true; this.fit(pts, 80);
   }
-  clear() { this.lag.replaceChildren(); this.guess = null; this.oversikt = false; this.svg.style.touchAction = this.host.style.touchAction = ''; }
+  clear() { this.lag.replaceChildren(); this.#nyeNavn = true; this.guess = null; this.oversikt = false; this.svg.style.touchAction = this.host.style.touchAction = ''; }
   setGuess(x, y) {
     this.lag.querySelector('.gjett')?.remove();
     const c = el('circle', { cx: x, cy: y, class: 'gjett', 'data-r': 7 });
@@ -154,7 +192,10 @@ export class NorgesKart {
     }
     items.push(el('circle', { cx: a[0], cy: a[1], class: 'fasit', 'data-r': 8 }));
     this.lag.prepend(...items);
+    this.#nyeNavn = true;
     if (label) { const t = el('text', { x: a[0], y: a[1], class: 'fasitnavn', 'data-dy': 16 }); t.textContent = label; this.lag.append(t); this.apply(); }
-    this.fit(guessLonLat ? [a, project(...guessLonLat)] : [a]);
+    // luft nok til at stedsnavnet over nåla ikke kuttes
+    const g = guessLonLat && project(...guessLonLat);
+    this.fit(g ? [a, g] : [a], g ? Math.max(60, 0.14 * Math.hypot(a[0] - g[0], a[1] - g[1])) : 60);
   }
 }

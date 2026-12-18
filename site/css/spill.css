@@ -104,6 +104,15 @@ main:has([data-fase="ferdig"]) .prikker, main:has([data-fase="ferdig"]) .spillho
 @media (prefers-reduced-motion: reduce) { .sprett span, .spiller .boelger i { animation: none; } }
 /* etter en bom: forklaringen øverst, så resultatet */
 #ns[data-fase="slutt"] #ns-svar { order: -1; text-align: center; }
-.spillside:has(#ns[data-fase="slutt"]) .utfordret, #ns-kart .byer text { display: none; }
+.spillside:has(#ns[data-fase="slutt"]) .utfordret { display: none; }
+/* stedsnavn på kartet */
+.kartknapper { top: auto; bottom: 10px; } /* nede til høyre, så de ikke dekker Finnmark */
+.kartinfo { max-width: calc(100% - 20px); }
+.kart .byer { stroke: var(--land); stroke-linejoin: round; }
+.kart .byer text { paint-order: stroke; pointer-events: none; }
+.kart .bynavn { fill: var(--blekk); opacity: .82; }
+.kart .by { stroke: none; }
+.kart .fylkesnavn { fill: var(--dempet); font-family: var(--sans); font-size: .86em; letter-spacing: .08em; opacity: .75; }
+.kartinfo { color: var(--blekk); font-weight: 600; }
 /* gjettknappen skal synes uten rulling på en vanlig bærbar */
 @media (min-width: 821px) { .spillside #kart { height: clamp(380px, calc(100vh - 270px), 720px); } }

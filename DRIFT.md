@@ -33,6 +33,7 @@ Brukes av COO-ens daglige økt. Hold dokumentet oppdatert – det er hukommelsen
 | `data/kommuner.json` | Koordinat (administrasjonssenter) per kommune (Wikidata + manuelle). |
 | `tools/sider/spill.mjs` | Forsiden, `/nord-sor/`, `/fritt-spill/` og `data/spill.json` (bare klipp fra dager før i dag; aldri klipp som står i planen fra i dag). |
 | `site/js/logikk.js` | Ren logikk: utfordring i lenken (`#p=0–25000`), titler, parvalg, statistikk, nedtelling. Testes med `npm test`. |
+| `site/js/steder.js` | 718 stedsnavn til kartet, viktigste først (Wikidata, CC0). Lages av `tools/lag-steder.mjs` fra `data/raw/steder/*.csv` (id, navn, folketall, koordinat per type: by Q515, småby Q3957, tettsted Q15092344, bosetning Q486972, og `adm.csv` med kommunesentre). Små kommunesentre vises med kommunenavnet. Hvilke navn som får plass, avgjøres i `site/js/sted.js` (`plasserNavn`, `antallVed`), som også gir «Vestland, nær Førde» ved nåla. |
 | `site/js/runde.js` | Kartrunden, delt mellom dagens spill (`app.js`) og Fritt spill (`fritt.js`). `nordsor.js`, `deling.js`, `bilde.js` (delingsbilde) og `statistikk.js` er egne filer. |
 | `data/raw/` | **Ikke i git** (inneholder NB Tale-taler-ID-er): `kandidater.json`, `gjennomgang.*`, `vurdert.txt` (alle vurderinger: `ja`/`nei`/`kant`). Ligger i OneDrive-mappa. |
 
@@ -74,6 +75,7 @@ Kilde: **bare NB Tale modul 3** (spontantale), CC0, https://www.nb.no/sprakbanke
 - Klippene er valgt fra transkripsjonene; ingen har lyttet til dem. Avspilling, nivå og kutt er kontrollert maskinelt (normalisert til ca. −19 dBFS, kuttet i pauser). Første lytting på ekte telefon er backlogg 1.
 
 - **2026-12-18: stort løft.** Nytt resultat med deling, utfordringslenke og bilde, «Nord eller sør?» (`/nord-sor/`), «Fritt spill» (`/fritt-spill/`), statistikk, ny dialekttest med 20 spørsmål og delingssider (noindex). `ferdig` telles nå bare når runden fullføres, ikke når resultatet åpnes på nytt, så tallet kan ikke sammenlignes direkte med før.
+- **2026-12-18, kartet** (tilbakemelding fra eieren: bare storbyer og ingen hjelp): 718 stedsnavn som dukker opp når man zoomer, fylkesnavn, «nær …» ved nåla, navn også i fasiten, og zoomknapper nede til høyre.
 
 ## Kamp om synlighet
 Neste mottrekk (øverst = først):

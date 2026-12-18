@@ -10,7 +10,7 @@ export class Runde {
   // onGjett(i, guesses): etter hvert svar. onFerdig(nettopp): når resultatet skal vises. onSpill: ved avspilling.
   constructor({ onGjett, onFerdig, onSpill }) {
     Object.assign(this, { onGjett, onFerdig, onSpill, klipp: [], guesses: [], nr: 0, picked: null });
-    this.kart = new NorgesKart($('#kart'), { onPick: (ll) => { this.picked = ll; this.knapp(); } });
+    this.kart = new NorgesKart($('#kart'), { onPick: (ll) => { this.picked = ll; this.knapp(); $('#kartinfo').textContent = this.kart.beskrivNaal(); } });
     const audio = this.audio = new Audio(); audio.preload = 'auto';
     $('#spill-av').addEventListener('click', () => this.spillAv());
     $('#zoom-inn').addEventListener('click', () => this.kart.zoom(1 / 1.6));
@@ -78,6 +78,7 @@ export class Runde {
     this.picked = null;
     this.kart.locked = false; this.kart.clear(); this.kart.reset();
     if (this.utsnitt) this.kart.fit(this.utsnitt.map(([lon, lat]) => project(lon, lat)), 90);
+    $('#kartinfo').textContent = 'Zoom inn for flere stedsnavn';
     this.knapp(); this.prikker();
     const neste = this.klipp[this.nr + 1]; if (neste) fetch(neste.mp3).catch(() => {}); // forhåndslast
   }

@@ -279,7 +279,7 @@ await write('om/index.html', layout({
 <p>Teksten under hvert klipp er Språkbankens transkripsjon. Den er skrevet på bokmål, så den viser hva som ble sagt, ikke nøyaktig hvordan.</p>
 <p>Kommunenavnene er slik de var da opptakene ble gjort. Noen kommuner er slått sammen siden.</p>
 <h2>Dialektområdene</h2><p>Inndelingen i 22 områder er vår egen og følger omtrent fylkes- og regiongrensene. Kjennetegnene på <a href="/dialekt/">dialektsidene</a> er hentet fra Store norske leksikon, med lenke til kilden ved hvert punkt. Ser du en feil, vil vi gjerne vite det.</p>
-<h2>Kart</h2><p>Kartet bygger på fylkesgrenser fra Kartverket (CC BY 4.0, via robhop/fylker-og-kommuner) og nabolandene fra Natural Earth (offentlig eie). Kartmotoren deler vi med søsterspillet <a href="https://tidsbilde.no/" rel="noopener">Tidsbilde</a>.</p>
+<h2>Kart</h2><p>Kartet bygger på fylkesgrenser fra Kartverket (CC BY 4.0, via robhop/fylker-og-kommuner) og nabolandene fra Natural Earth (offentlig eie). Stedsnavnene kommer fra Wikidata (CC0). Kartmotoren deler vi med søsterspillet <a href="https://tidsbilde.no/" rel="noopener">Tidsbilde</a>.</p>
 <h2>Kontakt</h2><p>Kjenner du igjen din egen stemme og vil at klippet skal fjernes, eller har du funnet en feil? Si fra via <a href="https://github.com/neimenhalao/koredufra/issues" rel="noopener">GitHub-siden til prosjektet</a>, så retter vi det.</p>
 <p><a href="/personvern/">Les om personvern</a></p>
 ${playCta}</main>`,

@@ -187,7 +187,6 @@ button { font: inherit; }
 .testkart .punkt.topp1 { fill: var(--korall); }
 .testliste li { margin: 8px 0; color: var(--dempet); }
 .testliste b { display: block; color: var(--blekk); }
-[data-fase="fasit"] .byer text, [data-fase="ferdig"] .byer text { display: none; }
 [data-fase="ferdig"] .kartinfo, [data-fase="fasit"] .kartinfo { display: none; }
 @media (max-width: 820px) {
   main { padding-top: 10px; }

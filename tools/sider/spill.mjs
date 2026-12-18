@@ -35,7 +35,7 @@ const spillflate = (PLAY, skjult = '') => `<div id="spill" data-fase="laster"${s
   <div class="hoyre">
    <div class="kort kartboks"><div id="kart"></div>
     <div class="kartknapper"><button id="zoom-inn" aria-label="Zoom inn">+</button><button id="zoom-ut" aria-label="Zoom ut">−</button><button id="zoom-hele" aria-label="Vis hele Norge">⤢</button></div>
-    <span class="kartinfo">Trykk for å sette nål</span></div>
+    <span class="kartinfo" id="kartinfo" aria-live="polite">Zoom inn for flere stedsnavn</span></div>
    <div class="handling"><button id="gjett" disabled>Trykk på kartet for å gjette</button></div>
   </div>
  </div>
