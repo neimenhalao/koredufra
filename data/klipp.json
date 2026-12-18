@@ -3630,5 +3630,2229 @@
    "topp": -9.3,
    "forst": 4.8
   }
+ },
+ {
+  "id": "fc7df0d2a0",
+  "taler": "95663bda",
+  "omr": "finnmark",
+  "kommune": "Hasvik",
+  "lat": 70.592,
+  "lon": 22.303,
+  "sek": 5.6,
+  "tekst": "Så, det som var litt problem, det var jo en uterestaurant. Så, det var jo ikke så veldig god sommer i år.",
+  "kb": 22,
+  "niva": {
+   "rms": -21,
+   "topp": -3.2,
+   "forst": 2
+  }
+ },
+ {
+  "id": "551a0abc68",
+  "taler": "5a1c8c59",
+  "omr": "finnmark",
+  "kommune": "Vadsø",
+  "lat": 70.073,
+  "lon": 29.75,
+  "sek": 6.4,
+  "tekst": "Og folk er veldig engasjert i lokal aktivitet og lokalmiljøet generelt.",
+  "kb": 25,
+  "niva": {
+   "rms": -22.3,
+   "topp": -6.9,
+   "forst": 3.3
+  }
+ },
+ {
+  "id": "d5d3fba472",
+  "taler": "05a38f10",
+  "omr": "troms",
+  "kommune": "Kåfjord",
+  "lat": 69.604,
+  "lon": 20.535,
+  "sek": 9,
+  "tekst": "Det er veldig spennende å se moskusene. For dem står ofte tett inntil skinnegangen og bare ser.",
+  "kb": 36,
+  "niva": {
+   "rms": -26.7,
+   "topp": -12.1,
+   "forst": 7.7
+  }
+ },
+ {
+  "id": "13c3eec80f",
+  "taler": "05a38f10",
+  "omr": "troms",
+  "kommune": "Kåfjord",
+  "lat": 69.604,
+  "lon": 20.535,
+  "sek": 7.7,
+  "tekst": "Og over det fjellstrekket så kan man se ganske mye dyr som vi ikke ser ellers.",
+  "kb": 30,
+  "niva": {
+   "rms": -26.2,
+   "topp": -12.1,
+   "forst": 7.2
+  }
+ },
+ {
+  "id": "fa8c058c99",
+  "taler": "4e077557",
+  "omr": "finnmark",
+  "kommune": "Porsanger",
+  "lat": 70.052,
+  "lon": 24.956,
+  "sek": 7.2,
+  "tekst": "Og var der på både museet og rundt omkring på de severdigheter som er der.",
+  "kb": 28,
+  "niva": {
+   "rms": -26.5,
+   "topp": -8.5,
+   "forst": 7.5
+  }
+ },
+ {
+  "id": "3cb93f6c8a",
+  "taler": "4e077557",
+  "omr": "finnmark",
+  "kommune": "Porsanger",
+  "lat": 70.052,
+  "lon": 24.956,
+  "sek": 8.1,
+  "tekst": "At det var så mye snø og så mye uvær og så mye skredfare.",
+  "kb": 32,
+  "niva": {
+   "rms": -26.7,
+   "topp": -8.9,
+   "forst": 7.7
+  }
+ },
+ {
+  "id": "9fa53698c3",
+  "taler": "2cb25ee0",
+  "omr": "troms",
+  "kommune": "Kåfjord",
+  "lat": 69.604,
+  "lon": 20.535,
+  "sek": 8.3,
+  "tekst": "Så vi går bare og venter på at det skal bli mai og sneen forsvinner og vi kan være ute og ordne litt på yttersia.",
+  "kb": 33,
+  "niva": {
+   "rms": -25.7,
+   "topp": -5.9,
+   "forst": 4.9
+  }
+ },
+ {
+  "id": "bfb6dae092",
+  "taler": "24ecd83c",
+  "omr": "troms",
+  "kommune": "Kvænangen",
+  "lat": 69.894,
+  "lon": 21.98,
+  "sek": 8,
+  "tekst": "Vi måtte tømme vedskjulet for snø. Og ikke minst så måtte vi jo ta tak i utedoen.",
+  "kb": 32,
+  "niva": {
+   "rms": -21.2,
+   "topp": -7.9,
+   "forst": 2.2
+  }
+ },
+ {
+  "id": "d0bf176ff8",
+  "taler": "7bbc3a99",
+  "omr": "ofoten-vesteralen-lofoten",
+  "kommune": "Tysfjord",
+  "lat": 68.1,
+  "lon": 16.37,
+  "sek": 9.5,
+  "tekst": "Så vi håper at det er litt kaldere oppe i fjellet. Det bruker å være cirka fem og tjue grader. Så vi håper at det er noe sånt i år også.",
+  "kb": 38,
+  "niva": {
+   "rms": -25.1,
+   "topp": -7.9,
+   "forst": 6.1
+  }
+ },
+ {
+  "id": "ac3d5af1cb",
+  "taler": "1b4ed13f",
+  "omr": "ofoten-vesteralen-lofoten",
+  "kommune": "Narvik",
+  "lat": 68.434,
+  "lon": 17.406,
+  "sek": 7.3,
+  "tekst": "Der koste vi oss veldig mye med god mat og gikk fine turer.",
+  "kb": 29,
+  "niva": {
+   "rms": -22.1,
+   "topp": -6.7,
+   "forst": 3.1
+  }
+ },
+ {
+  "id": "4e1b7df52e",
+  "taler": "38ef55f6",
+  "omr": "troms",
+  "kommune": "Tromsø",
+  "lat": 69.65,
+  "lon": 18.957,
+  "sek": 9.1,
+  "tekst": "Det dem jo selvfølgelig da ikke var kjent med var at de store mengdene snø i stor grad avgjør hvor du skal gjøre av snøen.",
+  "kb": 36,
+  "niva": {
+   "rms": -27.9,
+   "topp": -11.9,
+   "forst": 8.9
+  }
+ },
+ {
+  "id": "1d8cf20147",
+  "taler": "38ef55f6",
+  "omr": "troms",
+  "kommune": "Tromsø",
+  "lat": 69.65,
+  "lon": 18.957,
+  "sek": 7.5,
+  "tekst": "Så i nattens mulm og mørke så er det veldig mange som bare går ut og måker snø og hiver den der det eventuelt måtte være plass.",
+  "kb": 30,
+  "niva": {
+   "rms": -27.3,
+   "topp": -9.4,
+   "forst": 8.3
+  }
+ },
+ {
+  "id": "ff09691957",
+  "taler": "621f4259",
+  "omr": "troms",
+  "kommune": "Tromsø",
+  "lat": 69.65,
+  "lon": 18.957,
+  "sek": 7.7,
+  "tekst": "Så det er ganske morsomt. Nu begynner vi å se at vi har malt oss gjennom nesten hele huset.",
+  "kb": 31,
+  "niva": {
+   "rms": -27.5,
+   "topp": -15.8,
+   "forst": 8.5
+  }
+ },
+ {
+  "id": "913960f454",
+  "taler": "621f4259",
+  "omr": "troms",
+  "kommune": "Tromsø",
+  "lat": 69.65,
+  "lon": 18.957,
+  "sek": 7.4,
+  "tekst": "Det var veldig nedslitt. Så da vi overtok det så måtte vi bruke lang tid på å rydde inne i huset.",
+  "kb": 29,
+  "niva": {
+   "rms": -25.9,
+   "topp": -12.7,
+   "forst": 6.9
+  }
+ },
+ {
+  "id": "e3aecac248",
+  "taler": "b94a3b37",
+  "omr": "troms",
+  "kommune": "Tromsø",
+  "lat": 69.65,
+  "lon": 18.957,
+  "sek": 9.1,
+  "tekst": "Så var det veldig fint å dra på sightseeing og se på masse historiske ruiner og sånne ting og… Det var veldig artig både for liten og stor.",
+  "kb": 36,
+  "niva": {
+   "rms": -30.3,
+   "topp": -14.3,
+   "forst": 11.3
+  }
+ },
+ {
+  "id": "2277e5623f",
+  "taler": "41fe0db8",
+  "omr": "ofoten-vesteralen-lofoten",
+  "kommune": "Bø",
+  "lat": 68.695,
+  "lon": 14.58,
+  "sek": 5.8,
+  "tekst": "Men jeg fant ingen som jeg sjøl likte, så jeg bestemte meg for at jeg hadde lyst til å lage min egen variant.",
+  "kb": 23,
+  "niva": {
+   "rms": -21,
+   "topp": -6,
+   "forst": 2
+  }
+ },
+ {
+  "id": "ce8444259d",
+  "taler": "89936883",
+  "omr": "troms",
+  "kommune": "Tromsø",
+  "lat": 69.65,
+  "lon": 18.957,
+  "sek": 8.4,
+  "tekst": "Så han gadd aldri vente. Når dem sto på en slagmark og skulle angripe noen så bare reiste han på, gang på gang, rett på fienden.",
+  "kb": 33,
+  "niva": {
+   "rms": -23.4,
+   "topp": -5.5,
+   "forst": 4.4
+  }
+ },
+ {
+  "id": "58d6dfce27",
+  "taler": "89936883",
+  "omr": "troms",
+  "kommune": "Tromsø",
+  "lat": 69.65,
+  "lon": 18.957,
+  "sek": 8,
+  "tekst": "Og tok veldig mange kanonstillinger. Helt til dem hadde kjempa seg så langt at dem var helt tom for ammunisjon og mat. Og nødt å overgi seg.",
+  "kb": 32,
+  "niva": {
+   "rms": -25,
+   "topp": -3.9,
+   "forst": 2.9
+  }
+ },
+ {
+  "id": "63797f35ae",
+  "taler": "2f12dbfd",
+  "omr": "troms",
+  "kommune": "Harstad",
+  "lat": 68.799,
+  "lon": 16.539,
+  "sek": 7.9,
+  "tekst": "Og da fikk vi testa ut naturkreftene, hvor tøffe de kan være. Det var jo meldt mye vind.",
+  "kb": 31,
+  "niva": {
+   "rms": -24.6,
+   "topp": -8,
+   "forst": 5.6
+  }
+ },
+ {
+  "id": "578ab25032",
+  "taler": "2f12dbfd",
+  "omr": "troms",
+  "kommune": "Harstad",
+  "lat": 68.799,
+  "lon": 16.539,
+  "sek": 7.8,
+  "tekst": "Plutselig kom vi rundt en sving der, og vinden tok meg og blåste meg over i motsatt kjørebane.",
+  "kb": 31,
+  "niva": {
+   "rms": -23,
+   "topp": -2.7,
+   "forst": 1.7
+  }
+ },
+ {
+  "id": "ebcc44d9b0",
+  "taler": "f48ef77f",
+  "omr": "ofoten-vesteralen-lofoten",
+  "kommune": "Vestvågøy",
+  "lat": 68.221,
+  "lon": 13.784,
+  "sek": 6.8,
+  "tekst": "Og elsker å gå ut i byen og sprade på fine dager sånn som i dag.",
+  "kb": 27,
+  "niva": {
+   "rms": -21.6,
+   "topp": -8.2,
+   "forst": 2.6
+  }
+ },
+ {
+  "id": "97d06c116d",
+  "taler": "b5674c55",
+  "omr": "helgeland",
+  "kommune": "Rana",
+  "lat": 66.367,
+  "lon": 14.333,
+  "sek": 5.8,
+  "tekst": "Og da er det jo en del som skjer der også. Så sommeren blir innholdsrik.",
+  "kb": 23,
+  "niva": {
+   "rms": -26.2,
+   "topp": -13,
+   "forst": 7.2
+  }
+ },
+ {
+  "id": "37d69cb867",
+  "taler": "7f981e02",
+  "omr": "helgeland",
+  "kommune": "Rana",
+  "lat": 66.367,
+  "lon": 14.333,
+  "sek": 8,
+  "tekst": "Og da brukte hun å stå i et lite kjøkken hun hadde i kjelleren, og steike blodpannekaker. Og det var stor stas.",
+  "kb": 32,
+  "niva": {
+   "rms": -24.8,
+   "topp": -10.2,
+   "forst": 5.8
+  }
+ },
+ {
+  "id": "880def76f4",
+  "taler": "8f7b3363",
+  "omr": "helgeland",
+  "kommune": "Rana",
+  "lat": 66.367,
+  "lon": 14.333,
+  "sek": 7.5,
+  "tekst": "Vi har ungdommer, vi har supernerder. Så det er et utrolig fargerikt fellesskap i alle aldre.",
+  "kb": 30,
+  "niva": {
+   "rms": -29.4,
+   "topp": -15.2,
+   "forst": 10.4
+  }
+ },
+ {
+  "id": "9355aacd21",
+  "taler": "8690aeca",
+  "omr": "salten",
+  "kommune": "Fauske",
+  "lat": 67.26,
+  "lon": 15.394,
+  "sek": 7.2,
+  "tekst": "Det… Har kanskje hatt én dag med sol på par uker.",
+  "kb": 28,
+  "niva": {
+   "rms": -22.9,
+   "topp": -4.7,
+   "forst": 3.7
+  }
+ },
+ {
+  "id": "99219d9a0c",
+  "taler": "17637bf1",
+  "omr": "salten",
+  "kommune": "Bodø",
+  "lat": 67.283,
+  "lon": 14.383,
+  "sek": 9.8,
+  "tekst": "Det vil i hovedsak si fotball og håndball. Ellers på fritida mi så blir det en del reising.",
+  "kb": 39,
+  "niva": {
+   "rms": -27.8,
+   "topp": -14.5,
+   "forst": 8.8
+  }
+ },
+ {
+  "id": "fb750133ed",
+  "taler": "17637bf1",
+  "omr": "salten",
+  "kommune": "Bodø",
+  "lat": 67.283,
+  "lon": 14.383,
+  "sek": 7.3,
+  "tekst": "I oppveksten så var jeg interessert i fotball og håndball og sånne ting.",
+  "kb": 29,
+  "niva": {
+   "rms": -28.7,
+   "topp": -15.3,
+   "forst": 9.7
+  }
+ },
+ {
+  "id": "936e2cd949",
+  "taler": "1599c2f8",
+  "omr": "salten",
+  "kommune": "Bodø",
+  "lat": 67.283,
+  "lon": 14.383,
+  "sek": 9.4,
+  "tekst": "Vi pleide å tilbringe somrene noen mil utafor byen. Der hadde vi et feriested som vi brukte somrene på.",
+  "kb": 37,
+  "niva": {
+   "rms": -23.7,
+   "topp": -8.7,
+   "forst": 4.7
+  }
+ },
+ {
+  "id": "38df1bcfff",
+  "taler": "865f303d",
+  "omr": "helgeland",
+  "kommune": "Rana",
+  "lat": 66.367,
+  "lon": 14.333,
+  "sek": 9.3,
+  "tekst": "Det ble mange fine skiturer selv om været var svært skiftende. Men det er alltid godt å komme seg ut.",
+  "kb": 37,
+  "niva": {
+   "rms": -21.8,
+   "topp": -7.3,
+   "forst": 2.8
+  }
+ },
+ {
+  "id": "507cdf571b",
+  "taler": "865f303d",
+  "omr": "helgeland",
+  "kommune": "Rana",
+  "lat": 66.367,
+  "lon": 14.333,
+  "sek": 7.5,
+  "tekst": "Været var strålende, og bakkene var fint preparert. Det var bra med snø.",
+  "kb": 30,
+  "niva": {
+   "rms": -22.1,
+   "topp": -7.3,
+   "forst": 3.1
+  }
+ },
+ {
+  "id": "ce4c08092b",
+  "taler": "178883b7",
+  "omr": "helgeland",
+  "kommune": "Leirfjord",
+  "lat": 66.113,
+  "lon": 13.131,
+  "sek": 8.7,
+  "tekst": "Og uten å få gnagsår. Men at det ikke blir for tungt med så tunge sko.",
+  "kb": 34,
+  "niva": {
+   "rms": -30.4,
+   "topp": -17.9,
+   "forst": 11.4
+  }
+ },
+ {
+  "id": "e0fdbf7f9d",
+  "taler": "dd2b6d91",
+  "omr": "helgeland",
+  "kommune": "Grane",
+  "lat": 65.401,
+  "lon": 13.511,
+  "sek": 7.6,
+  "tekst": "Så skulle man først se på den, kjenne på den, undersøke den nøye.",
+  "kb": 30,
+  "niva": {
+   "rms": -25.4,
+   "topp": -9.2,
+   "forst": 6.4
+  }
+ },
+ {
+  "id": "efd8790b83",
+  "taler": "dd2b6d91",
+  "omr": "helgeland",
+  "kommune": "Grane",
+  "lat": 65.401,
+  "lon": 13.511,
+  "sek": 8.8,
+  "tekst": "Eneste aberet er at jeg ble veldig trøtt etterpå. Jeg har mest lyst til å gå hjem og legge meg å sove.",
+  "kb": 35,
+  "niva": {
+   "rms": -29.2,
+   "topp": -12.5,
+   "forst": 10.2
+  }
+ },
+ {
+  "id": "0191107744",
+  "taler": "0e1527fa",
+  "omr": "nordmore",
+  "kommune": "Kristiansund",
+  "lat": 63.112,
+  "lon": 7.732,
+  "sek": 7.4,
+  "tekst": "Og det er ganske irriterende, men… Jeg gidder aldri å gå på kino, fordi at det er bare dårlige filmer som går der.",
+  "kb": 29,
+  "niva": {
+   "rms": -23.6,
+   "topp": -9.6,
+   "forst": 4.6
+  }
+ },
+ {
+  "id": "c5ebbeb2b8",
+  "taler": "b40c29ef",
+  "omr": "helgeland",
+  "kommune": "Brønnøy",
+  "lat": 65.476,
+  "lon": 12.4,
+  "sek": 8.7,
+  "tekst": "Bare vente til at det… Ja, spiller ikke noe rolle om at jeg får noe fisk en gang, det er bare få lov å sitte der, slappe av.",
+  "kb": 34,
+  "niva": {
+   "rms": -24,
+   "topp": -7.6,
+   "forst": 5
+  }
+ },
+ {
+  "id": "e50bab8b02",
+  "taler": "0ac18e48",
+  "omr": "nordmore",
+  "kommune": "Sunndal",
+  "lat": 62.613,
+  "lon": 8.634,
+  "sek": 6.9,
+  "tekst": "Jeg har en hobby som krever mye tid av meg, og det er musikk.",
+  "kb": 27,
+  "niva": {
+   "rms": -21.8,
+   "topp": -5.6,
+   "forst": 2.8
+  }
+ },
+ {
+  "id": "82aa46fcca",
+  "taler": "5de8c381",
+  "omr": "helgeland",
+  "kommune": "Alstahaug",
+  "lat": 65.957,
+  "lon": 12.573,
+  "sek": 11.6,
+  "tekst": "Og så hadde vi jo lyst til å være på hytta i sommer, da, og kose oss og ta fjellturer og diverse sånt.",
+  "kb": 46,
+  "niva": {
+   "rms": -21.7,
+   "topp": -5.6,
+   "forst": 2.7
+  }
+ },
+ {
+  "id": "d1d5cafe54",
+  "taler": "0ea513da",
+  "omr": "trondelag",
+  "kommune": "Skaun",
+  "lat": 63.281,
+  "lon": 10.055,
+  "sek": 7.3,
+  "tekst": "Men forhåpentligvis blir det vel kanskje noe festivaler og noe musikk, for det er jeg veldig glad i.",
+  "kb": 29,
+  "niva": {
+   "rms": -21.8,
+   "topp": -7.7,
+   "forst": 2.8
+  }
+ },
+ {
+  "id": "c2789a06fa",
+  "taler": "b1babeca",
+  "omr": "trondheim",
+  "kommune": "Trondheim",
+  "lat": 63.428,
+  "lon": 10.397,
+  "sek": 7,
+  "tekst": "Det er merkelig hvordan du forskjellige perioder av livet skaffer deg venner på forskjellige måter.",
+  "kb": 28,
+  "niva": {
+   "rms": -25.6,
+   "topp": -11.7,
+   "forst": 6.6
+  }
+ },
+ {
+  "id": "df25236cde",
+  "taler": "b14d9ccf",
+  "omr": "trondelag",
+  "kommune": "Steinkjer",
+  "lat": 64.013,
+  "lon": 11.497,
+  "sek": 8.2,
+  "tekst": "Så det er veldig nostalgisk. Vi er bestandig på hyttetur. Så der er det jo masse… Man blir oppspist av mygg, og…",
+  "kb": 33,
+  "niva": {
+   "rms": -24.6,
+   "topp": -9.3,
+   "forst": 5.6
+  }
+ },
+ {
+  "id": "03f715b991",
+  "taler": "b14d9ccf",
+  "omr": "trondelag",
+  "kommune": "Steinkjer",
+  "lat": 64.013,
+  "lon": 11.497,
+  "sek": 8.1,
+  "tekst": "Da hører vi på masse musikk heile turen opp og synger høgt og leiker bil-leiken, altså bil-bingo.",
+  "kb": 32,
+  "niva": {
+   "rms": -26.8,
+   "topp": -14.7,
+   "forst": 7.8
+  }
+ },
+ {
+  "id": "f86be639ed",
+  "taler": "e8efbb95",
+  "omr": "trondelag",
+  "kommune": "Meldal",
+  "lat": 63.05,
+  "lon": 9.71,
+  "sek": 10.5,
+  "tekst": "Men det beste med kajakkpadlinga er jo forsåvidt ikke kurs og det å tenke på å gå rundt, men det er alle de fine turene som vi har.",
+  "kb": 41,
+  "niva": {
+   "rms": -25,
+   "topp": -7.6,
+   "forst": 6
+  }
+ },
+ {
+  "id": "e1093275e7",
+  "taler": "e8efbb95",
+  "omr": "trondelag",
+  "kommune": "Meldal",
+  "lat": 63.05,
+  "lon": 9.71,
+  "sek": 8.2,
+  "tekst": "Og der kan du ta ulike kurs oppover til du ender som en sånn superinstruktør i kajakkpadling.",
+  "kb": 32,
+  "niva": {
+   "rms": -26,
+   "topp": -11,
+   "forst": 7
+  }
+ },
+ {
+  "id": "8a6503b606",
+  "taler": "448b4650",
+  "omr": "trondheim",
+  "kommune": "Trondheim",
+  "lat": 63.428,
+  "lon": 10.397,
+  "sek": 8.2,
+  "tekst": "I sommerferien så starta jeg med å være hjemme. Og da var det for det meste egentrening som stod på programmet.",
+  "kb": 32,
+  "niva": {
+   "rms": -18.8,
+   "topp": -3,
+   "forst": -0.2
+  }
+ },
+ {
+  "id": "9b74282049",
+  "taler": "448b4650",
+  "omr": "trondheim",
+  "kommune": "Trondheim",
+  "lat": 63.428,
+  "lon": 10.397,
+  "sek": 7.1,
+  "tekst": "Og det ble masse fritid der vi fikk putta inn litt trening når vi ikke hadde noen flere kamper igjen.",
+  "kb": 28,
+  "niva": {
+   "rms": -20,
+   "topp": -4.1,
+   "forst": 1
+  }
+ },
+ {
+  "id": "28b0fe18a2",
+  "taler": "68f867eb",
+  "omr": "trondheim",
+  "kommune": "Trondheim",
+  "lat": 63.428,
+  "lon": 10.397,
+  "sek": 8.5,
+  "tekst": "Jeg har likt å drive på med historie sia jeg var liten. Lese historie, se dokumentarer, se film.",
+  "kb": 33,
+  "niva": {
+   "rms": -22.3,
+   "topp": -5,
+   "forst": 3.3
+  }
+ },
+ {
+  "id": "0d3142b7de",
+  "taler": "0ed08263",
+  "omr": "trondelag",
+  "kommune": "Steinkjer",
+  "lat": 64.013,
+  "lon": 11.497,
+  "sek": 8.9,
+  "tekst": "Da har vi bestilt material fra en lokal bonde. Vi har planlagt, saget opp, båret dem ned gjennom myra.",
+  "kb": 35,
+  "niva": {
+   "rms": -23.6,
+   "topp": -5.5,
+   "forst": 4.5
+  }
+ },
+ {
+  "id": "e4149b09fc",
+  "taler": "400b6f4c",
+  "omr": "trondheim",
+  "kommune": "Trondheim",
+  "lat": 63.428,
+  "lon": 10.397,
+  "sek": 9.2,
+  "tekst": "Men det er veldig godt vatn, det kommer rett ut av berget. Og det er samme temperaturen hele året på det vatnet.",
+  "kb": 36,
+  "niva": {
+   "rms": -25,
+   "topp": -4.3,
+   "forst": 3.2
+  }
+ },
+ {
+  "id": "b70d49b81c",
+  "taler": "eed742ad",
+  "omr": "trondheim",
+  "kommune": "Trondheim",
+  "lat": 63.428,
+  "lon": 10.397,
+  "sek": 8.8,
+  "tekst": "Vi måtte alle sammen bikke uti vannet. Og lære hvordan vi kom oss opp både på egen hjelp og ved hjelp av kamerater.",
+  "kb": 35,
+  "niva": {
+   "rms": -24.7,
+   "topp": -6.7,
+   "forst": 5.7
+  }
+ },
+ {
+  "id": "ab4af7b025",
+  "taler": "eed742ad",
+  "omr": "trondheim",
+  "kommune": "Trondheim",
+  "lat": 63.428,
+  "lon": 10.397,
+  "sek": 5.5,
+  "tekst": "Jeg var ikke helt sikker på hva jeg skulle ha på av klær, så jeg kom vel litt for tynnkledd, muligens.",
+  "kb": 22,
+  "niva": {
+   "rms": -22.8,
+   "topp": -3.8,
+   "forst": 2.8
+  }
+ },
+ {
+  "id": "d7af11ee6a",
+  "taler": "fd7aa2d1",
+  "omr": "trondheim",
+  "kommune": "Trondheim",
+  "lat": 63.428,
+  "lon": 10.397,
+  "sek": 6.1,
+  "tekst": "Derfra så reiste vi videre sørover i landet for å holde på varmen og sommeren.",
+  "kb": 24,
+  "niva": {
+   "rms": -19.8,
+   "topp": -4.8,
+   "forst": 0.8
+  }
+ },
+ {
+  "id": "f89965e9a5",
+  "taler": "fd7aa2d1",
+  "omr": "trondheim",
+  "kommune": "Trondheim",
+  "lat": 63.428,
+  "lon": 10.397,
+  "sek": 10.8,
+  "tekst": "Vi leide bil, og vi dro på de store turistattraksjonene og levde i sus og dus, dog med et relativt sparsomt budsjett.",
+  "kb": 42,
+  "niva": {
+   "rms": -22.5,
+   "topp": -5.3,
+   "forst": 3.5
+  }
+ },
+ {
+  "id": "0201c88922",
+  "taler": "a0427230",
+  "omr": "romsdal",
+  "kommune": "Sandøy",
+  "lat": 62.78,
+  "lon": 6.47,
+  "sek": 7.2,
+  "tekst": "Møter mye mer folk når en er ute og går enn ellers. Prater med mye mer folk når en kommer fram til turisthytter og slike ting.",
+  "kb": 28,
+  "niva": {
+   "rms": -23.8,
+   "topp": -4.5,
+   "forst": 3.4
+  }
+ },
+ {
+  "id": "1aebeaa89d",
+  "taler": "a0427230",
+  "omr": "romsdal",
+  "kommune": "Sandøy",
+  "lat": 62.78,
+  "lon": 6.47,
+  "sek": 8.9,
+  "tekst": "I skodda. Kanskje det blir en liten togtur, og så blir det nå litt shopping og litt forskjellig, det er nå slik. Museum, selvfølgelig, jeg er museumsmenneske.",
+  "kb": 35,
+  "niva": {
+   "rms": -24.2,
+   "topp": -8.1,
+   "forst": 5.2
+  }
+ },
+ {
+  "id": "5b7ea8c98c",
+  "taler": "bd914599",
+  "omr": "sunnmore",
+  "kommune": "Sande",
+  "lat": 62.2,
+  "lon": 5.58,
+  "sek": 9.5,
+  "tekst": "Men, iallfall, det blir bra når det blir grønt, og det blir vår. For nå syns jeg at vinteren har vart lenge nok.",
+  "kb": 38,
+  "niva": {
+   "rms": -24.6,
+   "topp": -10.4,
+   "forst": 5.6
+  }
+ },
+ {
+  "id": "e6eedf66d5",
+  "taler": "7f5006d7",
+  "omr": "sunnmore",
+  "kommune": "Skodje",
+  "lat": 62.5,
+  "lon": 6.69,
+  "sek": 8,
+  "tekst": "Så heldigvis så blir det ikke altfor varmt. Så i tillegg så kan vi bade.",
+  "kb": 32,
+  "niva": {
+   "rms": -22.6,
+   "topp": -5.6,
+   "forst": 3.6
+  }
+ },
+ {
+  "id": "f4e360fd79",
+  "taler": "2eccd4c7",
+  "omr": "romsdal",
+  "kommune": "Molde",
+  "lat": 62.733,
+  "lon": 7.183,
+  "sek": 7.1,
+  "tekst": "Vi pleier ofte å dykke. Vi driver med fridykking, så der er det kjempefine forhold for det.",
+  "kb": 28,
+  "niva": {
+   "rms": -22.9,
+   "topp": -4.1,
+   "forst": 3.1
+  }
+ },
+ {
+  "id": "7caf6e574b",
+  "taler": "86a79991",
+  "omr": "sunnmore",
+  "kommune": "Volda",
+  "lat": 62.147,
+  "lon": 6.068,
+  "sek": 8.4,
+  "tekst": "Ja, jeg tenkte jeg skulle fortelle om en gang jeg og noen kompiser skulle dra på fisketur. Det var i niendeklasse. Og vi hadde bestemt oss for å fiske.",
+  "kb": 33,
+  "niva": {
+   "rms": -24.5,
+   "topp": -5.5,
+   "forst": 4.5
+  }
+ },
+ {
+  "id": "42500f4a23",
+  "taler": "86a79991",
+  "omr": "sunnmore",
+  "kommune": "Volda",
+  "lat": 62.147,
+  "lon": 6.068,
+  "sek": 8.1,
+  "tekst": "I og med at det var niendeklasse, så hadde jeg sjølsagt ingen bakbremse, det var kun frambremse som var tilgjengelig. Jeg hadde brukt opp den bakre.",
+  "kb": 32,
+  "niva": {
+   "rms": -22.4,
+   "topp": -5,
+   "forst": 3.4
+  }
+ },
+ {
+  "id": "f723273eef",
+  "taler": "5c81b24d",
+  "omr": "sunnmore",
+  "kommune": "Sykkylven",
+  "lat": 62.39,
+  "lon": 6.58,
+  "sek": 8.3,
+  "tekst": "For det er jeg veldig glad i. Ja. Ellers så er jeg veldig glad i fotball. Og i går så ble jo seriemesterskapet avgjort.",
+  "kb": 33,
+  "niva": {
+   "rms": -21.6,
+   "topp": -4.1,
+   "forst": 2.6
+  }
+ },
+ {
+  "id": "0a22b99cf0",
+  "taler": "5c81b24d",
+  "omr": "sunnmore",
+  "kommune": "Sykkylven",
+  "lat": 62.39,
+  "lon": 6.58,
+  "sek": 8.5,
+  "tekst": "Ellers så er jeg ganske glad i å se en del filmer, og sove. Ja.",
+  "kb": 33,
+  "niva": {
+   "rms": -23.8,
+   "topp": -6.9,
+   "forst": 4.8
+  }
+ },
+ {
+  "id": "a20ef9079f",
+  "taler": "82ac572b",
+  "omr": "sunnmore",
+  "kommune": "Ålesund",
+  "lat": 62.472,
+  "lon": 6.154,
+  "sek": 6.8,
+  "tekst": "Og jeg brukte sommeren til å beise hytta, og til å…",
+  "kb": 27,
+  "niva": {
+   "rms": -21.8,
+   "topp": -8,
+   "forst": 2.8
+  }
+ },
+ {
+  "id": "47181f52fd",
+  "taler": "82ac572b",
+  "omr": "sunnmore",
+  "kommune": "Ålesund",
+  "lat": 62.472,
+  "lon": 6.154,
+  "sek": 8.6,
+  "tekst": "Så i høst så har jeg holdt på og kappa ved. stabla ved, slik at veden får tørke skikkelig.",
+  "kb": 34,
+  "niva": {
+   "rms": -22.7,
+   "topp": -7.5,
+   "forst": 3.7
+  }
+ },
+ {
+  "id": "1bc342ce70",
+  "taler": "a0d955e3",
+  "omr": "sogn",
+  "kommune": "Leikanger",
+  "lat": 61.18,
+  "lon": 6.81,
+  "sek": 8.1,
+  "tekst": "Fordi fjellturer var noe av det beste som finnes. Sjøl om kanskje det høljregna, så var det verdt det.",
+  "kb": 32,
+  "niva": {
+   "rms": -21.8,
+   "topp": -7.4,
+   "forst": 2.8
+  }
+ },
+ {
+  "id": "9638502e75",
+  "taler": "69688b0d",
+  "omr": "nordfjord-sunnfjord",
+  "kommune": "Eid",
+  "lat": 61.91,
+  "lon": 5.99,
+  "sek": 8.7,
+  "tekst": "Egentlig en sånn klubb for folk som reiser til forskjellige plasser i verden.",
+  "kb": 34,
+  "niva": {
+   "rms": -28.6,
+   "topp": -12.9,
+   "forst": 9.6
+  }
+ },
+ {
+  "id": "adbca04a1d",
+  "taler": "6aea9cca",
+  "omr": "nordfjord-sunnfjord",
+  "kommune": "Jølster",
+  "lat": 61.57,
+  "lon": 6.48,
+  "sek": 5.5,
+  "tekst": "Jeg ville at vi skulle dra inn med en gang, men far meinte at vi fikk nå vente litt.",
+  "kb": 22,
+  "niva": {
+   "rms": -22.6,
+   "topp": -6.4,
+   "forst": 3.6
+  }
+ },
+ {
+  "id": "ae7ee0d1ea",
+  "taler": "6aea9cca",
+  "omr": "nordfjord-sunnfjord",
+  "kommune": "Jølster",
+  "lat": 61.57,
+  "lon": 6.48,
+  "sek": 5.2,
+  "tekst": "Sjøl om det kunne være litt skummelt, var jeg aldri redd med far ved årene.",
+  "kb": 21,
+  "niva": {
+   "rms": -22.1,
+   "topp": -6.6,
+   "forst": 3.1
+  }
+ },
+ {
+  "id": "a622dfe040",
+  "taler": "8fbf1a0f",
+  "omr": "sogn",
+  "kommune": "Hyllestad",
+  "lat": 61.171,
+  "lon": 5.293,
+  "sek": 8,
+  "tekst": "Det var sol alle dagene. Så ikke en eneste sky, og…",
+  "kb": 32,
+  "niva": {
+   "rms": -24.4,
+   "topp": -8,
+   "forst": 5.4
+  }
+ },
+ {
+  "id": "2d0dbe0870",
+  "taler": "f51d10aa",
+  "omr": "nordfjord-sunnfjord",
+  "kommune": "Flora",
+  "lat": 61.6,
+  "lon": 5.03,
+  "sek": 5.3,
+  "tekst": "Vi fikk en seilfisk, det er en sverdfisk, på over tretti kilo.",
+  "kb": 21,
+  "niva": {
+   "rms": -25,
+   "topp": -6.9,
+   "forst": 5.9
+  }
+ },
+ {
+  "id": "a6966544aa",
+  "taler": "ae87525e",
+  "omr": "sogn",
+  "kommune": "Sogndal",
+  "lat": 61.23,
+  "lon": 7.101,
+  "sek": 6.9,
+  "tekst": "Og aldri har jeg vel vært så glad for et uavgjort-resultat som den kvelden der, da, da…",
+  "kb": 27,
+  "niva": {
+   "rms": -20.7,
+   "topp": -5.3,
+   "forst": 1.7
+  }
+ },
+ {
+  "id": "043d5831d3",
+  "taler": "bab328d2",
+  "omr": "nordfjord-sunnfjord",
+  "kommune": "Førde",
+  "lat": 61.45,
+  "lon": 5.86,
+  "sek": 9.2,
+  "tekst": "Det er jeg òg, men problemet er at jeg kommer som regel ikke opp på brettet og blir kasta inn på land.",
+  "kb": 36,
+  "niva": {
+   "rms": -20,
+   "topp": -3.3,
+   "forst": 1
+  }
+ },
+ {
+  "id": "6675aac12e",
+  "taler": "bab328d2",
+  "omr": "nordfjord-sunnfjord",
+  "kommune": "Førde",
+  "lat": 61.45,
+  "lon": 5.86,
+  "sek": 7.5,
+  "tekst": "Jeg har surfa litt før, men ikke så veldig mye.",
+  "kb": 30,
+  "niva": {
+   "rms": -21.5,
+   "topp": -4.5,
+   "forst": 2.5
+  }
+ },
+ {
+  "id": "19d5fcbc8f",
+  "taler": "467ebd96",
+  "omr": "nordfjord-sunnfjord",
+  "kommune": "Hornindal",
+  "lat": 61.97,
+  "lon": 6.53,
+  "sek": 9.1,
+  "tekst": "For da hadde det blitt såpass stor slitasje at kjedet det dreiv og hoppa på tannhjula stadig vekk.",
+  "kb": 36,
+  "niva": {
+   "rms": -26.2,
+   "topp": -10.5,
+   "forst": 7.2
+  }
+ },
+ {
+  "id": "16c9d5d435",
+  "taler": "566c70b3",
+  "omr": "nordfjord-sunnfjord",
+  "kommune": "Jølster",
+  "lat": 61.57,
+  "lon": 6.48,
+  "sek": 11,
+  "tekst": "Nå har det tatt så mye tid å bygge hytte og bygge anneks og få orden på alt, at jeg syns vi har fått reist altfor lite rundt omkring.",
+  "kb": 43,
+  "niva": {
+   "rms": -22.4,
+   "topp": -5.4,
+   "forst": 3.4
+  }
+ },
+ {
+  "id": "bdc1536093",
+  "taler": "fa0f82f1",
+  "omr": "hordaland",
+  "kommune": "Lindås",
+  "lat": 60.55,
+  "lon": 5.29,
+  "sek": 9.5,
+  "tekst": "Og det er sånn typisk… Ja, gruvearbeiderne, de spilte gjerne i brassband for å opprettholde lungekapasiteten sin.",
+  "kb": 38,
+  "niva": {
+   "rms": -23,
+   "topp": -4.5,
+   "forst": 3.5
+  }
+ },
+ {
+  "id": "c9316d8eeb",
+  "taler": "b9d0206d",
+  "omr": "hordaland",
+  "kommune": "Kvinnherad",
+  "lat": 59.928,
+  "lon": 6.037,
+  "sek": 7.1,
+  "tekst": "Og heile tida være på hugget i tilfelle noe uventa dukker opp. Og det setter jeg stor pris på.",
+  "kb": 28,
+  "niva": {
+   "rms": -24.4,
+   "topp": -8.6,
+   "forst": 5.4
+  }
+ },
+ {
+  "id": "d4d8f132a4",
+  "taler": "2bc3e04d",
+  "omr": "hordaland",
+  "kommune": "Stord",
+  "lat": 59.808,
+  "lon": 5.466,
+  "sek": 8.8,
+  "tekst": "Så det hadde vært fint om flere ville være med å bruke naturen på den måten.",
+  "kb": 35,
+  "niva": {
+   "rms": -22.3,
+   "topp": -6.1,
+   "forst": 3.3
+  }
+ },
+ {
+  "id": "0b956e48c7",
+  "taler": "2bc3e04d",
+  "omr": "hordaland",
+  "kommune": "Stord",
+  "lat": 59.808,
+  "lon": 5.466,
+  "sek": 8.3,
+  "tekst": "Jeg tror det der med å gå ut i naturen og sanke er noe som er på vei vekk.",
+  "kb": 33,
+  "niva": {
+   "rms": -23,
+   "topp": -10,
+   "forst": 4
+  }
+ },
+ {
+  "id": "927006ad3a",
+  "taler": "072b0420",
+  "omr": "bergen",
+  "kommune": "Bergen",
+  "lat": 60.39,
+  "lon": 5.32,
+  "sek": 6.1,
+  "tekst": "Så det var ganske spennende å finne ut om formen holdt til å gå lange dagsmarsjer.",
+  "kb": 24,
+  "niva": {
+   "rms": -19.4,
+   "topp": -5.4,
+   "forst": 0.4
+  }
+ },
+ {
+  "id": "b7ab138db0",
+  "taler": "072b0420",
+  "omr": "bergen",
+  "kommune": "Bergen",
+  "lat": 60.39,
+  "lon": 5.32,
+  "sek": 7,
+  "tekst": "Med god mat, hyggelig stemning, hyggelig vertsfolk. Med alle bekvemmeligheter.",
+  "kb": 28,
+  "niva": {
+   "rms": -20,
+   "topp": -4,
+   "forst": 1
+  }
+ },
+ {
+  "id": "46dd5eef83",
+  "taler": "229fd5aa",
+  "omr": "bergen",
+  "kommune": "Bergen",
+  "lat": 60.39,
+  "lon": 5.32,
+  "sek": 8.7,
+  "tekst": "Både fire utebaner som vi kan bruke om sommeren, og to innebaner som kan brukes hele året.",
+  "kb": 34,
+  "niva": {
+   "rms": -23.3,
+   "topp": -8.8,
+   "forst": 4.3
+  }
+ },
+ {
+  "id": "e917bf6bfb",
+  "taler": "58480854",
+  "omr": "stavanger-jaeren",
+  "kommune": "Sandnes",
+  "lat": 58.845,
+  "lon": 5.829,
+  "sek": 9,
+  "tekst": "Må stå opp grytidlig i morgen, da, til å dra til flyplassen. Skal dra halv sju. Så det blir en nattbuss, morgenbuss.",
+  "kb": 35,
+  "niva": {
+   "rms": -25.2,
+   "topp": -7.7,
+   "forst": 6.2
+  }
+ },
+ {
+  "id": "930ac9671c",
+  "taler": "f82da95c",
+  "omr": "hordaland",
+  "kommune": "Vaksdal",
+  "lat": 60.607,
+  "lon": 5.816,
+  "sek": 7.1,
+  "tekst": "Dette her er murer ifra, nja… Ja, det er nå vel ifra atten søttiåra, de også, tror jeg, det er ett påbygg som skal ned.",
+  "kb": 28,
+  "niva": {
+   "rms": -31,
+   "topp": -14.4,
+   "forst": 12
+  }
+ },
+ {
+  "id": "5e455750d4",
+  "taler": "f82da95c",
+  "omr": "hordaland",
+  "kommune": "Vaksdal",
+  "lat": 60.607,
+  "lon": 5.816,
+  "sek": 5.6,
+  "tekst": "Og så prøver vi og skal beholde de gamle steinmurene.",
+  "kb": 22,
+  "niva": {
+   "rms": -26,
+   "topp": -11.7,
+   "forst": 7
+  }
+ },
+ {
+  "id": "466e68e6fe",
+  "taler": "bc913310",
+  "omr": "haugalandet",
+  "kommune": "Haugesund",
+  "lat": 59.41,
+  "lon": 5.276,
+  "sek": 8.6,
+  "tekst": "Så gjerne ikke over ei mil. Kanskje halvannen mil. Så det liker jeg å gjøre. Så det…",
+  "kb": 34,
+  "niva": {
+   "rms": -25.4,
+   "topp": -12.2,
+   "forst": 6.4
+  }
+ },
+ {
+  "id": "fe9c7cb534",
+  "taler": "bc913310",
+  "omr": "haugalandet",
+  "kommune": "Haugesund",
+  "lat": 59.41,
+  "lon": 5.276,
+  "sek": 8.3,
+  "tekst": "Så jeg må, ja, tydeligvis trene litt mer, ser det ut til. Så det…",
+  "kb": 33,
+  "niva": {
+   "rms": -25.1,
+   "topp": -9.1,
+   "forst": 6.1
+  }
+ },
+ {
+  "id": "4148401cd7",
+  "taler": "8f86d0fb",
+  "omr": "haugalandet",
+  "kommune": "Karmøy",
+  "lat": 59.25,
+  "lon": 5.25,
+  "sek": 6.3,
+  "tekst": "Det var utrolig herlig. En dag så leide vi bil og kjørte rundt på øya.",
+  "kb": 25,
+  "niva": {
+   "rms": -21,
+   "topp": -6.4,
+   "forst": 2
+  }
+ },
+ {
+  "id": "863d2e21be",
+  "taler": "c62bde76",
+  "omr": "bergen",
+  "kommune": "Bergen",
+  "lat": 60.39,
+  "lon": 5.32,
+  "sek": 9,
+  "tekst": "Ja, bare være sammen med venner og slappe av og kose seg. Så da blir det veldig kjekt å se igjen venninner og venner og…",
+  "kb": 36,
+  "niva": {
+   "rms": -24.3,
+   "topp": -6.6,
+   "forst": 5.3
+  }
+ },
+ {
+  "id": "128d543765",
+  "taler": "82a59b63",
+  "omr": "bergen",
+  "kommune": "Fana",
+  "lat": 60.32,
+  "lon": 5.36,
+  "sek": 6.5,
+  "tekst": "Så i sommer så måtte jeg… Var ute i skogen med motorsagen.",
+  "kb": 26,
+  "niva": {
+   "rms": -29.1,
+   "topp": -14.3,
+   "forst": 10.1
+  }
+ },
+ {
+  "id": "ad7b793c77",
+  "taler": "82a59b63",
+  "omr": "bergen",
+  "kommune": "Fana",
+  "lat": 60.32,
+  "lon": 5.36,
+  "sek": 8.9,
+  "tekst": "Ja, det er til og med så stille at bare en humle som kommer forbi, høres nesten ut som et jetfly så mye som den bråker.",
+  "kb": 35,
+  "niva": {
+   "rms": -28.5,
+   "topp": -13,
+   "forst": 9.5
+  }
+ },
+ {
+  "id": "7568555108",
+  "taler": "8130efdc",
+  "omr": "stavanger-jaeren",
+  "kommune": "Time",
+  "lat": 58.723,
+  "lon": 5.765,
+  "sek": 7.3,
+  "tekst": "Det som er fint med hytta, ja, det er mange ting, forresten, men for det første så er der fint der nesten heile året.",
+  "kb": 29,
+  "niva": {
+   "rms": -22.6,
+   "topp": -5.1,
+   "forst": 3.6
+  }
+ },
+ {
+  "id": "b5d8c1cbd7",
+  "taler": "90b09e6b",
+  "omr": "bergen",
+  "kommune": "Bergen",
+  "lat": 60.39,
+  "lon": 5.32,
+  "sek": 5.9,
+  "tekst": "Alt ettersom hvor vi hadde lyst å reise. Var ganske masse folk der nede.",
+  "kb": 23,
+  "niva": {
+   "rms": -26.3,
+   "topp": -5.3,
+   "forst": 4.3
+  }
+ },
+ {
+  "id": "9a0121f3bb",
+  "taler": "564aa444",
+  "omr": "bergen",
+  "kommune": "Bergen",
+  "lat": 60.39,
+  "lon": 5.32,
+  "sek": 6.5,
+  "tekst": "Så jeg måtte bare gjøre så godt jeg kunne, og virkelig, virkelig bare prøve å snakke fransk hele tiden.",
+  "kb": 26,
+  "niva": {
+   "rms": -22.1,
+   "topp": -6.2,
+   "forst": 3.1
+  }
+ },
+ {
+  "id": "d9e9d3b39a",
+  "taler": "564aa444",
+  "omr": "bergen",
+  "kommune": "Bergen",
+  "lat": 60.39,
+  "lon": 5.32,
+  "sek": 9.3,
+  "tekst": "Sånn at da hadde man på en måte alltid hatt mulighet til å snakke norsk hvis det var noe man virkelig trengte å uttrykke på en måte som man kun klarer på norsk, da.",
+  "kb": 37,
+  "niva": {
+   "rms": -24.8,
+   "topp": -6.8,
+   "forst": 5.8
+  }
+ },
+ {
+  "id": "091d4c9842",
+  "taler": "cd1634b2",
+  "omr": "stavanger-jaeren",
+  "kommune": "Stavanger",
+  "lat": 58.97,
+  "lon": 5.731,
+  "sek": 5.7,
+  "tekst": "Og vannet er forholdsvis kaldt, men det går an å bade.",
+  "kb": 23,
+  "niva": {
+   "rms": -22,
+   "topp": -2.8,
+   "forst": 1.8
+  }
+ },
+ {
+  "id": "0738939ef0",
+  "taler": "22d3bb68",
+  "omr": "haugalandet",
+  "kommune": "Karmøy",
+  "lat": 59.25,
+  "lon": 5.25,
+  "sek": 6.9,
+  "tekst": "Og foreløpig er vi kommet så langt at vi har fått ett anbud fra én snekker.",
+  "kb": 27,
+  "niva": {
+   "rms": -22.6,
+   "topp": -6.3,
+   "forst": 3.6
+  }
+ },
+ {
+  "id": "a55c5e468f",
+  "taler": "22d3bb68",
+  "omr": "haugalandet",
+  "kommune": "Karmøy",
+  "lat": 59.25,
+  "lon": 5.25,
+  "sek": 8.2,
+  "tekst": "For det første var det umulig å få tak i håndverkere som var villig til å gi oss et fast anbud.",
+  "kb": 32,
+  "niva": {
+   "rms": -23.2,
+   "topp": -7.6,
+   "forst": 4.2
+  }
+ },
+ {
+  "id": "70362a7360",
+  "taler": "93f84275",
+  "omr": "haugalandet",
+  "kommune": "Karmøy",
+  "lat": 59.25,
+  "lon": 5.25,
+  "sek": 10,
+  "tekst": "Når jeg lager mat, så liker jeg å lage forskjellige ting. Jeg liker å lage italiensk mat og liker å lage litt fransk mat, og, ja, forskjellig, da.",
+  "kb": 40,
+  "niva": {
+   "rms": -22.3,
+   "topp": -4.9,
+   "forst": 3.3
+  }
+ },
+ {
+  "id": "aa8aab48af",
+  "taler": "93f84275",
+  "omr": "haugalandet",
+  "kommune": "Karmøy",
+  "lat": 59.25,
+  "lon": 5.25,
+  "sek": 6.7,
+  "tekst": "Det som jeg kanskje syns er best, og det som jeg er blitt ganske god på å lage, er sjøkreps.",
+  "kb": 26,
+  "niva": {
+   "rms": -24.6,
+   "topp": -6.9,
+   "forst": 5.6
+  }
+ },
+ {
+  "id": "1b4119cfc3",
+  "taler": "195bea0a",
+  "omr": "sorlandet",
+  "kommune": "Kristiansand",
+  "lat": 58.147,
+  "lon": 7.996,
+  "sek": 9.3,
+  "tekst": "Og alle hadde det egentlig veldig, veldig godt på nyttårsaften. Og…",
+  "kb": 37,
+  "niva": {
+   "rms": -20.2,
+   "topp": -4.6,
+   "forst": 1.2
+  }
+ },
+ {
+  "id": "e955e01b0b",
+  "taler": "8595c2c1",
+  "omr": "sorlandet",
+  "kommune": "Sirdal",
+  "lat": 58.862,
+  "lon": 6.813,
+  "sek": 5.6,
+  "tekst": "Og der har vi sånn regel at du må være med på tjue løp, så får du premie.",
+  "kb": 22,
+  "niva": {
+   "rms": -23.9,
+   "topp": -9.3,
+   "forst": 4.9
+  }
+ },
+ {
+  "id": "30431b19f7",
+  "taler": "1a1dc875",
+  "omr": "sorlandet",
+  "kommune": "Arendal",
+  "lat": 58.467,
+  "lon": 8.767,
+  "sek": 7.4,
+  "tekst": "Og det gjorde han. Og så satt vi opp en forstilling fra en gammel bil, med forhjulslager og aksling og greier.",
+  "kb": 29,
+  "niva": {
+   "rms": -21.2,
+   "topp": -4.8,
+   "forst": 2.2
+  }
+ },
+ {
+  "id": "f53799c2cc",
+  "taler": "e5a34ccc",
+  "omr": "sorlandet",
+  "kommune": "Farsund",
+  "lat": 58.083,
+  "lon": 6.753,
+  "sek": 5.9,
+  "tekst": "Så på enkelte sommerdager så kan det være rimelig godt og varmt.",
+  "kb": 23,
+  "niva": {
+   "rms": -22.5,
+   "topp": -7.1,
+   "forst": 3.5
+  }
+ },
+ {
+  "id": "e61fe1d21a",
+  "taler": "9466923b",
+  "omr": "sorlandet",
+  "kommune": "Vennesla",
+  "lat": 58.311,
+  "lon": 7.857,
+  "sek": 6,
+  "tekst": "Og det var skjønt å slippe det dårlige norske været og få seg litt sol på kroppen.",
+  "kb": 24,
+  "niva": {
+   "rms": -27.8,
+   "topp": -8.8,
+   "forst": 7.8
+  }
+ },
+ {
+  "id": "f653487826",
+  "taler": "b7dab479",
+  "omr": "sorlandet",
+  "kommune": "Hisøy",
+  "lat": 58.44,
+  "lon": 8.72,
+  "sek": 7.1,
+  "tekst": "Så nå står båten mye i hagen. Og der står den under epletrærne.",
+  "kb": 28,
+  "niva": {
+   "rms": -25.1,
+   "topp": -8.2,
+   "forst": 6.1
+  }
+ },
+ {
+  "id": "6b706e6be6",
+  "taler": "29612c12",
+  "omr": "innlandet",
+  "kommune": "Ringsaker",
+  "lat": 61.024,
+  "lon": 10.802,
+  "sek": 6.9,
+  "tekst": "Viktigste er egentlig å være ute, sove i telt, mest mulig friluftsliv.",
+  "kb": 27,
+  "niva": {
+   "rms": -23.3,
+   "topp": -7.8,
+   "forst": 4.3
+  }
+ },
+ {
+  "id": "5ab2b3c981",
+  "taler": "29612c12",
+  "omr": "innlandet",
+  "kommune": "Ringsaker",
+  "lat": 61.024,
+  "lon": 10.802,
+  "sek": 10.5,
+  "tekst": "Da er det torsdag til søndag med rafting og juving og brupendling og mye forskjellige andre aktiviteter, da.",
+  "kb": 41,
+  "niva": {
+   "rms": -21.4,
+   "topp": -5.4,
+   "forst": 2.4
+  }
+ },
+ {
+  "id": "897496d1e0",
+  "taler": "a2126871",
+  "omr": "vestfold-telemark",
+  "kommune": "Tønsberg",
+  "lat": 59.298,
+  "lon": 10.424,
+  "sek": 5.5,
+  "tekst": "Og så reiste jeg jorda rundt og snakka litt forskjellige språk.",
+  "kb": 22,
+  "niva": {
+   "rms": -22.2,
+   "topp": -7.2,
+   "forst": 3.2
+  }
+ },
+ {
+  "id": "2ba552244b",
+  "taler": "c21069e8",
+  "omr": "innlandet",
+  "kommune": "Østre Toten",
+  "lat": 60.613,
+  "lon": 10.916,
+  "sek": 9.4,
+  "tekst": "Vi hadde en konsert hvor det kosta tjue kroner å komme inn, og det ble servert kaker. Og den dreiv vel på i en tre kvarters tid.",
+  "kb": 37,
+  "niva": {
+   "rms": -24,
+   "topp": -7.4,
+   "forst": 5
+  }
+ },
+ {
+  "id": "d576a0b3a2",
+  "taler": "c21069e8",
+  "omr": "innlandet",
+  "kommune": "Østre Toten",
+  "lat": 60.613,
+  "lon": 10.916,
+  "sek": 10,
+  "tekst": "Helt til siste stopp, og så måtte vi gå en halvtime i djup snø. Vi tryna og datt gjennom snøen på vei til hytta.",
+  "kb": 40,
+  "niva": {
+   "rms": -23.7,
+   "topp": -8.6,
+   "forst": 4.7
+  }
+ },
+ {
+  "id": "079de06b66",
+  "taler": "c77a01be",
+  "omr": "innlandet",
+  "kommune": "Lillehammer",
+  "lat": 61.115,
+  "lon": 10.467,
+  "sek": 6.3,
+  "tekst": "En stor eng utenfor hytta, et lite vann nedenfor, det var robåt til.",
+  "kb": 25,
+  "niva": {
+   "rms": -24,
+   "topp": -12,
+   "forst": 5
+  }
+ },
+ {
+  "id": "991a0bc628",
+  "taler": "bf4218c0",
+  "omr": "vestfold-telemark",
+  "kommune": "Skien",
+  "lat": 59.208,
+  "lon": 9.553,
+  "sek": 5.5,
+  "tekst": "Og gleder meg til en ny sesong nå etter vinteren. Ja.",
+  "kb": 22,
+  "niva": {
+   "rms": -24.6,
+   "topp": -7.5,
+   "forst": 5.6
+  }
+ },
+ {
+  "id": "d155438d2d",
+  "taler": "bf4218c0",
+  "omr": "vestfold-telemark",
+  "kommune": "Skien",
+  "lat": 59.208,
+  "lon": 9.553,
+  "sek": 8.1,
+  "tekst": "Tidligere så hadde jeg holdt på med fotball. Men jeg var litt lei, og ville gjøre noe annet.",
+  "kb": 32,
+  "niva": {
+   "rms": -21.8,
+   "topp": -7,
+   "forst": 2.8
+  }
+ },
+ {
+  "id": "96b25283b5",
+  "taler": "ab02d7e0",
+  "omr": "vestfold-telemark",
+  "kommune": "Sandefjord",
+  "lat": 59.129,
+  "lon": 10.22,
+  "sek": 5.2,
+  "tekst": "Og der så vi på den store borgen hvor det skulle være en militærtattoo.",
+  "kb": 21,
+  "niva": {
+   "rms": -25.3,
+   "topp": -9.3,
+   "forst": 6.3
+  }
+ },
+ {
+  "id": "49c23145fd",
+  "taler": "ab02d7e0",
+  "omr": "vestfold-telemark",
+  "kommune": "Sandefjord",
+  "lat": 59.129,
+  "lon": 10.22,
+  "sek": 5.4,
+  "tekst": "Deretter så dro vi rundt på forskjellige steder. Vi var på mange historiske besøk.",
+  "kb": 22,
+  "niva": {
+   "rms": -22.4,
+   "topp": -3.8,
+   "forst": 2.8
+  }
+ },
+ {
+  "id": "9c7c89798c",
+  "taler": "47194332",
+  "omr": "vestfold-telemark",
+  "kommune": "Larvik",
+  "lat": 59.053,
+  "lon": 10.035,
+  "sek": 6.1,
+  "tekst": "Været var akkurat sånn som yr.no sa at det skulle bli.",
+  "kb": 24,
+  "niva": {
+   "rms": -21.6,
+   "topp": -8.8,
+   "forst": 2.6
+  }
+ },
+ {
+  "id": "d0809d28fa",
+  "taler": "fdac3685",
+  "omr": "akershus",
+  "kommune": "Bærum",
+  "lat": 59.89,
+  "lon": 10.526,
+  "sek": 8.6,
+  "tekst": "Sånn kom og la seg i fanget ditt og lå inntil deg og ville sove. Så det var jo mye koseligere dét enn en katt som bare la seg på andre siden av sofaen.",
+  "kb": 34,
+  "niva": {
+   "rms": -23.3,
+   "topp": -5.8,
+   "forst": 4.3
+  }
+ },
+ {
+  "id": "94024c0754",
+  "taler": "62bcbb44",
+  "omr": "oslo",
+  "kommune": "Oslo",
+  "lat": 59.91,
+  "lon": 10.75,
+  "sek": 6.3,
+  "tekst": "Jeg har lært alle de åtte gradene og tatt diploma, noe jeg er veldig stolt over. Og jeg har fullført dansen.",
+  "kb": 25,
+  "niva": {
+   "rms": -21.3,
+   "topp": -5.1,
+   "forst": 2.3
+  }
+ },
+ {
+  "id": "0d771e5ba2",
+  "taler": "62bcbb44",
+  "omr": "oslo",
+  "kommune": "Oslo",
+  "lat": 59.91,
+  "lon": 10.75,
+  "sek": 6.2,
+  "tekst": "Å gå på den dansen hver uke har vært utrolig morsomt, og jeg har lært så mye.",
+  "kb": 24,
+  "niva": {
+   "rms": -20.7,
+   "topp": -5.5,
+   "forst": 1.7
+  }
+ },
+ {
+  "id": "fc955fab59",
+  "taler": "5f66f800",
+  "omr": "akershus",
+  "kommune": "Ås",
+  "lat": 59.66,
+  "lon": 10.784,
+  "sek": 8.3,
+  "tekst": "Jeg driver og spiller vannpolo. Tenkte jeg skulle prøve å forklare reglene. Vannpolo, det er litt som håndball i vann.",
+  "kb": 33,
+  "niva": {
+   "rms": -27.7,
+   "topp": -8.8,
+   "forst": 7.8
+  }
+ },
+ {
+  "id": "5423e600ea",
+  "taler": "5f66f800",
+  "omr": "akershus",
+  "kommune": "Ås",
+  "lat": 59.66,
+  "lon": 10.784,
+  "sek": 6.2,
+  "tekst": "Det er ikke lov å ha ballen under vann eller ta imot ballen med to hender.",
+  "kb": 25,
+  "niva": {
+   "rms": -25.1,
+   "topp": -9.6,
+   "forst": 6.1
+  }
+ },
+ {
+  "id": "68fbd55494",
+  "taler": "59667b17",
+  "omr": "akershus",
+  "kommune": "Sørum",
+  "lat": 59.99,
+  "lon": 11.25,
+  "sek": 11.1,
+  "tekst": "Oppleve ting, dra på turne, reise rundt omkring i hele verden. Det er opplevelser, erfaringer, du får sangtrening, for all del.",
+  "kb": 44,
+  "niva": {
+   "rms": -24.6,
+   "topp": -7,
+   "forst": 5.6
+  }
+ },
+ {
+  "id": "9852194148",
+  "taler": "59667b17",
+  "omr": "akershus",
+  "kommune": "Sørum",
+  "lat": 59.99,
+  "lon": 11.25,
+  "sek": 10.6,
+  "tekst": "Gode venner, som stiller opp og som er der, da. Og du er der for dem, på en måte.",
+  "kb": 42,
+  "niva": {
+   "rms": -24.7,
+   "topp": -6,
+   "forst": 5
+  }
+ },
+ {
+  "id": "cd6173d619",
+  "taler": "579efd94",
+  "omr": "akershus",
+  "kommune": "Lørenskog",
+  "lat": 59.899,
+  "lon": 10.964,
+  "sek": 8.1,
+  "tekst": "Og skulle starte bilen, fikk ikke opp bildøra. Prøvde jeg den andre bildøra, den gikk heller ikke opp.",
+  "kb": 32,
+  "niva": {
+   "rms": -20.1,
+   "topp": -3.9,
+   "forst": 1.1
+  }
+ },
+ {
+  "id": "aaf5a52a3c",
+  "taler": "2e800a97",
+  "omr": "oslo",
+  "kommune": "Oslo",
+  "lat": 59.91,
+  "lon": 10.75,
+  "sek": 8.9,
+  "tekst": "Det var knallgøy. Får presset lite grann på høydeskrekken. Så det er jo litt artig.",
+  "kb": 35,
+  "niva": {
+   "rms": -20.6,
+   "topp": -4.5,
+   "forst": 1.6
+  }
+ },
+ {
+  "id": "e9dd651cbd",
+  "taler": "2e800a97",
+  "omr": "oslo",
+  "kommune": "Oslo",
+  "lat": 59.91,
+  "lon": 10.75,
+  "sek": 6,
+  "tekst": "Klarte det aller enkleste, og var egentlig storfornøyd med dagen da jeg kom hjem.",
+  "kb": 24,
+  "niva": {
+   "rms": -22.8,
+   "topp": -7,
+   "forst": 3.8
+  }
+ },
+ {
+  "id": "bf8439e2b5",
+  "taler": "482914c7",
+  "omr": "vestfold-telemark",
+  "kommune": "Nøtterøy",
+  "lat": 59.2,
+  "lon": 10.41,
+  "sek": 8.8,
+  "tekst": "Og de har jeg alltid hatt lyst til å se. Så dem gleder jeg meg veldig til å se. Ellers så har jeg vært på hytteturer i sommer.",
+  "kb": 35,
+  "niva": {
+   "rms": -25.6,
+   "topp": -10,
+   "forst": 6.6
+  }
+ },
+ {
+  "id": "96b94487dc",
+  "taler": "482914c7",
+  "omr": "vestfold-telemark",
+  "kommune": "Nøtterøy",
+  "lat": 59.2,
+  "lon": 10.41,
+  "sek": 5.4,
+  "tekst": "Og det er alltid veldig koselig. Og det var… Programmet var ikke så bra i år.",
+  "kb": 21,
+  "niva": {
+   "rms": -25.5,
+   "topp": -11.7,
+   "forst": 6.5
+  }
+ },
+ {
+  "id": "0ebe2842f7",
+  "taler": "f7000c37",
+  "omr": "sogn",
+  "kommune": "Gulen",
+  "lat": 61.024,
+  "lon": 5.119,
+  "sek": 11.4,
+  "tekst": "Med hytter der du kan velge det komfortnivået du vil, og du kan ta med deg så mye å bære som du vil, og du kan få den oppdekninga som du ønsker deg.",
+  "kb": 45,
+  "niva": {
+   "rms": -35.5,
+   "topp": -14.4,
+   "forst": 13.3
+  }
+ },
+ {
+  "id": "27391e10ec",
+  "taler": "ab0b089d",
+  "omr": "trondheim",
+  "kommune": "Trondheim",
+  "lat": 63.428,
+  "lon": 10.397,
+  "sek": 8.8,
+  "tekst": "Og ikke noe mye kapasitet. Pluss at ladepunktene for elbil, det er jo katastrofalt dårlig.",
+  "kb": 35,
+  "niva": {
+   "rms": -23.7,
+   "topp": -8.8,
+   "forst": 4.7
+  }
+ },
+ {
+  "id": "e999dce921",
+  "taler": "762888ee",
+  "omr": "akershus",
+  "kommune": "Bærum",
+  "lat": 59.89,
+  "lon": 10.526,
+  "sek": 7.7,
+  "tekst": "Og begynte med kettlebells, som er en veldig fin styrketrening av hele core-muskulaturen.",
+  "kb": 30,
+  "niva": {
+   "rms": -22.6,
+   "topp": -7.3,
+   "forst": 3.6
+  }
+ },
+ {
+  "id": "3c475bf6f7",
+  "taler": "4e33928f",
+  "omr": "trondelag",
+  "kommune": "Meråker",
+  "lat": 63.438,
+  "lon": 11.849,
+  "sek": 7.4,
+  "tekst": "Etter hvert så vil dem fortsette å støype gulv i bunn der og fortsette med vegger og fortsette bortover tomten etter hvert.",
+  "kb": 29,
+  "niva": {
+   "rms": -22.8,
+   "topp": -6.5,
+   "forst": 3.8
+  }
+ },
+ {
+  "id": "4a2cce7dda",
+  "taler": "4e33928f",
+  "omr": "trondelag",
+  "kommune": "Meråker",
+  "lat": 63.438,
+  "lon": 11.849,
+  "sek": 9.2,
+  "tekst": "I startprosessen har dem gravd seg ned gjennom sandbotnen. Det er gammel elvebunn som dem graver seg ned gjennom.",
+  "kb": 36,
+  "niva": {
+   "rms": -22,
+   "topp": -5.1,
+   "forst": 3
+  }
+ },
+ {
+  "id": "6d080f9ea6",
+  "taler": "adb1f35a",
+  "omr": "hordaland",
+  "kommune": "Stord",
+  "lat": 59.808,
+  "lon": 5.466,
+  "sek": 5.9,
+  "tekst": "Og det er veldig flott å kunne utfolde seg i den flotte norske naturen og…",
+  "kb": 23,
+  "niva": {
+   "rms": -26.3,
+   "topp": -9.3,
+   "forst": 7.3
+  }
+ },
+ {
+  "id": "463f6942e1",
+  "taler": "adb1f35a",
+  "omr": "hordaland",
+  "kommune": "Stord",
+  "lat": 59.808,
+  "lon": 5.466,
+  "sek": 5.4,
+  "tekst": "Nå er jeg ikke så veldig god. Jeg holder det på et folkelig nivå.",
+  "kb": 21,
+  "niva": {
+   "rms": -25.5,
+   "topp": -4.8,
+   "forst": 3.8
+  }
+ },
+ {
+  "id": "076aac8b83",
+  "taler": "2865b9cc",
+  "omr": "stavanger-jaeren",
+  "kommune": "Stavanger",
+  "lat": 58.97,
+  "lon": 5.731,
+  "sek": 7.9,
+  "tekst": "Dette blir en veldig travel uke. Jeg har mye å gjøre. Dagen i dag…",
+  "kb": 31,
+  "niva": {
+   "rms": -27.7,
+   "topp": -11.4,
+   "forst": 8.7
+  }
+ },
+ {
+  "id": "c92bc6a7bb",
+  "taler": "9a55ced5",
+  "omr": "trondheim",
+  "kommune": "Trondheim",
+  "lat": 63.428,
+  "lon": 10.397,
+  "sek": 8,
+  "tekst": "Det er jeg ikke helt sikker på. Vi skal være ganske glad for at vi ikke skulle sette opp et kjøkken. For det trur jeg har skjært seg.",
+  "kb": 32,
+  "niva": {
+   "rms": -23,
+   "topp": -4.8,
+   "forst": 3.8
+  }
+ },
+ {
+  "id": "3daf5456fa",
+  "taler": "d9db2c46",
+  "omr": "ostfold",
+  "kommune": "Halden",
+  "lat": 59.126,
+  "lon": 11.483,
+  "sek": 7.1,
+  "tekst": "Så det er veldig koselig å sitte nede på båthavna, i kaia der, om sommeren.",
+  "kb": 28,
+  "niva": {
+   "rms": -19.4,
+   "topp": -3.8,
+   "forst": 0.4
+  }
+ },
+ {
+  "id": "cbd6da6532",
+  "taler": "bef72d7f",
+  "omr": "oslo",
+  "kommune": "Oslo",
+  "lat": 59.91,
+  "lon": 10.75,
+  "sek": 9.5,
+  "tekst": "Ellers så gleder jeg meg veldig til jul. Og har veldig julestemning. Spist mye klementiner og pepperkaker allerede.",
+  "kb": 38,
+  "niva": {
+   "rms": -24.5,
+   "topp": -10.8,
+   "forst": 5.5
+  }
  }
 ]
