@@ -146,3 +146,19 @@ test('hentJson prøver på nytt ved 503 og nettfeil, men ikke ved 404', async ()
     assert.deepEqual(await kjor(['nett']), ['feil nett', 3]);
   } finally { globalThis.fetch = ekte; }
 });
+
+test('duell: nærmest vinner, likt gir poeng til begge, og kilometer avgjør til slutt', async () => {
+  const { duellVinner, duellUtfall, duellTittel, duellTekst, duellNavn } = await import('../site/js/logikk.js');
+  assert.deepEqual([duellVinner(10, 20), duellVinner(20, 10), duellVinner(5, 5)], [0, 1, null]);
+  const kamp = (...km) => duellUtfall(km.map((x) => ({ km: x, vinner: duellVinner(...x) })));
+  const n = ['Kari', 'Ola'];
+  let u = kamp([1, 2], [1, 2], [9, 2], [9, 2], [1, 2]);
+  assert.deepEqual(u, { poeng: [3, 2], km: [21, 10], vinner: 0, paaKm: false }); assert.equal(duellTittel(u, n).navn, 'Kari vant så vidt!');
+  u = kamp([9, 1], [9, 1], [9, 1], [9, 1], [9, 1]); assert.equal(u.vinner, 1); assert.equal(duellTittel(u, n).navn, 'Ola vant alt!');
+  u = kamp([5, 5], [1, 9], [9, 2], [1, 9], [9, 2]); assert.deepEqual(u.poeng, [3, 3]); assert.equal(u.vinner, 0); assert.equal(duellTittel(u, n).navn, 'Kari vant på målfoto!');
+  u = kamp([5, 5], [5, 5]); assert.equal(u.vinner, null); assert.equal(duellTittel(u, n).navn, 'Helt uavgjort!');
+  assert.deepEqual(duellUtfall([]).poeng, [0, 0]);
+  const t = duellTekst({ utfall: kamp([1, 2]), navn: n, url: 'https://koredufra.no' }); assert.ok(t.endsWith('https://koredufra.no/duell/')); assert.match(t, /Kari 1–0 Ola/);
+  assert.deepEqual(duellNavn(['  Kari  N ', '']), ['Kari N', 'Spiller 2']); assert.deepEqual(duellNavn(['Per', 'per']), ['Per 1', 'per 2']);
+  assert.equal([...duellNavn(['😀'.repeat(20), 'x'])[0]].length, 14);
+});

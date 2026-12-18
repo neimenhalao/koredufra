@@ -93,6 +93,27 @@ export function velgFem(klipp, land, brukt = new Set(), rnd = Math.random, n = 5
 // Klipp spilleren kan få: aldri fra i dag eller senere, og ikke fra gårsdagen før den er spilt (ville røpt svarene).
 export const spillbare = (klipp, today, gaarsdagenSpilt) => klipp.filter((k) => k.dag < today && (k.dag !== today - 1 || gaarsdagenSpilt));
 
+// ---------- duell: to spillere, nærmest vinner ----------
+export const duellVinner = (a, b) => (a === b ? null : a < b ? 0 : 1);
+// Likt gir poeng til begge. Står det likt til slutt, vinner den som har bommet med færrest kilometer til sammen.
+export function duellUtfall(res) {
+  const poeng = [0, 0], km = [0, 0];
+  for (const r of res) for (const s of [0, 1]) { km[s] += r.km[s]; if (r.vinner === s || r.vinner == null) poeng[s]++; }
+  return { poeng, km, vinner: duellVinner(poeng[1], poeng[0]) ?? duellVinner(...km), paaKm: poeng[0] === poeng[1] && km[0] !== km[1] };
+}
+export function duellTittel({ poeng, km, vinner: v, paaKm }, navn) {
+  if (v == null) return { navn: 'Helt uavgjort!', under: `Dere bommet med ${fmt(km[0])} km hver. Her må det omkamp til.` };
+  const t = 1 - v, d = poeng[v] - poeng[t], sumKm = `Til sammen bommet ${navn[0]} med ${fmt(km[0])} km og ${navn[1]} med ${fmt(km[1])} km.`;
+  if (paaKm) return { navn: `${navn[v]} vant på målfoto!`, under: sumKm };
+  return { navn: `${navn[v]} vant${d >= 5 ? ' alt' : d >= 3 ? ' stort' : d === 1 ? ' så vidt' : ''}!`, under: sumKm };
+}
+export const duellTekst = ({ utfall, navn, url }) => `Dialektduell: ${navn[0]} ${utfall.poeng[0]}–${utfall.poeng[1]} ${navn[1]}\n${duellTittel(utfall, navn).navn}\nHvem av dere hører best hvor folk er fra?\n${url}/duell/`;
+// Navn til stillingen: korte, aldri tomme og aldri like
+export function duellNavn(felt) {
+  const n = felt.map((f, i) => [...String(f ?? '').replace(/\s+/g, ' ').trim()].slice(0, 14).join('').trim() || `Spiller ${i + 1}`);
+  return n[0].toLowerCase() === n[1].toLowerCase() ? n.map((x, i) => `${x} ${i + 1}`) : n;
+}
+
 // ---------- statistikk ----------
 export const gyldigeGjett = (v) => {
   const alle = Array.isArray(v?.guesses) ? v.guesses : [];

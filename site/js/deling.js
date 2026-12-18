@@ -16,7 +16,7 @@ async function delTekst(text, status) {
   status.textContent = (await kopier(text)) ? 'Kopiert! Lim inn i familiechatten.' : 'Klarte ikke å kopiere. Prøv bildet i stedet.';
 }
 
-export const deleknapper = () => `<div class="deleknapper"><button id="del" class="knapp hoved">Del og utfordre</button><button id="delbilde" class="knapp" disabled>Del som bilde</button></div><p class="kopiert" id="kopiert" role="status"></p>`;
+export const deleknapper = (tekst = 'Del og utfordre', klasse = ' hoved') => `<div class="deleknapper"><button id="del" class="knapp${klasse}">${tekst}</button><button id="delbilde" class="knapp" disabled>Del som bilde</button></div><p class="kopiert" id="kopiert" role="status"></p>`;
 
 // lagBilde: () => Promise<Blob>. onDel kalles én gang per trykk på en av deleknappene.
 export function bindDeling({ text, lagBilde, filnavn, onDel }) {

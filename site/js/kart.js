@@ -46,6 +46,7 @@ export class NorgesKart {
     this.svg.querySelectorAll('.fylke').forEach((p) => p.style.strokeWidth = 0.8 * s);
     this.lag.querySelectorAll('line').forEach((l) => { l.style.strokeWidth = 2.2 * s; l.style.strokeDasharray = `${6 * s} ${4 * s}`; });
     this.lag.querySelectorAll('.fasitnavn').forEach((t) => { t.style.fontSize = 13 * s + 'px'; t.setAttribute('dy', -t.dataset.dy * s); t.style.strokeWidth = 3.5 * s; });
+    this.lag.querySelectorAll('.pinnebokstav').forEach((t) => { t.style.fontSize = 12 * s + 'px'; t.setAttribute('dy', 4.3 * s); });
     this.#ramme ||= requestAnimationFrame(() => { this.#ramme = 0; this.#tegnNavn(this.scale()); });
   }
 
@@ -167,10 +168,10 @@ export class NorgesKart {
   showAll(list) {
     this.clear(); this.oversikt = true; this.svg.style.touchAction = this.host.style.touchAction = 'pan-y';
     const pts = [];
-    for (const { lon, lat, glon, glat, merke } of list) {
+    for (const { lon, lat, glon, glat, merke, klasse = '' } of list) {
       const a = project(lon, lat); pts.push(a);
       if (glon != null) { const g = project(glon, glat); pts.push(g); this.lag.append(el('line', { x1: g[0], y1: g[1], x2: a[0], y2: a[1], class: 'avstand' }), el('circle', { cx: g[0], cy: g[1], class: 'gjett liten', 'data-r': 5 })); }
-      this.lag.append(el('circle', { cx: a[0], cy: a[1], class: 'fasit', 'data-r': 7 }));
+      this.lag.append(el('circle', { cx: a[0], cy: a[1], class: `fasit ${klasse}`, 'data-r': 7 }));
       const t = el('text', { x: a[0], y: a[1], class: 'fasitnavn', 'data-dy': 13 }); t.textContent = merke; this.lag.append(t);
     }
     this.#nyeNavn = true;
@@ -178,9 +179,25 @@ export class NorgesKart {
   }
   clear() { this.lag.replaceChildren(); this.#nyeNavn = true; this.guess = null; this.oversikt = false; this.svg.style.touchAction = this.host.style.touchAction = ''; }
   setGuess(x, y) {
-    this.lag.querySelector('.gjett')?.remove();
-    const c = el('circle', { cx: x, cy: y, class: 'gjett', 'data-r': 7 });
-    this.lag.append(c); this.guess = [x, y]; this.apply();
+    this.lag.querySelectorAll('.gjett, .pinnebokstav').forEach((e) => e.remove());
+    this.lag.append(...this.#naal(x, y, this.spiller, this.bokstav)); this.guess = [x, y]; this.apply();
+  }
+  // spiller og bokstav brukes i Duell: nåla får spillerens farge og forbokstav
+  spiller = ''; bokstav = '';
+  #naal(x, y, klasse, bokstav) {
+    const c = el('circle', { cx: x, cy: y, class: `gjett ${klasse}`, 'data-r': bokstav ? 10 : 7 });
+    if (!bokstav) return [c];
+    const t = el('text', { x, y, class: 'pinnebokstav' }); t.textContent = bokstav; return [c, t];
+  }
+  // Duell: fasiten og begge nålene. gjett: [{ ll: [lon, lat], klasse, bokstav }]
+  showDuell(lon, lat, gjett, label) {
+    this.clear();
+    const a = project(lon, lat), pkt = gjett.map((g) => project(...g.ll));
+    pkt.forEach((p, i) => this.lag.append(el('line', { x1: p[0], y1: p[1], x2: a[0], y2: a[1], class: `avstand ${gjett[i].klasse}` })));
+    this.lag.append(el('circle', { cx: a[0], cy: a[1], class: 'fasit', 'data-r': 8 }));
+    pkt.forEach((p, i) => this.lag.append(...this.#naal(...p, gjett[i].klasse, gjett[i].bokstav)));
+    const t = el('text', { x: a[0], y: a[1], class: 'fasitnavn', 'data-dy': 16 }); t.textContent = label; this.lag.append(t);
+    this.fit([a, ...pkt], Math.max(60, ...pkt.map((p) => 0.14 * Math.hypot(a[0] - p[0], a[1] - p[1]))));
   }
   guessLonLat() { return this.guess ? unproject(...this.guess) : null; }
   showAnswer(lon, lat, guessLonLat, label) {

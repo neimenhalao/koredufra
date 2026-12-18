@@ -1,4 +1,4 @@
-// Spillsidene: forsiden (dagens spill), Nord eller sør?, Fritt spill, og data/spill.json med klipp fra tidligere dager.
+// Spillsidene: forsiden (dagens spill), Duell, Nord eller sør?, Fritt spill, og data/spill.json med klipp fra tidligere dager.
 import { OMRADER, VISNING, iNavn } from '../../data/omrader-def.mjs';
 
 const omr = new Map(OMRADER.map((o) => [o.slug, o]));
@@ -43,6 +43,7 @@ const spillflate = (PLAY, skjult = '') => `<div id="spill" data-fase="laster"${s
 <p class="sr" id="opplest" aria-live="polite"></p>`;
 const MODUSER = [
   ['/', 'Dagens runde', 'Fem nye stemmer hver dag'],
+  ['/duell/', 'Duell for to', 'Én skjerm. Nærmest vinner'],
   ['/nord-sor/', 'Nord eller sør?', 'Hvem kommer lengst nord?'],
   ['/fritt-spill/', 'Fritt spill', 'Så mange runder du vil'],
   ['/test/', 'Dialekttesten', 'Hva røper dialekten din?'],
@@ -118,6 +119,34 @@ ${spillflate(PLAY, ' hidden')}
 <p>Alle stemmene har vært med i <a href="/">dagens spill</a> tidligere. Det kommer fem nye hver dag. Fritt spill teller ikke på dager på rad.</p>
 <h2>Andre måter å spille på</h2>
 ${modusrad('/fritt-spill/')}
+</section>
+</main>`,
+});
+
+// ---------- Duell ----------
+export const duellSide = ({ NAVN, PLAY, BASE }) => ({
+  title: `Duell: gjett dialekten mot en venn | ${NAVN}`,
+  description: 'Dialektspill for to på samme mobil. Hør en stemme, sett hver deres nål på kartet, og se hvem som er nærmest. Fem stemmer. Gratis, uten innlogging.',
+  canonical: '/duell/',
+  scripts: '<script type="module" src="/js/duell.js"></script>',
+  jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Dialektduell', url: `${BASE}/duell/`, applicationCategory: 'GameApplication', operatingSystem: 'Alle', inLanguage: 'nb', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' }, description: 'To spillere hører samme norske stemme og gjetter på kartet hvor den kommer fra. Nærmest vinner.' },
+  body: `<main class="spillside dl">
+<div class="spillhode"><h1>Duell</h1><span class="sr" id="runde"></span><div class="prikker" id="prikker" hidden></div></div>
+<div class="dl-stilling" id="stilling" hidden></div>
+<section id="velg" class="kort velg" aria-labelledby="velg-t"><h2 id="velg-t">Hvem hører best hvor folk er fra?</h2>
+<p>To spillere, én skjerm. Dere hører samme stemme og setter hver deres nål. Nærmest vinner.</p>
+<form id="navneskjema" class="dl-skjema" autocomplete="off">
+<label for="navn1"><i class="dl-prikk s1" aria-hidden="true"></i>Spiller 1</label><input id="navn1" maxlength="14" placeholder="Navn" autocapitalize="words" enterkeyhint="next">
+<label for="navn2"><i class="dl-prikk s2" aria-hidden="true"></i>Spiller 2</label><input id="navn2" maxlength="14" placeholder="Navn" autocapitalize="words" enterkeyhint="go">
+<button id="dl-start" class="knapp hoved" disabled>Henter stemmene …</button></form></section>
+${spillflate(PLAY, ' hidden')}
+<section class="slik tekst">
+<h2>Slik spiller dere duell</h2>
+<ol><li>Hør stemmen sammen. Dere kan spille den av så mange ganger dere vil.</li><li>Den ene setter nåla si og låser den. Da blir den skjult.</li><li>Den andre setter sin. Så ser dere begge nålene og hvor stemmen kommer fra.</li><li>Nærmest får ett poeng. Etter fem stemmer har dere en vinner.</li></ol>
+<p>Dere bytter på å begynne. Er det likt til slutt, vinner den som har bommet med færrest kilometer til sammen. Spiller dere på en stor skjerm, kan resten av rommet gjette med.</p>
+<p>Navnene lagres bare i denne nettleseren. Stemmene har vært med i <a href="/">dagens spill</a> før, så dere røper ingenting av dagens runde.</p>
+<h2>Andre måter å spille på</h2>
+${modusrad('/duell/')}
 </section>
 </main>`,
 });

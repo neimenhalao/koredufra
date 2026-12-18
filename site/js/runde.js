@@ -1,4 +1,4 @@
-// Kartrunden: lytt, sett nål, se fasit. Brukes av dagens spill (app.js) og Fritt spill (fritt.js).
+// Kartrunden: lytt, sett nål, se fasit. Brukes av dagens spill (app.js), Fritt spill (fritt.js) og Duell (duell.js).
 import { NorgesKart } from './kart.js';
 import { distanceKm, project } from './proj.js';
 import { BASE } from './config.js';
@@ -123,13 +123,15 @@ export class Runde {
     $('#runde').textContent = 'Ferdig';
     $('#sammendrag').hidden = false;
     this.onFerdig(nettopp);
-    this.kart.showAll(this.klipp.map((k, i) => ({ lon: k.lon, lat: k.lat, glon: this.guesses[i]?.lon, glat: this.guesses[i]?.lat, merke: i + 1 })));
+    this.kart.showAll(this.oversikt());
     $('#sammendrag').querySelectorAll('.lytt').forEach((b) => b.addEventListener('click', () => {
       const a = this.audio;
       if (!a.paused && a.src.endsWith(b.dataset.mp3)) { a.pause(); return; }
       a.src = b.dataset.mp3; a.play().catch(() => {});
     }));
   }
+
+  oversikt() { return this.klipp.map((k, i) => ({ lon: k.lon, lat: k.lat, glon: this.guesses[i]?.lon, glat: this.guesses[i]?.lat, merke: i + 1 })); }
 
   // Byggeklosser til resultatet
   ruter(nettopp) {

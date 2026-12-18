@@ -45,12 +45,13 @@ let spillfil;
 export const hentSpillfil = () => (spillfil ||= hentJson(`${BASE}/data/spill.json`)
   .catch((e) => { spillfil = null; throw e; }));
 
-// Valgene rett under et resultat. her: 'dag' (da er dag runden som vises), 'nordsor' eller 'fritt'
+// Valgene rett under et resultat. her: 'dag' (da er dag runden som vises), 'duell', 'nordsor' eller 'fritt'
 export function videreKort({ her, dag, today }) {
   const valg = [];
   if (dag !== today && !erSpilt(today)) valg.push(['/', 'Dagens runde', 'Fem nye stemmer venter']);
   if (today > 1 && dag !== today - 1 && !erSpilt(today - 1)) valg.push([`/?dag=${today - 1}`, `Gårsdagens runde #${today - 1}`, 'Den har du ikke spilt ennå']);
   const ns = store.get('kd:nordsor', {}).rekord, fr = store.get('kd:fritt', {}).alle;
+  if (her !== 'duell') valg.push(['/duell/', 'Duell for to', 'Én skjerm, hver sin nål. Nærmest vinner']);
   if (her !== 'nordsor') valg.push(['/nord-sor/', 'Nord eller sør?', ns > 0 ? `Rekorden din er ${ns} på rad` : 'To stemmer. Hvem kommer lengst nord?']);
   if (her !== 'fritt') valg.push(['/fritt-spill/', 'Fritt spill', fr > 0 ? `Rekorden din er ${fmt(fr)} poeng` : 'Fem stemmer til, så ofte du vil']);
   valg.push(['/test/', 'Dialekttesten', 'Hva røper din egen dialekt?']);
