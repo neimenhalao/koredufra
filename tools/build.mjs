@@ -10,6 +10,7 @@ import { byggTest } from './sider/test.mjs';
 import { dialektEkstra } from './sider/dialekt-ekstra.mjs';
 import { VIEWBOX, FYLKER, NABO } from '../site/js/norge.js';
 import { lagSpillfil, forsideBody, nordSorSide, frittSide, duellSide } from './sider/spill.mjs';
+import { SMASPILL, smaspillSide, oversiktSide, ANTALL } from './sider/flerspill.mjs';
 
 const exists = (p) => access(p).then(() => true, () => false);
 const cfg = await readFile('site/js/config.js', 'utf8');
@@ -42,7 +43,7 @@ const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<
 const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4h24a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H19l-8 7v-7H8a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#ffc23d"/><g stroke="#0f4c5c" stroke-width="2.6" stroke-linecap="round"><path d="M12 14v6"/><path d="M17 10v14"/><path d="M22 12v10"/><path d="M27 15v4"/></g></svg>`;
 const PLAY = `<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></svg>`;
 
-const MENY = `<a href="/duell/">Duell</a><a href="/nord-sor/">Nord eller sør?</a><a href="/fritt-spill/">Fritt spill</a><a href="/test/">Dialekttest</a><a href="/dialekt/">Dialekter</a><a href="/arkiv/">Arkiv</a><a href="/om/">Om</a>`;
+const MENY = `<a href="/spill/">Alle ${ANTALL} spill</a><a href="/duell/">Duell</a><a href="/test/">Dialekttest</a><a href="/dialekt/">Dialekter</a><a href="/arkiv/">Arkiv</a><a href="/om/">Om</a>`;
 
 // GitHub Pages svarer av og til 503 på enkeltfiler. Skript og stilark som feiler, hentes på nytt opptil tre ganger.
 const LASTIGJEN = `<script>function lastIgjen(e){var n=+(e.dataset.n||0)+1,a=e.href?'href':'src',u=e[a].split('?')[0];if(n>3){if(a=='src'&&!document.getElementById('lastefeil'))document.querySelector('main').insertAdjacentHTML('afterbegin','<p class="kort melding" id="lastefeil" role="alert">Siden ble ikke lastet ferdig. <a href="">Last den på nytt</a></p>');return}setTimeout(function(){var k=document.createElement(e.tagName);if(a=='href')k.rel='stylesheet';else k.type='module';k.dataset.n=n;k.onerror=function(){lastIgjen(k)};k[a]=u+'?p='+n;e.after(k)},600*n)}</script>`;
@@ -74,6 +75,7 @@ ${noindex || NOINDEX ? '<meta name="robots" content="noindex">' : ''}
 ${LASTIGJEN}
 <link rel="stylesheet" href="/css/style.css" onerror="lastIgjen(this)">
 <link rel="stylesheet" href="/css/spill.css" onerror="lastIgjen(this)">
+<link rel="stylesheet" href="/css/smaspill.css" onerror="lastIgjen(this)">
 ${head}
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 ${GOAT ? `<script data-goatcounter="https://${GOAT}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>` : ''}
@@ -87,7 +89,7 @@ ${GOAT ? `<script data-goatcounter="https://${GOAT}.goatcounter.com/count" async
 ${body}
 <footer class="bunn"><div class="indre">
 <p>${NAVN} er et gratis daglig dialektspill. Lydklippene er spontantale fra NB Tale, Språkbanken ved Nasjonalbiblioteket (CC0). Kart: © Kartverket (CC BY 4.0).</p>
-<p><a href="/duell/">Duell</a> · <a href="/nord-sor/">Nord eller sør?</a> · <a href="/fritt-spill/">Fritt spill</a> · <a href="/test/">Dialekttesten</a> · <a href="/om/">Om spillet</a> · <a href="/personvern/">Personvern</a> · <a href="/dialekt/">Dialekter i Norge</a> · <a href="/arkiv/">Arkiv</a></p>
+<p><a href="/spill/">Alle spill</a> · <a href="/duell/">Duell</a> · <a href="/test/">Dialekttesten</a> · <a href="/om/">Om spillet</a> · <a href="/personvern/">Personvern</a> · <a href="/dialekt/">Dialekter i Norge</a> · <a href="/arkiv/">Arkiv</a></p>
 </div></footer>
 ${scripts.replace(/(<script type="module" src="[^"]+")>/g, '$1 onerror="lastIgjen(this)">')}
 </body>
@@ -180,8 +182,9 @@ await write('index.html', layout({
 }));
 urls.push(['/', 'daily']);
 
-// flere moduser: Nord eller sør? og Fritt spill
-for (const side of [duellSide, nordSorSide, frittSide].map((f) => f({ NAVN, PLAY, BASE }))) {
+// flere moduser med lyd, de små spillene og oversikten
+await cp('data/spill', 'dist/data/spill', { recursive: true });
+for (const side of [...[duellSide, nordSorSide, frittSide, oversiktSide].map((f) => f({ NAVN, PLAY, BASE })), ...SMASPILL.map((s) => smaspillSide(s, { NAVN, BASE }))]) {
   await write(`${side.canonical.slice(1)}index.html`, layout(side));
   urls.push([side.canonical, 'weekly']);
 }
@@ -284,7 +287,7 @@ await write('om/index.html', layout({
 <p>Teksten under hvert klipp er Språkbankens transkripsjon. Den er skrevet på bokmål, så den viser hva som ble sagt, ikke nøyaktig hvordan.</p>
 <p>Kommunenavnene er slik de var da opptakene ble gjort. Noen kommuner er slått sammen siden.</p>
 <h2>Dialektområdene</h2><p>Inndelingen i 22 områder er vår egen og følger omtrent fylkes- og regiongrensene. Kjennetegnene på <a href="/dialekt/">dialektsidene</a> er hentet fra Store norske leksikon, med lenke til kilden ved hvert punkt. Ser du en feil, vil vi gjerne vite det.</p>
-<h2>Kart</h2><p>Kartet bygger på fylkesgrenser fra Kartverket (CC BY 4.0, via robhop/fylker-og-kommuner) og nabolandene fra Natural Earth (offentlig eie). Stedsnavnene kommer fra Wikidata (CC0). Kartmotoren deler vi med søsterspillet <a href="https://tidsbilde.no/" rel="noopener">Tidsbilde</a>.</p>
+<h2>Kart</h2><p>Kartet bygger på fylkesgrenser fra Kartverket (CC BY 4.0, via robhop/fylker-og-kommuner) og nabolandene fra Natural Earth (offentlig eie). Stedsnavnene kommer fra Wikidata (CC0). Kildene til de andre <a href="/spill/">spillene</a> står nederst på hver spillside. Kartmotoren deler vi med søsterspillet <a href="https://tidsbilde.no/" rel="noopener">Tidsbilde</a>.</p>
 <h2>Kontakt</h2><p>Kjenner du igjen din egen stemme og vil at klippet skal fjernes, eller har du funnet en feil? Si fra via <a href="https://github.com/neimenhalao/koredufra/issues" rel="noopener">GitHub-siden til prosjektet</a>, så retter vi det.</p>
 <p><a href="/personvern/">Les om personvern</a></p>
 ${playCta}</main>`,
@@ -298,7 +301,7 @@ await write('personvern/index.html', layout({
   canonical: '/personvern/',
   body: `<main class="tekst"><h1>Personvern</h1>
 <p class="ingress">${NAVN} har ingen innlogging, ingen annonser og ingen informasjonskapsler (cookies) som sporer deg.</p>
-<h2>Det som lagres hos deg</h2><p>Resultatene dine og hvor mange dager på rad du har spilt, lagres bare i nettleseren din (localStorage). Det samme gjelder rekordene i Nord eller sør? og Fritt spill, og poengsummen du skal slå hvis noen har utfordret deg. Statistikken din regnes ut på din egen enhet. Ingenting av dette sendes til oss. Du kan slette det ved å tømme nettstedsdataene i nettleseren.</p>
+<h2>Det som lagres hos deg</h2><p>Resultatene dine og hvor mange dager på rad du har spilt, lagres bare i nettleseren din (localStorage). Det samme gjelder rekordene i de andre spillene, navnene dere skriver inn i dueller, og poengsummen du skal slå hvis noen har utfordret deg. Statistikken din regnes ut på din egen enhet. Ingenting av dette sendes til oss. Du kan slette det ved å tømme nettstedsdataene i nettleseren.</p>
 <h2>Når du deler</h2><p>Lenken du deler, inneholder poengsummen din, men ikke navn eller andre opplysninger om deg. Resultatbildet lages på enheten din og lastes ikke opp til oss. Du velger selv hvem du sender det til.</p>
 <h2>Telling av besøk</h2><p>Vi teller sidevisninger med <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>. GoatCounter bruker ikke informasjonskapsler, lagrer ikke IP-adresser og sporer deg ikke på tvers av nettsteder. Vi ser bare samlede tall, for eksempel hvor mange som spilte i dag, hvor mange som delte, og hvilke sider som er mest besøkt.</p>
 <h2>Drift</h2><p>Nettstedet ligger på GitHub Pages. Som alle nettjenester logger GitHub tekniske opplysninger som IP-adresse når du henter sidene. Vi har ikke tilgang til disse loggene. Les mer i <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHubs personvernerklæring</a>.</p>
@@ -315,7 +318,7 @@ await write('robots.txt', NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent
 await write('.nojekyll', '');
 // sider som er endret i dag (gårsdagens klipp havner på dialektsidene) → IndexNow
 const fresh = new Set(['/', '/arkiv/', '/dialekt/', '/nord-sor/', '/fritt-spill/']);
-if (TODAY <= '2026-12-19') fresh.add('/duell/'); // ny side
+if (TODAY <= '2026-12-19') for (const u of ['/duell/', '/spill/', ...SMASPILL.map((s) => `/${s.slug}/`)]) fresh.add(u); // nye sider
 if (TODAY === '2026-12-18') for (const u of ['/test/', '/dialekt/finnmark/', '/dialekt/ostfold/', '/dialekt/vestfold-telemark/']) fresh.add(u); // større omskriving denne dagen
 for (const k of published.filter((p) => p.day === todayN - 1)) fresh.add(`/dialekt/${k.omr}/`);
 await write('indexnow.json', JSON.stringify([...fresh].map((u) => BASE + u)));
@@ -329,7 +332,7 @@ if (BP) {
 // Mangler esbuild eller feiler pakkingen, publiseres de løse filene, så dagens runde alltid kommer ut.
 try {
   const { build } = await import('esbuild');
-  await build({ entryPoints: ['app', 'duell', 'nordsor', 'fritt', 'test', 'lytt', 'statistikk'].map((n) => `dist/js/${n}.js`), outdir: 'dist/js', allowOverwrite: true, bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'error' });
+  await build({ entryPoints: ['app', 'valg', 'naermest', 'duell', 'nordsor', 'fritt', 'test', 'lytt', 'statistikk'].map((n) => `dist/js/${n}.js`), outdir: 'dist/js', allowOverwrite: true, bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'error' });
   console.log('Skriptene er pakket i én fil per side');
 } catch (e) { console.log(`::warning::Skriptene er ikke pakket (${e.message.split('\n')[0]}). Løse filer publiseres.`); }
 // Stilark og skript får innholdets versjon i adressen. GitHub Pages lar nettleseren gjenbruke filer i ti minutter,

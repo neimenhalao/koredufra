@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "schedule": "node tools/schedule.mjs",
-    "test": "node --test test/spill.test.mjs",
+    "test": "node --test test/spill.test.mjs test/smaspill.test.mjs",
     "serve": "node tools/serve.mjs 4322"
   },
   "devDependencies": {

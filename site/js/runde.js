@@ -67,7 +67,7 @@ export class Runde {
 
   visKlipp() {
     const k = this.klipp[this.nr], a = this.audio;
-    this.fase = 'gjett';
+    this.fase = 'gjett'; $('#spill').dataset.nr = this.nr;
     $('#runde').textContent = `Klipp ${this.nr + 1} av ${this.klipp.length}`;
     $('#fasit').hidden = true; $('#sammendrag').hidden = true; $('#gjett').hidden = false;
     $('#spiller').classList.remove('hort');

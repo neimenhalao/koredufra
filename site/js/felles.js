@@ -54,7 +54,8 @@ export function videreKort({ her, dag, today }) {
   if (her !== 'duell') valg.push(['/duell/', 'Duell for to', 'Én skjerm, hver sin nål. Nærmest vinner']);
   if (her !== 'nordsor') valg.push(['/nord-sor/', 'Nord eller sør?', ns > 0 ? `Rekorden din er ${ns} på rad` : 'To stemmer. Hvem kommer lengst nord?']);
   if (her !== 'fritt') valg.push(['/fritt-spill/', 'Fritt spill', fr > 0 ? `Rekorden din er ${fmt(fr)} poeng` : 'Fem stemmer til, så ofte du vil']);
-  valg.push(['/test/', 'Dialekttesten', 'Hva røper din egen dialekt?']);
+  valg.push(['/ekte-eller-oppdiktet/', 'Ekte eller oppdiktet?', 'Finnes stedet, eller fant vi på det?']);
+  valg.push(['/spill/', 'Se alle spillene', 'Dialektord, gamle bilder, fjell, øyer og mer']);
   return `<nav class="kort videre" aria-labelledby="videre-t"><h2 id="videre-t">Spill videre</h2>${valg.map(([u, t, s]) => `<a href="${BASE}${u}"><span><b>${esc(t)}</b><small>${esc(s)}</small></span><i aria-hidden="true">→</i></a>`).join('')}</nav>`;
 }
 

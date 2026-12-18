@@ -12,7 +12,7 @@
 .topp .meny nav a:hover { background: var(--bunn); color: var(--blekk); }
 @media (max-width: 760px) { .topp nav.bred { display: none; } .meny { display: block; } .topp .indre { padding-block: 6px; } }
 .topp a:focus-visible, .meny summary:focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
-.knapp:focus-visible, #gjett:focus-visible, #neste:focus-visible, .videre a:focus-visible, .modusrad a:focus-visible { outline: 3px solid var(--gjett); outline-offset: 2px; }
+.knapp:focus-visible, #gjett:focus-visible, #neste:focus-visible, .videre a:focus-visible { outline: 3px solid var(--gjett); outline-offset: 2px; }
 svg.kart:focus { outline: none; } svg.kart:focus-visible { outline: 3px solid var(--gjett); outline-offset: -3px; }
 
 .spillhode { align-items: center; }
@@ -56,10 +56,6 @@ main:has([data-fase="ferdig"]) .prikker, main:has([data-fase="ferdig"]) .spillho
 .tallrad dd { margin: 0; font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .statistikk p { margin: 4px 0 0; }
 
-.modusrad { list-style: none; padding: 0; margin: 0 0 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-.modusrad a { display: block; min-height: 56px; padding: 10px 14px; border: 1px solid var(--linje); border-radius: 14px; background: var(--kort); color: var(--blekk); text-decoration: none; }
-.modusrad a:hover { border-color: var(--fjord-2); }
-.modusrad small { display: block; color: var(--dempet); }
 
 /* fritt spill */
 .velg-land { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }

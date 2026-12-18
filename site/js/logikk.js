@@ -101,9 +101,9 @@ export function duellUtfall(res) {
   for (const r of res) for (const s of [0, 1]) { km[s] += r.km[s]; if (r.vinner === s || r.vinner == null) poeng[s]++; }
   return { poeng, km, vinner: duellVinner(poeng[1], poeng[0]) ?? duellVinner(...km), paaKm: poeng[0] === poeng[1] && km[0] !== km[1] };
 }
-export function duellTittel({ poeng, km, vinner: v, paaKm }, navn) {
-  if (v == null) return { navn: 'Helt uavgjort!', under: `Dere bommet med ${fmt(km[0])} km hver. Her må det omkamp til.` };
-  const t = 1 - v, d = poeng[v] - poeng[t], sumKm = `Til sammen bommet ${navn[0]} med ${fmt(km[0])} km og ${navn[1]} med ${fmt(km[1])} km.`;
+export function duellTittel({ poeng, km, vinner: v, paaKm }, navn, enhet = 'km') {
+  if (v == null) return { navn: 'Helt uavgjort!', under: `Dere bommet med ${fmt(km[0])} ${enhet} hver. Her må det omkamp til.` };
+  const t = 1 - v, d = poeng[v] - poeng[t], sumKm = `Til sammen bommet ${navn[0]} med ${fmt(km[0])} ${enhet} og ${navn[1]} med ${fmt(km[1])} ${enhet}.`;
   if (paaKm) return { navn: `${navn[v]} vant på målfoto!`, under: sumKm };
   return { navn: `${navn[v]} vant${d >= 5 ? ' alt' : d >= 3 ? ' stort' : d === 1 ? ' så vidt' : ''}!`, under: sumKm };
 }

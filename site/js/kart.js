@@ -17,8 +17,9 @@ const NAVN = [...STED.slice(0, 11), ...FYLKE, ...STED.slice(11)];
 const el = (n, a = {}) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
 
 export class NorgesKart {
-  constructor(host, { onPick } = {}) {
+  constructor(host, { onPick, navn } = {}) {
     this.host = host; this.onPick = onPick; this.locked = false;
+    this.navnfilter = navn; // navn: (sted) => bool, for spill der kartet ikke kan røpe svaret
     this.svg = el('svg', { class: 'kart', role: onPick ? 'application' : 'img', 'aria-label': 'Kart over Norge. Trykk der du tror personen kommer fra. Med tastatur: piltastene flytter nåla, pluss og minus zoomer, Enter gjetter.' });
     if (onPick) this.svg.setAttribute('tabindex', '0');
     this.g = el('g');
@@ -60,7 +61,7 @@ export class NorgesKart {
         const x = +t.getAttribute('x'), y = +t.getAttribute('y'), w = (t.textContent.length * 4.2 + 6) * s;
         return { x0: x - w, x1: x + w, y0: y - (+t.dataset.dy + 13) * s, y1: y + 9 * s };
       });
-      this.#plass = plasserNavn(NAVN, s, hindre, grenseFor(VIEWBOX));
+      this.#plass = plasserNavn(this.navnfilter ? NAVN.filter(this.navnfilter) : NAVN, s, hindre, grenseFor(VIEWBOX));
     }
     const nyS = s !== this.#navnS; this.#navnS = s;
     if (nyS) { this.byer.style.fontSize = 10 * s + 'px'; this.byer.style.strokeWidth = 3 * s + 'px'; }
@@ -175,7 +176,9 @@ export class NorgesKart {
       const t = el('text', { x: a[0], y: a[1], class: 'fasitnavn', 'data-dy': 13 }); t.textContent = merke; this.lag.append(t);
     }
     this.#nyeNavn = true;
-    this.locked = true; this.fit(pts, 80);
+    // minst 32 px luft, så navnet over det øverste punktet får plass også på lave kart
+    const ys = pts.map((p) => p[1]), h = this.svg.getBoundingClientRect().height || 300;
+    this.locked = true; this.fit(pts, Math.max(80, ((Math.max(...ys) - Math.min(...ys)) * 32) / Math.max(60, h - 64)));
   }
   clear() { this.lag.replaceChildren(); this.#nyeNavn = true; this.guess = null; this.oversikt = false; this.svg.style.touchAction = this.host.style.touchAction = ''; }
   setGuess(x, y) {
@@ -199,6 +202,7 @@ export class NorgesKart {
     const t = el('text', { x: a[0], y: a[1], class: 'fasitnavn', 'data-dy': 16 }); t.textContent = label; this.lag.append(t);
     this.fit([a, ...pkt], Math.max(60, ...pkt.map((p) => 0.14 * Math.hypot(a[0] - p[0], a[1] - p[1]))));
   }
+  visNavn(filter) { this.navnfilter = filter; this.#nyeNavn = true; this.apply(); }
   guessLonLat() { return this.guess ? unproject(...this.guess) : null; }
   showAnswer(lon, lat, guessLonLat, label) {
     const a = project(lon, lat);
