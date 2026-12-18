@@ -70,9 +70,18 @@ Kilde: **bare NB Tale modul 3** (spontantale), CC0, https://www.nb.no/sprakbanke
 
 ## Kamp om synlighet
 Neste mottrekk (øverst = først):
+- [ ] **Flere dagsrunder** (buffer 19 dager per 18.12, til og med 6. januar). Se «Klippflyt». Må gjøres før 24.12, da bygget begynner å varsle.
+- [ ] **Bedre deling og mer å gjøre etter fasiten:** 103 av 120 som startet, fullførte (17.–18.12), men bare 3 delte. Løft deleknappen i sammendraget, og vis «spill gårsdagens runde» og dialekttesten rett under resultatet.
 - [ ] **Egen Finnmark-tekst:** tittel og H1 med «Finnmark dialekt», svaret i første setning, spørsmål og svar. Vi er ikke blant de 8 første på «finnmark dialekt» 14.12, selv om Search Console sier plass 8,2.
 - [ ] **Tittel som svarer på Østfold-siden** (tykk l, kjente ord, lydeksempel), og nevn Sarpsborg, Fredrikstad, Halden og Moss i egne avsnitt: «sarpsborg dialekt» og «halden dialekt» har visninger.
 - [ ] **Del Vestfold og Telemark i egne seksjoner** med hver sin H2, siden folk søker dem hver for seg.
+
+### 2026-12-18: toppen 17.12 (COO)
+- **891 «besøk» i GoatCounter 17.12 er ca. 120 besøk på forsiden.** Resten er mest hendelser: hver hele runde gir 7 (spill-av, gjett-1..5, ferdig). 18.12 til kl. 17.39: 157 (20 på forsiden).
+- **Årsak:** folk googler et annet spill, «Dialektgjetteren – Hvor er jeg fra?» (hvorerjegfra.no, Raven Labs AS, delt på Reddit og LinkedIn). Search Console siste 24 timer: «hvor er jeg fra dialekt spill» 440 visninger, 42 klikk, plass 2,2. Totalt 80 klikk og 636 visninger, mot 0–8 klikk per dag før.
+- **Klikkene stoppet rundt kl. 19–20 den 17.12, mens visningene fortsatte.** Trolig kom hvorerjegfra.no da over oss på sitt eget navn. 18.12 er de nr. 1 på søket, og vi er ikke blant de 9 første. Regn ikke med at denne trafikken blir.
+- **Her står vi sterkt (Google 18.12):** nr. 1 på «dialektspill», nr. 2 på «gjett dialekten spill» (bak hvorerjegfra.no), nr. 7 på «dialektgjetteren». Tittelen på forsiden virker, behold den.
+- **Det de har som vi mangler:** tre spill om dagen, konto, innsending av egen stemme og maskin som gjetter fylket. **Det vi har:** arkiv, dialektsider, og ingen innlogging. Ikke bruk navnet deres i titler eller tekst.
 
 ### 2026-12-14
 Search Console 28 dager (data til 12.12). Google søkt 14.12 uten personlig tilpasning, fra Bergen. Snittplass siste 7 dager 8,4 (8,2 forrige mandag).
