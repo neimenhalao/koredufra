@@ -14,7 +14,7 @@ const fasitkart = (o) => [{ lon: o.a[1], lat: o.a[2], merke: o.a[0] }, { lon: o.
 // Hver spilltype: oppgaver, spørsmål, hvor langt unna (bom), poeng, og fasit
 const TYPER = {
   sted: {
-    lag: steder, enhet: 'km', vis: kmOrd, spor: (o) => `<h2 class="fl-q"><small>Hvor ligger</small> ${esc(o.navn)}?</h2>`,
+    lag: steder, enhet: 'km', vis: kmOrd, spor: (o) => `<h2 class="fl-q"><span class="over">Hvor ligger</span> <span class="stor-ord">${esc(o.navn)}?</span></h2>`,
     bom: (o, g) => Math.round(distanceKm(g[1], g[0], o.lat, o.lon)), poeng: points, svar: (o) => o.navn, fasit: (o) => `Her ligger ${esc(o.navn)}`, kort: (o) => o.navn,
   },
   aar: {
@@ -25,10 +25,13 @@ const TYPER = {
   },
   langt: {
     lag: strekninger, enhet: 'km', vis: kmOrd, min: 0, maks: 1700, steg: 10, midt: 500, tall: kmOrd,
-    spor: (o) => `<h2 class="fl-q"><small>Hvor langt er det i luftlinje mellom</small> ${esc(o.a[0])} og ${esc(o.b[0])}?</h2>`,
+    spor: (o) => `<h2 class="fl-q"><span class="over">Hvor langt er det i luftlinje mellom</span> ${esc(o.a[0])} og ${esc(o.b[0])}?</h2>`,
     bom: (o, g) => Math.abs(g - o.km), poeng: (bom, o) => kmPoeng(bom, o.km), fasit: (o) => `Det er ${kmOrd(o.km)}`, kort: (o) => `${o.a[0]}–${o.b[0]}: ${kmOrd(o.km)}`, kart: fasitkart,
   },
 };
+// Veien i avstandsspillet: skiltet til B flytter seg, og bilen kjører etter, når du drar
+const BIL = '<svg viewBox="0 0 96 52"><path d="M30 8h34l14 16H18z" fill="#a81526"/><path d="M34 11h12v12H24zM50 11h12l9 12H50z" fill="#cfeaf5"/><rect x="32" width="30" height="8" rx="3" fill="#2f7bf0"/><rect x="4" y="22" width="88" height="20" rx="9" fill="#d7263d"/><circle cx="88" cy="30" r="4" fill="#ffe9a8"/><g fill="#22262b"><circle cx="24" cy="42" r="10"/><circle cx="72" cy="42" r="10"/></g><g fill="#e8e8e8"><circle cx="24" cy="42" r="4"/><circle cx="72" cy="42" r="4"/></g></svg>';
+const vei = (o) => `<div class="vei" id="vei" aria-hidden="true"><b class="fra">${esc(o.a[0])}</b><b class="til">${esc(o.b[0])}</b><i>${BIL}</i></div>`;
 const T = TYPER[type], kartspill = type === 'sted';
 let data, utf = null, kamp = 0;
 
@@ -50,9 +53,9 @@ function spill(antall, fro) {
     gjett = []; tur = to ? (nr + kamp) % 2 : 0; rot.dataset.trinn = 'gjett';
     const o = opp[nr];
     $('#fl-spill').innerHTML = `<div id="fl-topp"></div>
-      <section class="kort fl-kort n-kort">${T.spor(o)}<div id="n-fasit"></div></section>
+      <section class="kort fl-kort n-kort fl-inn">${T.spor(o)}<div id="n-fasit"></div></section>
       ${kartspill || T.kart ? `<div class="kort kartboks n-kartboks"${kartspill ? '' : ' hidden'}><div id="kart"></div>${kartspill ? '<div class="kartknapper"><button id="zoom-inn" aria-label="Zoom inn">+</button><button id="zoom-ut" aria-label="Zoom ut">−</button><button id="zoom-hele" aria-label="Vis hele Norge">⤢</button></div>' : ''}</div>` : ''}
-      ${kartspill ? '' : `<div class="kort n-skala" id="n-skala"><output id="n-tall" for="n-dra">?</output><div><button class="knapp" id="n-ned" aria-label="Mindre">−</button><input type="range" id="n-dra" min="${T.min}" max="${T.maks}" step="${T.steg}" value="${T.midt}" aria-label="Svaret ditt"><button class="knapp" id="n-opp" aria-label="Mer">+</button></div><p class="n-ender"><span>${T.tall(T.min)}</span><span>${T.tall(T.maks)}</span></p></div>`}
+      ${kartspill ? '' : `<div class="kort n-skala" id="n-skala">${type === 'langt' ? vei(o) : ''}<output id="n-tall" for="n-dra">?</output><div class="n-dra"><button class="knapp" id="n-ned" aria-label="Mindre">−</button><input type="range" id="n-dra" min="${T.min}" max="${T.maks}" step="${T.steg}" value="${T.midt}" aria-label="Svaret ditt"><button class="knapp" id="n-opp" aria-label="Mer">+</button></div><p class="n-ender"><span>${T.tall(T.min)}</span><span>${T.tall(T.maks)}</span></p></div>`}
       <div class="handling"><button id="gjett" disabled></button></div>`;
     kart = null;
     if (kartspill) {
@@ -61,17 +64,18 @@ function spill(antall, fro) {
       kart.svg.setAttribute('aria-label', 'Kart over Norge. Trykk der du tror stedet ligger. Med tastatur: piltastene flytter nåla, pluss og minus zoomer.');
       $('#zoom-inn').addEventListener('click', () => kart.zoom(1 / 1.6)); $('#zoom-ut').addEventListener('click', () => kart.zoom(1.6)); $('#zoom-hele').addEventListener('click', () => kart.reset());
     } else {
-      const dra = $('#n-dra'), sett = () => { valgt = +dra.value; $('#n-tall').textContent = T.tall(valgt); knapp(); };
+      const dra = $('#n-dra'), sett = () => { valgt = +dra.value; flytt(); $('#n-tall').textContent = T.tall(valgt); knapp(); };
       dra.addEventListener('input', sett);
       for (const [id, d] of [['#n-ned', -1], ['#n-opp', 1]]) $(id).addEventListener('click', () => { dra.value = +dra.value + d * T.steg; sett(); });
     }
     $('#gjett').addEventListener('click', laas);
     nyTur(); scrollTo(0, 0);
   }
+  const flytt = () => $('#vei')?.style.setProperty('--x', (($('#n-dra').value - T.min) / (T.maks - T.min)).toFixed(3));
   function nyTur() {
     valgt = null;
     if (kart) { kart.clear(); kart.reset(); if (to) { kart.spiller = `s${tur + 1}`; kart.bokstav = bokstav(tur); } }
-    else { $('#n-dra').value = T.midt; $('#n-tall').textContent = '?'; }
+    else { $('#n-dra').value = T.midt; $('#n-tall').textContent = '?'; flytt(); }
     if (to) rot.dataset.spiller = tur + 1; else delete rot.dataset.spiller;
     knapp(); oppdaterTopp();
   }
@@ -110,7 +114,7 @@ function spill(antall, fro) {
     if (to) return duellresultat({ navn, utfall: duellUtfall(res), enhet: T.enhet, omkamp: () => { kamp++; spill(2, nyttFro()); }, liste: liste((r) => [0, 1].map((s) => `<span class="${r.vinner === s ? 'dl-best' : ''}">${prikk(s)}${T.vis(r.km[s])}</span>`).join(' ')) });
     const p = res.reduce((a, r) => a + r.p, 0), d = mot && { ...quizDuell({ poeng: p }, mot), under: `${fmt(p)} mot ${fmt(mot.poeng)} poeng.` };
     utf = null;
-    soloresultat({ stort: fmt(p), tall: p, enhet: `av ${fmt(MAKS)} poeng`, tittel: quizTittel(p / MAKS), rekord: p, duell: d, delTekst: `${res.map((r) => square(r.p)).join('')}\n${fmt(p)} poeng`, lenke: url + lagUtfordring(fro, p), igjen: () => spill(1, nyttFro()), igjenTekst: 'Fem nye', liste: liste((r) => `${square(r.p)} ${T.vis(r.bom)} unna`) });
+    soloresultat({ andel: p / MAKS, stort: fmt(p), tall: p, enhet: `av ${fmt(MAKS)} poeng`, tittel: quizTittel(p / MAKS), rekord: p, duell: d, delTekst: `${res.map((r) => square(r.p)).join('')}\n${fmt(p)} poeng`, lenke: url + lagUtfordring(fro, p), igjen: () => spill(1, nyttFro()), igjenTekst: 'Fem nye', liste: liste((r) => `${square(r.p)} ${T.vis(r.bom)} unna`) });
   }
   ny();
 }

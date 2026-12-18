@@ -10,7 +10,7 @@ import { byggTest } from './sider/test.mjs';
 import { dialektEkstra } from './sider/dialekt-ekstra.mjs';
 import { VIEWBOX, FYLKER, NABO } from '../site/js/norge.js';
 import { lagSpillfil, forsideBody, nordSorSide, frittSide, duellSide } from './sider/spill.mjs';
-import { SMASPILL, smaspillSide, oversiktSide, ANTALL } from './sider/flerspill.mjs';
+import { SMASPILL, smaspillSide, oversiktSide, verden, hylle, ANTALL } from './sider/flerspill.mjs';
 
 const exists = (p) => access(p).then(() => true, () => false);
 const cfg = await readFile('site/js/config.js', 'utf8');
@@ -48,7 +48,7 @@ const MENY = `<a href="/spill/">Alle ${ANTALL} spill</a><a href="/duell/">Duell<
 // GitHub Pages svarer av og til 503 på enkeltfiler. Skript og stilark som feiler, hentes på nytt opptil tre ganger.
 const LASTIGJEN = `<script>function lastIgjen(e){var n=+(e.dataset.n||0)+1,a=e.href?'href':'src',u=e[a].split('?')[0];if(n>3){if(a=='src'&&!document.getElementById('lastefeil'))document.querySelector('main').insertAdjacentHTML('afterbegin','<p class="kort melding" id="lastefeil" role="alert">Siden ble ikke lastet ferdig. <a href="">Last den på nytt</a></p>');return}setTimeout(function(){var k=document.createElement(e.tagName);if(a=='href')k.rel='stylesheet';else k.type='module';k.dataset.n=n;k.onerror=function(){lastIgjen(k)};k[a]=u+'?p='+n;e.after(k)},600*n)}</script>`;
 
-function layout({ title, description, canonical, body, jsonld, scripts = '', noindex = false, image, head = '' }) {
+function layout({ title, description, canonical, body, jsonld, scripts = '', noindex = false, image, head = '', verden: kropp = '' }) {
   const img = BASE + (image || '/og.png');
   return `<!doctype html>
 <html lang="nb">
@@ -69,7 +69,7 @@ ${noindex || NOINDEX ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="nb_NO">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f4c5c">
+<meta name="theme-color" content="${/--g:\s*(#\w+)/.exec(kropp || '')?.[1] || '#0f4c5c'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 ${LASTIGJEN}
@@ -79,8 +79,9 @@ ${LASTIGJEN}
 ${head}
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 ${GOAT ? `<script data-goatcounter="https://${GOAT}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>` : ''}
+${kropp ? '<link rel="preload" href="/fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>' : ''}
 </head>
-<body>
+<body${kropp ? ` ${kropp}` : ''}>
 <header class="topp"><div class="indre">
 <a class="logo" href="/">${LOGO}<span>${NAVN}</span></a>
 <nav class="bred">${MENY}</nav>
@@ -163,7 +164,7 @@ await write('data/spill.json', JSON.stringify(lagSpillfil({ published, schedule,
 // delingssider per dag: /dag/N/ sender spilleren videre til riktig dag
 for (let n = 1; n <= maxDay; n++) {
   const target = `/?dag=${n}`;
-  await write(`dag/${n}/index.html`, layout({
+  await write(`dag/${n}/index.html`, layout({ verden: verden('dagens'),
     title: `${NAVN} #${n} – klarer du å slå meg?`,
     description: 'Hør fem ekte nordmenn snakke, og gjett hvor i landet de kommer fra. Gratis dialektspill, uten innlogging.',
     canonical: `/dag/${n}/`, noindex: true,
@@ -173,7 +174,7 @@ for (let n = 1; n <= maxDay; n++) {
 }
 
 // forsiden = spillet
-await write('index.html', layout({
+await write('index.html', layout({ verden: verden('dagens'),
   title: `${NAVN} – daglig dialektspill: hør stemmen, gjett hvor i Norge`,
   description: 'Hør fem korte klipp av ekte nordmenn hver dag, og trykk på kartet der du tror de kommer fra. Gratis dialektquiz, uten innlogging.',
   canonical: '/', body: forsideBody({ NAVN, PLAY }),
@@ -255,7 +256,7 @@ ${playCta}
 urls.push(['/dialekt/', 'weekly']);
 
 // dialekttesten «Hvor kommer du fra?» og delingssidene /test/<område>/
-await byggTest({ layout, write, urls, esc, BASE, NAVN, MINI_LAND, MINI_NABO, kommunerIOmr, playCta });
+await byggTest({ layout, write, urls, esc, BASE, NAVN, MINI_LAND, MINI_NABO, kommunerIOmr, playCta, verden, hylle });
 
 // arkiv
 const days = []; for (let n = todayN - 1; n >= 1; n--) if (schedule.days[n - 1]) days.push(n);
@@ -287,7 +288,7 @@ await write('om/index.html', layout({
 <p>Teksten under hvert klipp er Språkbankens transkripsjon. Den er skrevet på bokmål, så den viser hva som ble sagt, ikke nøyaktig hvordan.</p>
 <p>Kommunenavnene er slik de var da opptakene ble gjort. Noen kommuner er slått sammen siden.</p>
 <h2>Dialektområdene</h2><p>Inndelingen i 22 områder er vår egen og følger omtrent fylkes- og regiongrensene. Kjennetegnene på <a href="/dialekt/">dialektsidene</a> er hentet fra Store norske leksikon, med lenke til kilden ved hvert punkt. Ser du en feil, vil vi gjerne vite det.</p>
-<h2>Kart</h2><p>Kartet bygger på fylkesgrenser fra Kartverket (CC BY 4.0, via robhop/fylker-og-kommuner) og nabolandene fra Natural Earth (offentlig eie). Stedsnavnene kommer fra Wikidata (CC0). Kildene til de andre <a href="/spill/">spillene</a> står nederst på hver spillside. Kartmotoren deler vi med søsterspillet <a href="https://tidsbilde.no/" rel="noopener">Tidsbilde</a>.</p>
+<h2>Kart</h2><p>Kartet bygger på fylkesgrenser fra Kartverket (CC BY 4.0, via robhop/fylker-og-kommuner) og nabolandene fra Natural Earth (offentlig eie). Stedsnavnene kommer fra Wikidata (CC0). Plakatene er tegnet for siden, og overskriftene er satt i Caprasimo av Phaedra Charles og Flavia Zimbardi (SIL Open Font License). Kildene til de andre <a href="/spill/">spillene</a> står nederst på hver spillside. Kartmotoren deler vi med søsterspillet <a href="https://tidsbilde.no/" rel="noopener">Tidsbilde</a>.</p>
 <h2>Kontakt</h2><p>Kjenner du igjen din egen stemme og vil at klippet skal fjernes, eller har du funnet en feil? Si fra via <a href="https://github.com/neimenhalao/koredufra/issues" rel="noopener">GitHub-siden til prosjektet</a>, så retter vi det.</p>
 <p><a href="/personvern/">Les om personvern</a></p>
 ${playCta}</main>`,

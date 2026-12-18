@@ -1,30 +1,31 @@
-// Resultatbilde (1080 × 1080) tegnet i nettleseren. Viser aldri steder eller svar.
-import { VIEWBOX, FYLKER } from './norge.js';
+// Resultatbilde (1080 × 1350) tegnet i nettleseren, med plakaten og fargene til spillet. Viser aldri steder eller svar.
+import { BASE } from './config.js';
 
-const FONT = '"Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif';
-const FARGE = (p) => (p >= 4000 ? '#3fae64' : p >= 2500 ? '#ffd84d' : p >= 1000 ? '#ff9a3d' : '#e4572e');
+const SANS = '"Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif', TITTEL = 'Caprasimo, "Cooper Black", Georgia, serif';
+const FARGE = (p) => (p >= 4000 ? '#37c978' : p >= 2500 ? '#ffd84d' : p >= 1000 ? '#ff9a3d' : '#ff6b5a');
+const hentPlakat = (navn) => new Promise((ok) => { const b = new Image(); b.onload = () => ok(b); b.onerror = () => ok(null); b.src = `${BASE}/ill/${navn}.svg`; });
 
 export async function lagBilde({ overtittel, stort, enhet, tittel, poeng = [], oppfordring }) {
-  const c = document.createElement('canvas'); c.width = c.height = 1080;
+  const stil = getComputedStyle(document.body), g = stil.getPropertyValue('--g').trim() || '#0f5c6b', a = stil.getPropertyValue('--a').trim() || '#ffc93c';
+  const [plakat] = await Promise.all([hentPlakat(document.body.dataset.ill || 'dagens'), document.fonts?.load(`80px ${TITTEL}`).catch(() => {})]);
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
   const x = c.getContext('2d');
   const boks = (X, Y, w, h, r, farge) => { x.fillStyle = farge; x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); x.fill(); };
-  const tekst = (t, X, y, px, vekt, farge, maks = 920) => {
-    for (; ; px -= 2) { x.font = `${vekt} ${px}px ${FONT}`; if (px <= 20 || x.measureText(t).width <= maks) break; }
-    x.fillStyle = farge; x.fillText(t, X, y);
+  const tekst = (t, y, px, farge, { font = TITTEL, vekt = 400, maks = 960, X = 540 } = {}) => {
+    for (; ; px -= 2) { x.font = `${vekt} ${px}px ${font}`; if (px <= 20 || x.measureText(t).width <= maks) break; }
+    x.textAlign = 'center'; x.fillStyle = farge; x.fillText(t, X, y);
   };
-  boks(0, 0, 1080, 1080, 0, '#0f4c5c');
-  x.save(); // Norge som svak bakgrunn
-  const s = 1040 / VIEWBOX[3]; x.translate(230, 20); x.scale(s, s); x.translate(-VIEWBOX[0], -VIEWBOX[1]);
-  x.fillStyle = '#185d6f'; for (const f of FYLKER) x.fill(new Path2D(f.d));
-  x.restore();
-  tekst(overtittel, 80, 150, 58, 700, '#d8eef2');
-  tekst(stort, 80, 390, 230, 800, '#ffffff');
-  tekst(enhet, 80, 465, 46, 600, '#d8eef2');
-  tekst(tittel, 80, 595, 78, 800, '#ffc23d');
-  poeng.forEach((p, i) => boks(80 + i * 138, 660, 116, 116, 24, FARGE(p)));
-  tekst(oppfordring, 80, poeng.length ? 866 : 730, 48, 600, '#ffffff');
-  x.font = `800 52px ${FONT}`;
-  boks(80, 914, x.measureText('koredufra.no').width + 72, 92, 46, '#ffc23d');
-  tekst('koredufra.no', 116, 978, 52, 800, '#3b2a00');
+  boks(0, 0, 1080, 1350, 0, g);
+  if (plakat) x.drawImage(plakat, 0, 0, 1080, 702);
+  boks(60, 682, 960, 520, 48, 'rgba(0,0,0,.28)'); boks(60, 670, 960, 520, 48, '#fffdf7');
+  tekst(overtittel, 748, 46, '#20262b', { font: SANS, vekt: 700, maks: 860 });
+  tekst(stort, 932, 190, g, { maks: 860 });
+  tekst(enhet, 990, 42, '#5b605c', { font: SANS, vekt: 650, maks: 860 });
+  tekst(tittel, poeng.length ? 1070 : 1104, 70, '#20262b', { maks: 860 });
+  poeng.forEach((p, i) => boks(540 - (poeng.length * 84 - 12) / 2 + i * 84, 1098, 72, 64, 16, FARGE(p)));
+  const bredde = (x.font = `400 46px ${TITTEL}`, x.measureText('koredufra.no').width + 64);
+  boks(1020 - bredde, 1236, bredde, 74, 37, a); tekst('koredufra.no', 1288, 46, '#2b1d00', { X: 1020 - bredde / 2 });
+  x.textAlign = 'left'; let px = 40; do { x.font = `700 ${px}px ${SANS}`; px -= 2; } while (px > 22 && x.measureText(oppfordring).width > 920 - bredde);
+  x.fillStyle = '#fff'; x.fillText(oppfordring, 60, 1286);
   return new Promise((ok, feil) => c.toBlob((b) => (b ? ok(b) : feil(new Error('bilde'))), 'image/png'));
 }

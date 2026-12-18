@@ -1,6 +1,6 @@
 // Spillsidene: forsiden (dagens spill), Duell, Nord eller sør?, Fritt spill, og data/spill.json med klipp fra tidligere dager.
 import { OMRADER, VISNING, iNavn } from '../../data/omrader-def.mjs';
-import { hylle, spillkort, ANTALL } from './flerspill.mjs';
+import { hylle, spillkort, verden, ANTALL } from './flerspill.mjs';
 
 const omr = new Map(OMRADER.map((o) => [o.slug, o]));
 
@@ -32,6 +32,7 @@ const spillflate = (PLAY, skjult = '') => `<div id="spill" data-fase="laster"${s
    </div>
    <div id="fasit" class="kort fasitkort" hidden><div id="fasit-innhold"></div><button id="neste">Neste stemme →</button></div>
    <div id="sammendrag" hidden></div>
+   <img class="lydplakat" src="/ill/dagens.svg" alt="" width="400" height="260" loading="lazy">
   </div>
   <div class="hoyre">
    <div class="kort kartboks"><div id="kart"></div>
@@ -62,7 +63,7 @@ ${spillflate(PLAY)}
 export const nordSorSide = ({ NAVN, PLAY, BASE }) => ({
   title: `Nord eller sør? Hør to dialekter og velg | ${NAVN}`,
   description: 'Hør to stemmer fra hver sin kant av Norge. Hvem kommer lengst nord? Fortsett til du bommer, og slå din egen rekord. Gratis, uten innlogging.',
-  canonical: '/nord-sor/',
+  canonical: '/nord-sor/', verden: verden('nord-sor'), image: '/og/nord-sor.png',
   scripts: '<script type="module" src="/js/nordsor.js"></script>',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Nord eller sør?', url: `${BASE}/nord-sor/`, applicationCategory: 'GameApplication', operatingSystem: 'Alle', inLanguage: 'nb', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' }, description: 'Hør to norske dialekter og velg hvem som kommer lengst nord.' },
   body: `<main class="spillside smal">
@@ -71,6 +72,7 @@ ${hode('Nord eller sør?', '<span class="poeng">På rad: <b id="ns-rad">0</b> ·
 <p class="utfordret" id="utfordret" hidden></p>
 <div id="ns" data-fase="laster">
  <div id="ns-resultat"></div>
+<img class="nsplakat" src="/ill/nord-sor.svg" alt="" width="400" height="260">
  <p class="ns-intro">Hvem av de to kommer lengst nord?</p>
  <button id="ns-begge" class="knapp hoved bred">Hør begge stemmene</button>
  <div class="ns-par">${['A', 'B'].map((n) => `<div class="kort ns-stemme"><button class="spillerknapp" aria-label="Spill av stemme ${n}">${PLAY}</button><b class="ns-navn">Stemme ${n}</b><div class="ns-fasit"></div><button class="knapp ns-velg" disabled>${n} er lengst nord</button></div>`).join('')}</div>
@@ -96,14 +98,14 @@ ${hode('Nord eller sør?', '<span class="poeng">På rad: <b id="ns-rad">0</b> ·
 export const frittSide = ({ NAVN, PLAY, BASE }) => ({
   title: `Fritt spill: gjett dialekten så mye du vil | ${NAVN}`,
   description: 'Fem tilfeldige stemmer om gangen, fra hele landet eller bare din landsdel. Øv på norske dialekter på kartet. Gratis, uten innlogging.',
-  canonical: '/fritt-spill/',
+  canonical: '/fritt-spill/', verden: verden('fritt-spill'), image: '/og/fritt-spill.png',
   scripts: '<script type="module" src="/js/fritt.js"></script>',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Fritt spill', url: `${BASE}/fritt-spill/`, applicationCategory: 'GameApplication', operatingSystem: 'Alle', inLanguage: 'nb', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' }, description: 'Hør fem tilfeldige norske stemmer og gjett på kartet hvor de kommer fra.' },
-  body: `<main class="spillside">
+  body: `<main class="spillside fritt">
 ${hylle('fritt-spill')}
 ${hode('Fritt spill', '<span id="status" class="statuslinje" hidden><span class="dato" id="hvor"></span><span class="poeng"><span class="rundetekst"><span id="runde"></span> · </span><b id="poengsum">0</b> poeng</span></span>')}
 <div class="prikker" id="prikker" hidden></div>
-<section id="velg" class="kort velg" aria-labelledby="velg-t"><h2 id="velg-t">Hvor skal stemmene komme fra?</h2><div id="velg-land" class="velg-land"><p>Henter stemmene …</p></div></section>
+<section id="velg" class="kort velg" aria-labelledby="velg-t"><img class="velgplakat" src="/ill/fritt-spill.svg" alt="" width="400" height="260"><h2 id="velg-t">Hvor skal stemmene komme fra?</h2><div id="velg-land" class="velg-land"><p>Henter stemmene …</p></div></section>
 ${spillflate(PLAY, ' hidden')}
 <section class="slik tekst">
 <h2>Slik virker Fritt spill</h2>
@@ -119,14 +121,14 @@ ${spillflate(PLAY, ' hidden')}
 export const duellSide = ({ NAVN, PLAY, BASE }) => ({
   title: `Duell: gjett dialekten mot en venn | ${NAVN}`,
   description: 'Dialektspill for to på samme mobil. Hør en stemme, sett hver deres nål på kartet, og se hvem som er nærmest. Fem stemmer. Gratis, uten innlogging.',
-  canonical: '/duell/',
+  canonical: '/duell/', verden: verden('duell'), image: '/og/duell.png',
   scripts: '<script type="module" src="/js/duell.js"></script>',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Dialektduell', url: `${BASE}/duell/`, applicationCategory: 'GameApplication', operatingSystem: 'Alle', inLanguage: 'nb', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' }, description: 'To spillere hører samme norske stemme og gjetter på kartet hvor den kommer fra. Nærmest vinner.' },
   body: `<main class="spillside dl">
 ${hylle('duell')}
 <div class="spillhode"><h1>Duell</h1><span class="sr" id="runde"></span><div class="prikker" id="prikker" hidden></div></div>
 <div class="dl-stilling" id="stilling" hidden></div>
-<section id="velg" class="kort velg" aria-labelledby="velg-t"><h2 id="velg-t">Hvem hører best hvor folk er fra?</h2>
+<section id="velg" class="kort velg" aria-labelledby="velg-t"><img class="velgplakat" src="/ill/duell.svg" alt="" width="400" height="260"><h2 id="velg-t">Hvem hører best hvor folk er fra?</h2>
 <p>To spillere, én skjerm. Dere hører samme stemme og setter hver deres nål. Nærmest vinner.</p>
 <form id="navneskjema" class="dl-skjema" autocomplete="off">
 <label for="navn1"><i class="dl-prikk s1" aria-hidden="true"></i>Spiller 1</label><input id="navn1" maxlength="14" placeholder="Navn" autocapitalize="words" enterkeyhint="next">

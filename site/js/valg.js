@@ -6,7 +6,17 @@ import { rot, type, url, hentData, hendelse, fase, spillere, startkort, tilStart
 const ANTALL = 10, MAAL = 5;
 let data, utf = null;
 const form = (s) => (s.form ? `<svg class="fl-form" viewBox="0 0 100 100" role="img" aria-label="Omrisset av en kommune"><path d="${s.form}"/></svg>` : '');
-const knapper = (s) => `<div class="fl-alt${s.alt.length === 2 ? ' to' : ''}">${s.alt.map((a, i) => `<button class="fl-svar" data-i="${i}"><span>${esc(a)}</span>${s.verdier?.[i] ? `<small>${esc(s.verdier[i])}</small>` : ''}</button>`).join('')}</div>`;
+const spor = (s, merke, ekstra = '') => (s.stor ? `<${merke} class="fl-q ${s.stor[3]}"${ekstra}><span class="over">${s.stor[0]}</span> <span class="stor-ord">${esc(s.stor[1])}</span>${s.stor[2] ? ` <span class="over">${s.stor[2]}</span>` : ''}${s.stor[3] === 'prat' ? '<i class="avatar" aria-hidden="true"></i>' : ''}</${merke}>` : `<${merke} class="fl-q"${ekstra}>${esc(s.q)}</${merke}>`);
+// Figuren i hvert av to kort. Den er like stor i begge til svaret kommer.
+const menneske = (x, y, t, h) => `<path d="M${x - 15} ${y}v-24q0-20 15-20t15 20v24z" fill="${t}"/><circle cx="${x}" cy="${y - 54}" r="12" fill="${h}"/>`;
+const FIG = {
+  fjell: '<path d="M4 104L62 4l66 100z" fill="#6b4a86"/><path d="M62 4l66 100H92L76 52z" fill="#50346a"/><path d="M62 4L36 49l12 7 9-9 10 11 10-9 13 6z" fill="#fff"/><path d="M62 4l14 48 14 3z" fill="#d9cfe6"/>',
+  flest: menneske(28, 100, '#2f7bf0', '#f7c19b') + menneske(104, 100, '#2f9e6b', '#a86a43') + menneske(66, 104, '#d7263d', '#f7c19b'),
+  oyer: '<path d="M4 88q6-44 46-50 34-22 58 10 18 10 20 40z" fill="#4fa84a"/><path d="M76 33q20 0 32 15 18 10 20 40H96q4-36-20-55z" fill="#3a8a3b"/><path d="M34 62h26v24H34z" fill="#d7263d"/><path d="M29 64l18-16 18 16z" fill="#3b2a33"/><path d="M0 88h132q-8 14-66 14T0 88z" fill="#e2c88e"/>',
+  nord: '<path d="M60 20h12v204H60z" fill="#e9c48a"/><path d="M66 0l17 26H49z" fill="#d7263d"/><path d="M46 60h40M46 100h40M46 140h40M46 180h40" stroke="#e9c48a" stroke-width="6" stroke-linecap="round"/><g class="naal"><circle cx="66" cy="200" r="22" fill="#d7263d" stroke="#fffdf7" stroke-width="6"/><circle cx="66" cy="200" r="7" fill="#fffdf7"/></g>',
+};
+const fig = (s, i) => (FIG[type] ? `<i class="fig ${type}" style="--v:${s.andel[i]}" aria-hidden="true"><svg viewBox="${type === 'nord' ? '14 0 104 224' : '0 0 132 104'}" preserveAspectRatio="xMidYMax meet">${FIG[type]}</svg></i>` : '');
+const knapper = (s) => `<div class="fl-alt${s.alt.length === 2 ? ' to' : ''}${FIG[type] ? ' scene' : ''}">${s.alt.map((a, i) => `<button class="fl-svar" data-i="${i}"><span${FIG[type] && Math.max(...a.split(/[ -]/).map((x) => x.length)) > 11 ? ' class="lang"' : ''}>${esc(a)}</span>${fig(s, i)}${s.verdier?.[i] ? `<small>${esc(s.verdier[i])}</small>` : ''}</button>`).join('')}</div>`;
 const vis = (boks, s, valgt) => boks.querySelectorAll('.fl-svar').forEach((k, i) => { k.disabled = true; k.classList.toggle('riktig', i === s.riktig); k.classList.toggle('feil', i === valgt && i !== s.riktig); });
 
 // ---------- alene ----------
@@ -18,7 +28,7 @@ function solo(fro = utf ? utf.fro : nyttFro()) {
   const ny = () => {
     const s = sp[i];
     $('#fl-spill').innerHTML = `<p class="fl-framdrift" role="img" aria-label="Spørsmål ${i + 1} av ${ANTALL}">${sp.map((_, j) => `<i class="${j < i ? (svar[j] ? 'ok' : 'nei') : j === i ? 'na' : ''}"></i>`).join('')}</p>
-      <section class="kort fl-kort"><h2 class="fl-q" tabindex="-1">${esc(s.q)}</h2>${form(s)}${knapper(s)}<p class="fl-fakta" role="status"></p><button class="knapp hoved bred" id="fl-neste" hidden></button></section>`;
+      <section class="fl-kort fl-inn">${spor(s, 'h2', ' tabindex="-1"')}${form(s)}${knapper(s)}</section><div class="fl-stripe" hidden><p class="fl-fakta" role="status"></p><button class="knapp hoved bred" id="fl-neste"></button></div>`;
     scrollTo(0, 0); $('.fl-q').focus({ preventScroll: true }); t0 = performance.now();
     $('#fl-spill').querySelectorAll('.fl-svar').forEach((k) => k.addEventListener('click', () => velg(+k.dataset.i)));
     $('#fl-neste').addEventListener('click', () => (++i < ANTALL ? ny() : slutt()));
@@ -27,10 +37,13 @@ function solo(fro = utf ? utf.fro : nyttFro()) {
     const s = sp[i]; if (svar[i] != null || v >= s.alt.length) return;
     ms += performance.now() - t0; svar[i] = v === s.riktig;
     vis($('#fl-spill'), s, v); rot.querySelector('.fl-kort').classList.add('vist');
-    $('.fl-fakta').innerHTML = `<b>${svar[i] ? 'Riktig!' : 'Feil.'}</b> ${esc(s.fakta)}`;
+    let rad = 0; while (svar[i - rad]) rad++;
+    $('.fl-stripe').hidden = false; $('.fl-stripe').classList.toggle('nei', !svar[i]);
+    $('.fl-fakta').innerHTML = `<b>${svar[i] ? (rad > 2 ? `Riktig! ${rad} på rad` : 'Riktig!') : 'Feil!'}</b> ${esc(s.fakta)}`;
+    try { navigator.vibrate?.(svar[i] ? 20 : [40, 40, 40]); } catch {}
     $('.fl-framdrift .na').className = svar[i] ? 'ok' : 'nei';
-    const n = $('#fl-neste'); n.textContent = i === ANTALL - 1 ? 'Se resultatet' : 'Neste →'; n.hidden = false; n.focus({ preventScroll: true });
-    n.scrollIntoView({ block: 'nearest', behavior: rolig() ? 'auto' : 'smooth' });
+    const n = $('#fl-neste'); n.textContent = i === ANTALL - 1 ? 'Se resultatet' : 'Neste →'; n.focus({ preventScroll: true });
+    if (matchMedia('(min-width: 821px)').matches) n.scrollIntoView({ block: 'nearest', behavior: rolig() ? 'auto' : 'smooth' });
   };
   solo.tast = (n) => velg(n);
   const slutt = () => {
@@ -38,7 +51,7 @@ function solo(fro = utf ? utf.fro : nyttFro()) {
     const d = mot && { ...quizDuell(meg, mot), under: `${poeng} riktige på ${sek} sek mot ${mot.poeng}${mot.sek == null ? '' : ` på ${mot.sek} sek`}.` };
     utf = null;
     soloresultat({
-      stort: String(poeng), enhet: `av ${ANTALL} på ${sek} sek`, tittel: quizTittel(poeng / ANTALL), rekord: poeng + (poeng ? 1 - sek / 10000 : 0), duell: d,
+      andel: poeng / ANTALL, stort: String(poeng), enhet: `av ${ANTALL} på ${sek} sek`, tittel: quizTittel(poeng / ANTALL), rekord: poeng + (poeng ? 1 - sek / 10000 : 0), duell: d,
       delTekst: `${svar.map((r) => (r ? '🟩' : '🟥')).join('')}\n${poeng} av ${ANTALL} på ${sek} sek`, lenke: url + lagUtfordring(fro, poeng, sek), igjen: () => solo(nyttFro()), igjenTekst: 'Ti nye',
       liste: `<section class="kort fl-liste"><h2>Fasit</h2><ul>${sp.map((s, j) => `<li class="${svar[j] ? 'ok' : 'nei'}">${esc(s.fakta)}</li>`).join('')}</ul></section>`,
     });
@@ -70,7 +83,7 @@ function duell() {
     const s = sp[++i]; laast = false;
     halv.forEach((h, p) => {
       h.className = `dd-halv s${p + 1}`;
-      h.innerHTML = `<div class="dd-inn"><p class="fl-q">${esc(s.q)}</p>${form(s)}${knapper(s)}<p class="fl-fakta"></p></div>`;
+      h.innerHTML = `<div class="dd-inn">${spor(s, 'div')}${form(s)}${knapper(s)}<p class="fl-fakta"></p></div>`;
       // pointerdown, så den som trykker først faktisk vinner. click dekker tastatur og skjermleser.
       h.querySelectorAll('.fl-svar').forEach((k) => ['pointerdown', 'click'].forEach((t) => k.addEventListener(t, (e) => { e.preventDefault(); svar(p, +k.dataset.i); })));
     });

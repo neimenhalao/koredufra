@@ -8,7 +8,7 @@ import { project } from '../proj.mjs';
 import { VIEWBOX } from '../../site/js/norge.js';
 
 // ctx kommer fra build.mjs: { layout, write, urls, esc, BASE, NAVN, MINI_LAND, MINI_NABO, kommunerIOmr, playCta }
-export async function byggTest({ layout, write, urls, esc, BASE, NAVN, MINI_LAND, MINI_NABO, kommunerIOmr, playCta }) {
+export async function byggTest({ layout, write, urls, esc, BASE, NAVN, MINI_LAND, MINI_NABO, kommunerIOmr, playCta, verden, hylle }) {
   const css = '<link rel="stylesheet" href="/css/test.css">';
   const antall = SPORSMAL.length;
   const snl = (s) => `https://snl.no/${s}`;
@@ -27,8 +27,10 @@ export async function byggTest({ layout, write, urls, esc, BASE, NAVN, MINI_LAND
   await write('test/index.html', layout({
     title: `Dialekttest: Hvor kommer jeg fra? Svar på ${antall} spørsmål | ${NAVN}`,
     description: `Gratis dialekttest: Svar på ${antall} raske spørsmål om hvordan du sier «jeg», «ikke» og «sola», og se på kartet hvor i Norge dialekten din hører hjemme.`,
-    canonical: '/test/', image: '/og-test.png', head: css,
-    body: `<main class="tekst testside">
+    canonical: '/test/', verden: verden('test'), image: '/og-test.png', head: css,
+    body: `<div class="bunnhylle">${hylle('test')}</div>
+<main class="tekst testside">
+<img class="testplakat" src="/ill/test.svg" alt="" width="400" height="260">
 <h1>Dialekttesten: Hvor kommer du fra?</h1>
 <p class="ingress">Dialekttesten gjetter hvor i Norge du kommer fra, ut fra hvordan du snakker. Svar på ${antall} raske spørsmål, så ser du på kartet hvilke av 22 dialektområder du ligner mest på.</p>
 <div id="test" data-fase="start"><div class="kort testkort"><p>Svar slik du snakker til vanlig med familie og venner, ikke slik du skriver. Er du usikker, trykker du «Vet ikke».</p><button id="start" class="knapp hoved">Start testen</button><p class="liten">Tar et par minutter. Svarene blir på din enhet: De lagres ikke og sendes ikke til oss.</p></div></div>
@@ -58,7 +60,7 @@ ${playCta}
     await write(`test/${o.slug}/index.html`, layout({
       title: `Dialekttesten tror jeg kommer fra ${o.navn}. Hva tror den om deg?`,
       description: `Svar på ${antall} raske spørsmål om hvordan du snakker, og se hvor i Norge dialekten din hører hjemme. Gratis, uten innlogging.`,
-      canonical: `/test/${o.slug}/`, noindex: true, image: finnes ? bilde : '/og-test.png', head: css,
+      canonical: `/test/${o.slug}/`, verden: verden('test'), noindex: true, image: finnes ? bilde : '/og-test.png', head: css,
       body: `<main class="tekst testside">
 <div class="kort delt">
 <div class="delt-tekst"><p class="overtittel">Noen har delt et resultat med deg</p>

@@ -74,3 +74,10 @@ export function tellOpp(el, til, ms = 900) {
   };
   requestAnimationFrame(steg); setTimeout(slutt, ms + 100);
 }
+
+export function konfetti(antall = 70) {
+  if (rolig()) return;
+  const d = document.createElement('div'), farger = ['#ffc93c', '#f0353f', '#2f7bf0', '#37c978', '#ff8fb8', '#fff']; d.className = 'konfetti'; d.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < antall; i++) { const p = document.createElement('i'); p.style.cssText = `left:${Math.random() * 100}%;background:${farger[i % farger.length]};animation-delay:${Math.random() * 0.7}s;--x:${Math.round(Math.random() * 160 - 80)}px;--r:${Math.round(Math.random() * 1400 - 700)}deg`; d.append(p); }
+  document.body.append(d); setTimeout(() => d.remove(), 3600);
+}

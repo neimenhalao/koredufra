@@ -26,6 +26,8 @@ const PAR = {
   oyer: { q: 'Hvilken øy er størst?', verdi: (v) => `${fmt(v)} km²`, forhold: true, fra: [2.2, 8], til: [1.18, 1.6] },
   nord: { q: 'Hva ligger lengst nord?', verdi: () => '', forhold: false, fra: [3, 8], til: [0.4, 1.1] },
 };
+// hvor stor figuren skal bli, 0–1. Flatene til folk og øyer skal stemme, ikke høyden.
+const andel = (type, x, storst) => Math.round(100 * (type === 'nord' ? (x - 57.5) / 14 : type === 'fjell' ? x / storst : Math.sqrt(x / storst))) / 100;
 const avstand = (p, a, b) => (p.forhold ? Math.max(a[1], b[1]) / Math.min(a[1], b[1]) : Math.abs(a[1] - b[1]));
 function parSporsmaal(type, rader, i, brukt, rnd) {
   const p = PAR[type], t = i / 9, lo = mellom(p.fra[0], p.til[0], t), hi = mellom(p.fra[1], p.til[1], t);
@@ -41,7 +43,7 @@ function parSporsmaal(type, rader, i, brukt, rnd) {
         : type === 'flest' ? `${v[0]} har ${fmt(v[1] - n[1])} flere innbyggere enn ${n[0]}.`
         : type === 'fjell' ? `${v[0]} er ${fmt(v[1] - n[1])} meter høyere enn ${n[0]}.`
         : `${v[0]} er ${(v[1] / n[1]).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} ganger så stor som ${n[0]}.`;
-      return { q: p.q, alt: to.map((r) => r[0]), verdier: to.map((r) => p.verdi(r[1])), riktig, fakta };
+      return { q: p.q, alt: to.map((r) => r[0]), verdier: to.map((r) => p.verdi(r[1])), andel: to.map((r) => andel(type, r[1], v[1])), riktig, fakta };
     }
   }
 }
@@ -58,22 +60,22 @@ const FLERE = {
   fylke(d, i, brukt, rnd) {
     const [navn, fylke] = ledig(d, brukt, rnd, mellom(0.35, 1, i / 9)), alle = Object.keys(NABO).filter((f) => f !== fylke);
     const gale = i < 3 ? stokk(alle, rnd).slice(0, 3) : [...new Set([...stokk(NABO[fylke], rnd), ...stokk(alle, rnd)])].slice(0, 3);
-    return { q: `Hvilket fylke ligger ${navn} i?`, ...medSvar(fylke, gale, rnd), fakta: `${navn} ligger i ${fylke}.` };
+    return { q: `Hvilket fylke ligger ${navn} i?`, stor: ['Hvilket fylke ligger', navn, 'i?', 'brikke'], ...medSvar(fylke, gale, rnd), fakta: `${navn} ligger i ${fylke}.` };
   },
   kommuner(d, i, brukt, rnd) {
     const [navn, fylke, form] = ledig(d, brukt, rnd, mellom(0.3, 1, i / 9)), andre = d.filter((k) => k[0] !== navn);
     const gale = [...new Set([...stokk(i < 3 ? andre : andre.filter((k) => k[1] === fylke), rnd), ...stokk(andre, rnd)])].slice(0, 3).map((k) => k[0]);
     return { q: 'Hvilken kommune er dette?', form, ...medSvar(navn, gale, rnd), fakta: `${navn} ligger i ${fylke}.` };
   },
-  ord(d, i, brukt, rnd) { const [ord, r, ...f] = ledig(d, brukt, rnd); return { q: `Hva betyr «${ord}»?`, ...medSvar(r, f, rnd), fakta: `${ord[0].toUpperCase()}${ord.slice(1)}: ${r}.` }; },
+  ord(d, i, brukt, rnd) { const [ord, r, ...f] = ledig(d, brukt, rnd); return { q: `Hva betyr «${ord}»?`, stor: ['Hva betyr', ord, '', 'prat'], ...medSvar(r, f, rnd), fakta: `${ord[0].toUpperCase()}${ord.slice(1)}: ${r}.` }; },
   folk(d, i, brukt, rnd) {
     const [navn, sted] = ledig(d, brukt, rnd), andre = stokk([...new Set(d.map((x) => x[1]))].filter((s) => s !== sted), rnd);
     const gale = [...andre.filter((s) => s[0] === sted[0]).slice(0, 2), ...andre.filter((s) => s[0] !== sted[0])].slice(0, 3);
-    return { q: `Hvor er ${/kvinne$/.test(navn) ? 'ei' : 'en'} ${navn} fra?`, ...medSvar(sted, gale, rnd), fakta: `${['Land', 'Toten', 'Hardanger', 'Valdres', 'Solør', 'Fosen', 'Lista', 'Jæren', 'Sogn'].includes(sted) ? 'En som er fra' : 'En fra'} ${sted} kalles ${navn}.` };
+    return { q: `Hvor er ${/kvinne$/.test(navn) ? 'ei' : 'en'} ${navn} fra?`, stor: [`Hvor er ${/kvinne$/.test(navn) ? 'ei' : 'en'}`, navn, 'fra?', 'prat'], ...medSvar(sted, gale, rnd), fakta: `${['Land', 'Toten', 'Hardanger', 'Valdres', 'Solør', 'Fosen', 'Lista', 'Jæren', 'Sogn'].includes(sted) ? 'En som er fra' : 'En fra'} ${sted} kalles ${navn}.` };
   },
   ekte(d, i, brukt, rnd, fasit) {
     const [navn, ekte, fakta] = ledig(d.filter((x) => x[1] === fasit[i % fasit.length]), brukt, rnd);
-    return { q: `Finnes stedet «${navn}»?`, alt: ['Ekte', 'Oppdiktet'], riktig: ekte ? 0 : 1, fakta: fakta || `${navn} har vi funnet på.` };
+    return { q: `Finnes stedet «${navn}»?`, stor: ['Finnes dette stedet?', navn, '', 'skilt'], alt: ['Ekte', 'Oppdiktet'], riktig: ekte ? 0 : 1, fakta: fakta || `${navn} har vi funnet på.` };
   },
 };
 export function lagSporsmaal(type, rader, n, rnd) {
