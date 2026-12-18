@@ -129,6 +129,7 @@ button { font: inherit; }
 .ingress { font-size: 1.15rem; color: var(--dempet); }
 .slik { margin-top: 28px; }
 .cta { background: var(--fjord); color: #fff; border-radius: var(--rund); padding: 18px; margin: 24px 0; }
+@media (prefers-color-scheme: dark) { .cta { background: #143a47; } }
 .cta b { font-size: 1.15rem; }
 .cta p { margin: 6px 0 12px; color: #d8eef2; }
 .kjennetegn li { margin: 8px 0; }

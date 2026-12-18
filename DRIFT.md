@@ -28,7 +28,8 @@ Brukes av COO-ens daglige økt. Hold dokumentet oppdatert – det er hukommelsen
 | `data/eksempler.json` | Fast lydeksempel per dialektområde (brukes aldri i spillet). |
 | `data/omrader-def.mjs` | De 22 områdene: kommuner, landsdel, vanskelighetsgrad, preposisjon. |
 | `data/omrader-tekst.json` | Kjennetegn per område med kilde (SNL), skrevet og sjekket 2026-11-27. |
-| `data/test.mjs` | Dialekttestens spørsmål og vekter per område, med SNL-kilder. Bygges inn i `/test/`. |
+| `data/omrader-ekstra.mjs` | Egen tittel, ekstra avsnitt og spørsmål/svar på utvalgte dialektsider (Finnmark, Østfold, Vestfold og Telemark), med SNL-kilder. |
+| `data/test.mjs` | Dialekttestens 20 spørsmål og vekter per område, med SNL-kilder. Siden og delingssidene `/test/<område>/` (noindex) bygges i `tools/sider/test.mjs`. Kjør `node tools/test-sim.mjs` etter endringer, og `node tools/make-og-test.mjs` hvis områdenavn eller antall spørsmål endres. |
 | `data/kommuner.json` | Koordinat (administrasjonssenter) per kommune (Wikidata + manuelle). |
 | `tools/sider/spill.mjs` | Forsiden, `/nord-sor/`, `/fritt-spill/` og `data/spill.json` (bare klipp fra dager før i dag; aldri klipp som står i planen fra i dag). |
 | `site/js/logikk.js` | Ren logikk: utfordring i lenken (`#p=0–25000`), titler, parvalg, statistikk, nedtelling. Testes med `npm test`. |
@@ -52,7 +53,7 @@ Kilde: **bare NB Tale modul 3** (spontantale), CC0, https://www.nb.no/sprakbanke
 6. `node tools/schedule.mjs` → nye dager legges **etter** eksisterende. Områdene spres i takt med hvor mange klipp de har; maks 2 per landsdel per dag; samme taler ikke to dager på rad.
 7. `node tools/build.mjs` (sjekk utskriften), lytt på et par nye klipp lokalt, commit og push.
 
-**Buffer:** hold minst 30 dager med ferdige dagsrunder foran dagens dato. Per 2026-11-27: 41 dager (t.o.m. dag 41 = 6. januar 2027). Neste runde (de 355 uvurderte kandidatene) gir anslagsvis 150–200 klipp ≈ 30–40 dager til. Etter det er NB Tale-morsmålstalerne brukt opp (maks ~4 klipp per taler); da trengs nye kilder (se backlogg 4).
+**Buffer:** hold minst 30 dager med ferdige dagsrunder foran dagens dato. Per 2026-11-27: 41 dager (t.o.m. dag 41 = 6. januar 2027). **Oppdatert 2026-12-18:** runde 2 er gjort (355 vurdert, 151 ja, 139 klippet, 27 nye dager, t.o.m. dag 68 = 2. februar 2027). 4 klipp er til overs. NB Tale-morsmålstalerne er brukt opp; videre drift trenger en ny kilde (backlogg 4).
 
 ## Daglig økt
 1. Les dette dokumentet, `KOMMERSIALISERING.md`, `nettsteder/COO.md` og siste fil i `rapporter/` (opprettes ved første økt).
@@ -72,13 +73,16 @@ Kilde: **bare NB Tale modul 3** (spontantale), CC0, https://www.nb.no/sprakbanke
 - **2026-11-27 kveld:** koredufra.no kjøpt, men ikke delegert av Norid ennå (NS pendingdelegation.dnshost.net, A 127.0.0.1). `GOATCOUNTER=koredufra` er satt (11:21 UTC); første bygg med tellerskript er dagens push – GoatCounter hadde ingen data før det. Dialekttesten publisert på `/test/` (18 spørsmål, data i `data/test.mjs`, logikk i `site/js/test.js`).
 - Klippene er valgt fra transkripsjonene; ingen har lyttet til dem. Avspilling, nivå og kutt er kontrollert maskinelt (normalisert til ca. −19 dBFS, kuttet i pauser). Første lytting på ekte telefon er backlogg 1.
 
+- **2026-12-18: stort løft.** Nytt resultat med deling, utfordringslenke og bilde, «Nord eller sør?» (`/nord-sor/`), «Fritt spill» (`/fritt-spill/`), statistikk, ny dialekttest med 20 spørsmål og delingssider (noindex). `ferdig` telles nå bare når runden fullføres, ikke når resultatet åpnes på nytt, så tallet kan ikke sammenlignes direkte med før.
+
 ## Kamp om synlighet
 Neste mottrekk (øverst = først):
-- [ ] **Flere dagsrunder** (buffer 19 dager per 18.12, til og med 6. januar). Se «Klippflyt». Må gjøres før 24.12, da bygget begynner å varsle.
+- [x] **Flere dagsrunder** (2026-12-18): 27 nye, til og med dag 68 = 2. februar 2027. NB Tale er nå brukt opp.
+- [ ] **Ny kilde til stemmer før 3. januar 2027** (da er bufferen under 30 dager). Se backlogg 4. Trenger avgjørelse fra eieren.
 - [x] **Bedre deling og mer å gjøre etter fasiten** (bygd 2026-12-18): utfordringslenke, delingsbilde, titler, Nord eller sør?, Fritt spill og statistikk. Mål: andel som deler (3 av 103 før), `utfordret`, og hvor mange som starter en ny modus. Prøv deling og lyd på en ekte iPhone.
-- [ ] **Egen Finnmark-tekst:** tittel og H1 med «Finnmark dialekt», svaret i første setning, spørsmål og svar. Vi er ikke blant de 8 første på «finnmark dialekt» 14.12, selv om Search Console sier plass 8,2.
-- [ ] **Tittel som svarer på Østfold-siden** (tykk l, kjente ord, lydeksempel), og nevn Sarpsborg, Fredrikstad, Halden og Moss i egne avsnitt: «sarpsborg dialekt» og «halden dialekt» har visninger.
-- [ ] **Del Vestfold og Telemark i egne seksjoner** med hver sin H2, siden folk søker dem hver for seg.
+- [x] **Egen Finnmark-tekst** (bygget 18.12)**:** tittel og H1 med «Finnmark dialekt», svaret i første setning, spørsmål og svar. Vi er ikke blant de 8 første på «finnmark dialekt» 14.12, selv om Search Console sier plass 8,2.
+- [x] **Tittel som svarer på Østfold-siden** (bygget 18.12) (tykk l, kjente ord, lydeksempel), og nevn Sarpsborg, Fredrikstad, Halden og Moss i egne avsnitt: «sarpsborg dialekt» og «halden dialekt» har visninger.
+- [x] **Del Vestfold og Telemark i egne seksjoner** (bygget 18.12) med hver sin H2, siden folk søker dem hver for seg.
 
 ### 2026-12-18: toppen 17.12 (COO)
 - **891 «besøk» i GoatCounter 17.12 er ca. 120 besøk på forsiden.** Resten er mest hendelser: hver hele runde gir 7 (spill-av, gjett-1..5, ferdig). 18.12 til kl. 17.39: 157 (20 på forsiden).

@@ -1,4 +1,4 @@
-// Lager site/og.png og site/og-test.png (forhåndsvisningsbilder ved deling, 1200×630) med et forenklet Norgeskart.
+// Lager site/og.png (forhåndsvisningsbilde ved deling, 1200×630) med et forenklet Norgeskart. Dialekttestens bilder: tools/make-og-test.mjs
 import sharp from 'sharp';
 import { VIEWBOX, FYLKER } from '../site/js/norge.js';
 import { readFile } from 'node:fs/promises';
@@ -17,5 +17,4 @@ const lag = (l1, l2, l3, size = 96) => `<svg xmlns="http://www.w3.org/2000/svg" 
 <g fill="#ffc23d">${bars}</g>
 </svg>`;
 await sharp(Buffer.from(lag('Kor e du frå?', 'Hør fem ekte nordmenn hver dag.', 'Gjett hvor i landet de kommer fra.'))).png().toFile('site/og.png');
-await sharp(Buffer.from(lag('Dialekttesten', 'Hvor kommer du fra? 18 spørsmål', 'om hvordan du snakker.'))).png().toFile('site/og-test.png');
-console.log('site/og.png, site/og-test.png');
+console.log('site/og.png');
