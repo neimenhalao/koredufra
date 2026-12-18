@@ -265,21 +265,13 @@ h1, .logo { font-family: var(--tittel); font-weight: 400; letter-spacing: 0; }
   .dd .fl-q { font-size: 2rem; } .dd .stor-ord { font-size: 2.6rem; } .dd .fl-svar { font-size: 1.25rem; min-height: 72px; } .dd .fl-form { width: min(280px, 36vh); } .dd .fl-alt.to .fl-svar { min-height: 140px; } .dd .fl-alt.to .fl-svar > span { font-size: 1.8rem; } .dd .fl-fakta { font-size: 1.1rem; } .dd .fl-fakta b { font-size: 1.6rem; }
 }
 
-/* ---------- dialekttesten ---------- */
-.verden .testside { margin-top: 4px; padding: 20px 22px 26px; background: var(--kort); color: var(--blekk); border-radius: 28px; }
-.verden .testside > h1 { font-size: clamp(1.9rem, 7.5vw, 2.8rem); line-height: 1.05; } .verden .testside h2 { font-family: var(--tittel); font-weight: 400; }
-.verden .testside .kort { background: var(--bunn); box-shadow: none; } .verden .testside .kort .knapp:not(.hoved) { background: #fffdf7; }
-.verden .testside .testkort h2 { font-size: 1.6rem; } .verden .valg button { border: 0; background: #fffdf7; min-height: 56px; } .verden .valg button.valgt { background: var(--a); }
-.testplakat { display: block; width: calc(100% + 44px); height: auto; max-height: 34svh; object-fit: cover; margin: -20px -22px 16px; border-radius: 28px 28px 0 0; } .testside:not([data-fase="sporsmal"], [data-fase="resultat"]) .testplakat { display: block; } .testside:is([data-fase="sporsmal"], [data-fase="resultat"]) .testplakat { display: none; }
-.verden .testside .cta { background: var(--g); } .verden .bunnhylle { max-width: 760px; margin: 0 auto; padding-bottom: 0; }
-@media (max-width: 820px) { .verden main.testside { margin-inline: 10px; } }
 
 /* lave skjermer, og rolige skjermer */
 @media (max-height: 700px) and (max-width: 820px) { .dd .fl-form { width: min(100px, 13svh); } .dd .fl-q { font-size: 1.15rem; margin-bottom: 6px; } .dd .stor-ord { font-size: 1.35rem; padding: 6px 16px; } .dd .fl-svar { min-height: 46px; } .dd .fl-alt { gap: 8px; } .fl-plakat { max-height: 28svh; } .fl-tekst { padding: 12px 16px 18px; } .fl-ingress { margin-bottom: 12px; } }
 @media (max-height: 600px) { .hylle a { height: 66px; } .hylle img { height: 40px; } .hylle .alle b { font-size: 1.5rem; padding-top: 4px; } .fl-form { width: 26svh; margin-bottom: 10px; } .fl-alt { gap: 10px; } .fl-svar { min-height: 50px; } }
 @media (prefers-reduced-motion: reduce) { .verden *, .verden *::before, .verden *::after, .dd * { animation: none !important; transition: none !important; } }
 
-@media (min-width: 900px) { .verden .bunnhylle { width: min(1148px, calc(100vw - 64px)); max-width: none; margin-left: 50%; transform: translateX(-50%); } .verden[data-ill="test"] { overflow-x: clip; } .spillkort.fem { grid-template-columns: repeat(5, 1fr); } .spillkort:not(.fem) { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 900px) { .spillkort.fem { grid-template-columns: repeat(5, 1fr); } .spillkort:not(.fem) { grid-template-columns: repeat(4, 1fr); } }
 .fl-alt.scene .fl-svar > .lang { font-size: clamp(.8rem, 4vw, 1.5rem); padding-inline: 2px; }
 .fl-tekst .knapp { white-space: nowrap; }
 @media (max-width: 360px) { .fl-tekst .knapp { padding-inline: 8px; font-size: 1.05rem; } }
@@ -294,7 +286,6 @@ h1, .logo { font-family: var(--tittel); font-weight: 400; letter-spacing: 0; }
 @media (min-width: 821px) { .verden .velg { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-content: center; align-items: center; max-width: 1000px; margin-inline: auto; padding: 28px 32px; } .velg .velgplakat { grid-row: 1 / span 4; width: calc(100% + 32px); height: calc(100% + 56px); min-height: 360px; max-height: none; margin: -28px 0 -28px -32px; } .velg > :not(img) { grid-column: 2; } .velg h2 { align-self: end; font-size: 1.9rem; } }
 #ns-resultat:not(:empty) ~ .nsplakat { display: none; }
 @media (min-width: 900px) { .spillside.smal { overflow-x: visible; } .smal > .hylle { width: min(1148px, calc(100vw - 64px)); max-width: none; margin-left: 50%; transform: translateX(-50%); } .verden { overflow-x: clip; } }
-@media (max-width: 899px) { .verden .bunnhylle { padding-inline: 16px; } }
 @media (min-width: 900px) { .smal > .hylle { padding-inline: 0; } }
 .scene .fl-svar small { max-width: 100%; box-sizing: border-box; letter-spacing: -.01em; }
 @media (max-width: 400px) { .fl-flest .scene .fl-svar small { font-size: .8rem; padding-inline: 5px; } }

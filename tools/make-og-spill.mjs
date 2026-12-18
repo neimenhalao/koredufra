@@ -1,4 +1,4 @@
-// Lager delingsbildene (1200 × 630) til spillene: plakat på toppen, navn og oppfordring under. site/og/<id>.png, site/og.png og site/og-test.png.
+// Lager delingsbildene (1200 × 630) til spillene: plakat på toppen, navn og oppfordring under. site/og/<id>.png og site/og.png.
 // Tegnes av installert Chrome i egen, midlertidig profil, så skriften Caprasimo blir med. Kjør tools/lag-plakater.mjs først hvis plakatene er endret.
 import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
@@ -14,7 +14,6 @@ const kjor = promisify(execFile), url = (f) => pathToFileURL(resolve(f)).href;
 const BILDER = [
   ...SMASPILL.map((g) => [g.slug, g.navn, g.oppfordring, `site/og/${g.slug}.png`]),
   ['dagens', 'Kor e du frå?', 'Hør fem ekte nordmenn. Gjett hvor de kommer fra.', 'site/og.png'],
-  ['test', 'Dialekttesten', 'Hvor kommer du fra? Testen gjetter ut fra hvordan du snakker.', 'site/og-test.png'],
   ['duell', 'Dialektduell', 'To spillere, én skjerm. Hvem hører best?', 'site/og/duell.png'],
   ['nord-sor', 'Nord eller sør?', 'Hør to stemmer. Hvem kommer lengst nord fra?', 'site/og/nord-sor.png'],
   ['fritt-spill', 'Fritt spill', 'Velg landsdel og gjett dialekten så mye du vil.', 'site/og/fritt-spill.png'],

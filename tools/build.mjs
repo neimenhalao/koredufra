@@ -6,7 +6,6 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { OMRADER, LANDSDEL, VISNING, iNavn } from '../data/omrader-def.mjs';
 import { project } from './proj.mjs';
-import { byggTest } from './sider/test.mjs';
 import { dialektEkstra } from './sider/dialekt-ekstra.mjs';
 import { VIEWBOX, FYLKER, NABO } from '../site/js/norge.js';
 import { lagSpillfil, forsideBody, nordSorSide, frittSide, duellSide } from './sider/spill.mjs';
@@ -43,7 +42,7 @@ const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<
 const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4h24a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H19l-8 7v-7H8a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#ffc23d"/><g stroke="#0f4c5c" stroke-width="2.6" stroke-linecap="round"><path d="M12 14v6"/><path d="M17 10v14"/><path d="M22 12v10"/><path d="M27 15v4"/></g></svg>`;
 const PLAY = `<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></svg>`;
 
-const MENY = `<a href="/spill/">Alle ${ANTALL} spill</a><a href="/duell/">Duell</a><a href="/test/">Dialekttest</a><a href="/dialekt/">Dialekter</a><a href="/arkiv/">Arkiv</a><a href="/om/">Om</a>`;
+const MENY = `<a href="/spill/">Alle ${ANTALL} spill</a><a href="/duell/">Duell</a><a href="/dialekt/">Dialekter</a><a href="/arkiv/">Arkiv</a><a href="/om/">Om</a>`;
 
 // GitHub Pages svarer av og til 503 på enkeltfiler. Skript og stilark som feiler, hentes på nytt opptil tre ganger.
 const LASTIGJEN = `<script>function lastIgjen(e){var n=+(e.dataset.n||0)+1,a=e.href?'href':'src',u=e[a].split('?')[0];if(n>3){if(a=='src'&&!document.getElementById('lastefeil'))document.querySelector('main').insertAdjacentHTML('afterbegin','<p class="kort melding" id="lastefeil" role="alert">Siden ble ikke lastet ferdig. <a href="">Last den på nytt</a></p>');return}setTimeout(function(){var k=document.createElement(e.tagName);if(a=='href')k.rel='stylesheet';else k.type='module';k.dataset.n=n;k.onerror=function(){lastIgjen(k)};k[a]=u+'?p='+n;e.after(k)},600*n)}</script>`;
@@ -90,7 +89,7 @@ ${kropp ? '<link rel="preload" href="/fonts/caprasimo.woff2" as="font" type="fon
 ${body}
 <footer class="bunn"><div class="indre">
 <p>${NAVN} er et gratis daglig dialektspill. Lydklippene er spontantale fra NB Tale, Språkbanken ved Nasjonalbiblioteket (CC0). Kart: © Kartverket (CC BY 4.0).</p>
-<p><a href="/spill/">Alle spill</a> · <a href="/duell/">Duell</a> · <a href="/test/">Dialekttesten</a> · <a href="/om/">Om spillet</a> · <a href="/personvern/">Personvern</a> · <a href="/dialekt/">Dialekter i Norge</a> · <a href="/arkiv/">Arkiv</a></p>
+<p><a href="/spill/">Alle spill</a> · <a href="/duell/">Duell</a> · <a href="/om/">Om spillet</a> · <a href="/personvern/">Personvern</a> · <a href="/dialekt/">Dialekter i Norge</a> · <a href="/arkiv/">Arkiv</a></p>
 </div></footer>
 ${scripts.replace(/(<script type="module" src="[^"]+")>/g, '$1 onerror="lastIgjen(this)">')}
 </body>
@@ -246,7 +245,6 @@ await write('dialekt/index.html', layout({
   canonical: '/dialekt/',
   body: `<main class="tekst"><h1>Dialekter i Norge</h1>
 <p class="ingress">Norske dialekter deles gjerne i fire hovedgrupper: nordnorsk, trøndersk, vestnorsk og østnorsk. Her kan du høre ekte stemmer fra 22 områder og lese hva som kjennetegner dem.</p>
-<p><a class="knapp" href="/test/">Ta dialekttesten: Hvor kommer du fra?</a></p>
 ${miniKart(alle, 'Kart over Norge med alle kommunene som har stemmer i spillet')}
 ${lands.map((l) => `<h2>${esc(LANDSDEL[l])}</h2><ul class="omradeliste">${OMRADER.filter((o) => o.land === l).map((o) => `<li><a href="/dialekt/${o.slug}/">${esc(o.navn)}<small>${esc(tekster[o.slug].hoved.split(' – ')[0])}</small></a></li>`).join('')}</ul>`).join('')}
 ${playCta}
@@ -255,8 +253,9 @@ ${playCta}
 }));
 urls.push(['/dialekt/', 'weekly']);
 
-// dialekttesten «Hvor kommer du fra?» og delingssidene /test/<område>/
-await byggTest({ layout, write, urls, esc, BASE, NAVN, MINI_LAND, MINI_NABO, kommunerIOmr, playCta, verden, hylle });
+// Dialekttesten ble fjernet 2026-12-18. Gamle lenker (også de 22 delingssidene) sendes til dagens spill.
+const videre = `<!doctype html><html lang="nb"><head><meta charset="utf-8"><title>${NAVN}</title><link rel="canonical" href="${BASE}/"><meta http-equiv="refresh" content="0; url=/"></head><body><p><a href="/">Gå til dagens spill</a></p></body></html>`;
+await Promise.all(['', ...OMRADER.map((o) => `${o.slug}/`)].map((s) => write(`test/${s}index.html`, videre)));
 
 // arkiv
 const days = []; for (let n = todayN - 1; n >= 1; n--) if (schedule.days[n - 1]) days.push(n);
@@ -320,7 +319,7 @@ await write('.nojekyll', '');
 // sider som er endret i dag (gårsdagens klipp havner på dialektsidene) → IndexNow
 const fresh = new Set(['/', '/arkiv/', '/dialekt/', '/nord-sor/', '/fritt-spill/']);
 if (TODAY <= '2026-12-19') for (const u of ['/duell/', '/spill/', ...SMASPILL.map((s) => `/${s.slug}/`)]) fresh.add(u); // nye sider
-if (TODAY === '2026-12-18') for (const u of ['/test/', '/dialekt/finnmark/', '/dialekt/ostfold/', '/dialekt/vestfold-telemark/']) fresh.add(u); // større omskriving denne dagen
+if (TODAY === '2026-12-18') for (const u of ['/dialekt/finnmark/', '/dialekt/ostfold/', '/dialekt/vestfold-telemark/']) fresh.add(u); // større omskriving denne dagen
 for (const k of published.filter((p) => p.day === todayN - 1)) fresh.add(`/dialekt/${k.omr}/`);
 await write('indexnow.json', JSON.stringify([...fresh].map((u) => BASE + u)));
 if (BP) {
@@ -333,7 +332,7 @@ if (BP) {
 // Mangler esbuild eller feiler pakkingen, publiseres de løse filene, så dagens runde alltid kommer ut.
 try {
   const { build } = await import('esbuild');
-  await build({ entryPoints: ['app', 'valg', 'naermest', 'duell', 'nordsor', 'fritt', 'test', 'lytt', 'statistikk'].map((n) => `dist/js/${n}.js`), outdir: 'dist/js', allowOverwrite: true, bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'error' });
+  await build({ entryPoints: ['app', 'valg', 'naermest', 'duell', 'nordsor', 'fritt', 'lytt', 'statistikk'].map((n) => `dist/js/${n}.js`), outdir: 'dist/js', allowOverwrite: true, bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'error' });
   console.log('Skriptene er pakket i én fil per side');
 } catch (e) { console.log(`::warning::Skriptene er ikke pakket (${e.message.split('\n')[0]}). Løse filer publiseres.`); }
 // Stilark og skript får innholdets versjon i adressen. GitHub Pages lar nettleseren gjenbruke filer i ti minutter,

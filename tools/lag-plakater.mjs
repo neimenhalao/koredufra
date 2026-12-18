@@ -8,7 +8,7 @@ import { VIEWBOX, FYLKER } from '../site/js/norge.js';
 export const FARGER = {
   dagens: { g: '#0f5c6b', a: '#ffc93c' }, duell: { g: '#4b2e9e', a: '#ffb03a' }, 'hvor-ligger-det': { g: '#1a5ca6', a: '#ffcf3f' },
   'hvilket-ar': { g: '#7a4f1d', a: '#ffd27a' }, 'ekte-eller-oppdiktet': { g: '#a3286f', a: '#ffd23f' }, 'hvor-er-folk-fra': { g: '#ad4a10', a: '#ffd04a' },
-  dialektord: { g: '#3c6a24', a: '#ffd447' }, 'hvor-bor-det-flest': { g: '#a32f2b', a: '#ffc845' }, test: { g: '#b02a57', a: '#ffd04a' },
+  dialektord: { g: '#3c6a24', a: '#ffd447' }, 'hvor-bor-det-flest': { g: '#a32f2b', a: '#ffc845' },
   'kjenn-kommunen': { g: '#0b7558', a: '#ffd23f' }, 'hvilket-fylke': { g: '#2f4b8f', a: '#ffc93c' }, 'hoyeste-fjell': { g: '#8c3b63', a: '#ffc65c' },
   'storste-oy': { g: '#08748c', a: '#ffd54a' }, 'lengst-nord': { g: '#1f3166', a: '#9df0c4' }, 'hvor-langt': { g: '#9c4522', a: '#ffd05a' },
   'nord-sor': { g: '#27608a', a: '#ffd04a' }, 'fritt-spill': { g: '#8e2430', a: '#ffcf5c' },
@@ -84,10 +84,6 @@ const T = {
   'hvor-bor-det-flest': () => himmel('#8fd3f0', '#e4f6f5') + sky(26, 46, 0.9) + sky(306, 34, 0.8) + sti('M0 150l70-70 60 54 70-84 80 92 60-46 60 50v80H0z', '#a5cfd8')
     + hus(-12, 66, 92, '#f2b632', '#d4971c') + hus(56, 70, 116, '#c8352f', '#a32520') + hus(128, 62, 100, '#fff6e2', '#e4d6b8') + hus(192, 72, 124, '#d9662b', '#b64f1b') + hus(266, 64, 98, '#c8352f', '#a32520') + hus(332, 72, 112, '#f2b632', '#d4971c')
     + boks(0, 212, 400, 48, 0, '#6b4a3a') + [[28, '#f7c19b', '#1f6fd1', '#5b2f1c'], [76, '#a86a43', '#ffc93c', '#2b1510'], [122, '#f7c19b', '#2f9e6b', '#ffd447'], [170, '#e0a87f', '#d7263d', '#3b2212'], [216, '#f7c19b', '#7b4fc9', '#d8622a'], [262, '#a86a43', '#17a2b0', '#2b1510'], [310, '#f7c19b', '#ff7a2f', '#f4f1f6'], [360, '#e0a87f', '#1f6fd1', '#5b2f1c']].map(([x, h, t, k], i) => liten(x, 200 + (i % 2) * 8, 1.15, h, t, k)).join(''),
-  test: () => himmel('#ff7d8e', '#ffc0a0') + sirkel(200, 130, 130, '#ffd9bd', 'opacity=".5"')
-    + sti('M74 112q36-58 86-58 24 0 40 16 16-16 40-16 50 0 86 58-10 104-126 104T74 112z', '#d7263d') + sti('M240 54q50 0 86 58-10 104-126 104 96-22 92-108-18-40-52-54z', '#ae1730') + sti('M100 116q30-28 100-28t100 28q-14 76-100 76t-100-76z', '#5c0d1d')
-    + sti('M118 104q34-16 82-16t82 16q-10 22-82 22t-82-22z', '#fff') + [150, 175, 200, 225, 250].map((x) => strek(`M${x} 91v32`, '#e4dfe6', 2.5)).join('') + sti('M134 168q10-30 44-28 12 0 22 8 10-8 22-8 34-2 44 28-22 24-66 24t-66-24z', '#ff8f9c') + strek('M200 150v34', '#e0637a', 4)
-    + lyd(10, 120, [20, 48, 30], '#fff', 9, 17) + lyd(346, 120, [30, 48, 20], '#fff', 9, 17) + strek('M118 92q22-24 44-24', '#ff8f9c', 8),
   'kjenn-kommunen': () => himmel('#3ccf9c', '#a5efc9') + [0, 1, 2, 3, 4].map((i) => strek(`M${-40 + i * 100} 280L${80 + i * 100} -20`, '#fff', 26, 'opacity=".13"')).join('')
     + g('translate(88 22) scale(2.1)', g('translate(5 6)', sti(form('Bergen'), '#0b7558', 'opacity=".55"')) + sti(form('Bergen'), '#fff', 'stroke="#fff" stroke-width="2" stroke-linejoin="round"')) + spm(196, 124, 1.7, '#e4405a')
     + strek('M308 196l46 46', '#7a4a22', 22) + sirkel(278, 166, 46, '#bdf3ff', 'opacity=".55"') + sirkel(278, 166, 46, 'none', 'stroke="#ffc93c" stroke-width="13"') + strek('M252 152q8-16 24-18', '#fff', 7),

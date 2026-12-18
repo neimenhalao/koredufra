@@ -53,6 +53,6 @@ test('utfordringslenke', () => {
   for (const a of [0, 0.19, 0.5, 0.99, 1]) assert.ok(quizTittel(a).navn);
 });
 test('sidetekster: unike adresser og passe lange beskrivelser', () => {
-  assert.equal(new Set(SMASPILL.map((s) => s.slug)).size, SMASPILL.length); assert.equal(ANTALL, SMASPILL.length + 5);
+  assert.equal(new Set(SMASPILL.map((s) => s.slug)).size, SMASPILL.length); assert.equal(ANTALL, SMASPILL.length + 4);
   for (const s of SMASPILL) { assert.ok(s.description.length <= 160, `${s.slug} ${s.description.length}`); assert.ok(existsSync(`site/og/${s.slug}.png`) && existsSync(`data/spill/${s.data}.json`)); }
 });

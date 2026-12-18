@@ -19,7 +19,7 @@ export const ORD = [
 
 // [innbyggernavn, sted] fra Språkrådets liste over innbyggjarnamn. Bare navn der svaret ikke gir seg selv.
 export const FOLK = [
-  ['siddis', 'Stavanger'], ['åling', 'Ål'], ['høvding', 'Høvåg'], ['landing', 'Land'], ['soning', 'Son'], ['guling', 'Gulen'], ['tuning', 'Tune'], ['rølling', 'Rollag'], ['torping', 'Torpa'], ['stavering', 'Stavern'],
+  ['siddis', 'Stavanger'], ['åling', 'Ål'], ['høvding', 'Høvåg'], ['landing', 'Land'], ['soning', 'Son'], ['tuning', 'Tune'], ['rølling', 'Rollag'], ['torping', 'Torpa'], ['stavering', 'Stavern'],
   ['samning', 'Samnanger'], ['strømling', 'Strømmen'], ['biring', 'Biri'], ['hausing', 'Haus'], ['dangling', 'Eidanger'], ['suling', 'Solund'], ['gossing', 'Aukra'], ['bømling', 'Bømlo'], ['mossing', 'Moss'], ['totning', 'Toten'],
   ['solung', 'Solør'], ['liung', 'Lier'], ['skiung', 'Ski'], ['onsing', 'Onsøy'], ['freksting', 'Fredrikstad'], ['skjetving', 'Skiptvet'], ['skauning', 'Skaun'], ['lommedøl', 'Lommedalen'], ['valdris', 'Valdres'], ['kråksting', 'Kråkstad'],
   ['krylling', 'Krødsherad'], ['sogning', 'Sogn'], ['harding', 'Hardanger'], ['fosning', 'Fosen'], ['huring', 'Hurum'], ['goling', 'Gol'], ['gopning', 'Gaupne'], ['bæring', 'Bærum'], ['hålling', 'Høylandet'], ['raksting', 'Rakkestad'],
