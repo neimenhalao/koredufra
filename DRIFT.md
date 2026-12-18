@@ -27,7 +27,8 @@ Brukes av COO-ens daglige økt. Hold dokumentet oppdatert – det er hukommelsen
 | `data/eksempler.json` | Fast lydeksempel per dialektområde (brukes aldri i spillet). |
 | `data/omrader-def.mjs` | De 22 områdene: kommuner, landsdel, vanskelighetsgrad, preposisjon. |
 | `data/omrader-tekst.json` | Kjennetegn per område med kilde (SNL), skrevet og sjekket 2026-11-27. |
-| `data/test.mjs` | Dialekttestens spørsmål og vekter per område, med SNL-kilder. Bygges inn i `/test/`. |
+| `data/omrader-ekstra.mjs` | Egen tittel, ekstra avsnitt og spørsmål/svar på utvalgte dialektsider (Finnmark, Østfold, Vestfold og Telemark), med SNL-kilder. |
+| `data/test.mjs` | Dialekttestens 20 spørsmål og vekter per område, med SNL-kilder. Siden og delingssidene `/test/<område>/` (noindex) bygges i `tools/sider/test.mjs`. Kjør `node tools/test-sim.mjs` etter endringer, og `node tools/make-og-test.mjs` hvis områdenavn eller antall spørsmål endres. |
 | `data/kommuner.json` | Koordinat (administrasjonssenter) per kommune (Wikidata + manuelle). |
 | `data/raw/` | **Ikke i git** (inneholder NB Tale-taler-ID-er): `kandidater.json`, `gjennomgang.*`, `vurdert.txt` (alle vurderinger: `ja`/`nei`/`kant`). Ligger i OneDrive-mappa. |
 
@@ -72,9 +73,9 @@ Kilde: **bare NB Tale modul 3** (spontantale), CC0, https://www.nb.no/sprakbanke
 Neste mottrekk (øverst = først):
 - [ ] **Flere dagsrunder** (buffer 19 dager per 18.12, til og med 6. januar). Se «Klippflyt». Må gjøres før 24.12, da bygget begynner å varsle.
 - [ ] **Bedre deling og mer å gjøre etter fasiten:** 103 av 120 som startet, fullførte (17.–18.12), men bare 3 delte. Løft deleknappen i sammendraget, og vis «spill gårsdagens runde» og dialekttesten rett under resultatet.
-- [ ] **Egen Finnmark-tekst:** tittel og H1 med «Finnmark dialekt», svaret i første setning, spørsmål og svar. Vi er ikke blant de 8 første på «finnmark dialekt» 14.12, selv om Search Console sier plass 8,2.
-- [ ] **Tittel som svarer på Østfold-siden** (tykk l, kjente ord, lydeksempel), og nevn Sarpsborg, Fredrikstad, Halden og Moss i egne avsnitt: «sarpsborg dialekt» og «halden dialekt» har visninger.
-- [ ] **Del Vestfold og Telemark i egne seksjoner** med hver sin H2, siden folk søker dem hver for seg.
+- [x] **Egen Finnmark-tekst** (bygget 18.12, grenen `loft-test`)**:** tittel og H1 med «Finnmark dialekt», svaret i første setning, spørsmål og svar. Vi er ikke blant de 8 første på «finnmark dialekt» 14.12, selv om Search Console sier plass 8,2.
+- [x] **Tittel som svarer på Østfold-siden** (bygget 18.12, grenen `loft-test`) (tykk l, kjente ord, lydeksempel), og nevn Sarpsborg, Fredrikstad, Halden og Moss i egne avsnitt: «sarpsborg dialekt» og «halden dialekt» har visninger.
+- [x] **Del Vestfold og Telemark i egne seksjoner** (bygget 18.12, grenen `loft-test`) med hver sin H2, siden folk søker dem hver for seg.
 
 ### 2026-12-18: toppen 17.12 (COO)
 - **891 «besøk» i GoatCounter 17.12 er ca. 120 besøk på forsiden.** Resten er mest hendelser: hver hele runde gir 7 (spill-av, gjett-1..5, ferdig). 18.12 til kl. 17.39: 157 (20 på forsiden).

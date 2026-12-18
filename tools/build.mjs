@@ -5,7 +5,8 @@ import { readFile, writeFile, mkdir, cp, rm, copyFile, access } from 'node:fs/pr
 import path from 'node:path';
 import { OMRADER, LANDSDEL, VISNING, iNavn } from '../data/omrader-def.mjs';
 import { project } from './proj.mjs';
-import { SPORSMAL } from '../data/test.mjs';
+import { byggTest } from './sider/test.mjs';
+import { dialektEkstra } from './sider/dialekt-ekstra.mjs';
 import { VIEWBOX, FYLKER, NABO } from '../site/js/norge.js';
 
 const exists = (p) => access(p).then(() => true, () => false);
@@ -39,7 +40,7 @@ const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<
 const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4h24a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H19l-8 7v-7H8a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#ffc23d"/><g stroke="#0f4c5c" stroke-width="2.6" stroke-linecap="round"><path d="M12 14v6"/><path d="M17 10v14"/><path d="M22 12v10"/><path d="M27 15v4"/></g></svg>`;
 const PLAY = `<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></svg>`;
 
-function layout({ title, description, canonical, body, jsonld, scripts = '', noindex = false, image }) {
+function layout({ title, description, canonical, body, jsonld, scripts = '', noindex = false, image, head = '' }) {
   const img = BASE + (image || '/og.png');
   return `<!doctype html>
 <html lang="nb">
@@ -64,6 +65,7 @@ ${noindex || NOINDEX ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/css/style.css">
+${head}
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 ${GOAT ? `<script data-goatcounter="https://${GOAT}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>` : ''}
 </head>
@@ -198,6 +200,7 @@ const lyttScript = '<script type="module" src="/js/lytt.js"></script>';
 const lands = Object.keys(LANDSDEL);
 for (const o of OMRADER) {
   const t = tekster[o.slug];
+  const x = dialektEkstra(o.slug);
   const ex = byId.get(eksempler[o.slug]);
   const kom = kommunerIOmr(o.slug);
   const others = klipp.filter((k) => k.omr !== o.slug).map((k) => [k.lon, k.lat, 'annet']);
@@ -207,14 +210,16 @@ for (const o of OMRADER) {
   const komListe = [...kom.keys()].sort((a, b) => a.localeCompare(b, 'nb')).map(kommuneVis);
   const body = `<main class="tekst">
 <p class="liten"><a href="/dialekt/">Dialekter i Norge</a> › ${esc(LANDSDEL[o.land])}</p>
-<h1>Dialekten ${esc(iNavn(o))}</h1>
-<p class="ingress">${esc(t.ingress)}</p>
+<h1>${esc(x.h1 || `Dialekten ${iNavn(o)}`)}</h1>
+<p class="ingress">${esc(x.ingress || t.ingress)}</p>
 ${ex ? `<h2>Hør et lydeksempel</h2>
 <div class="lydeksempel">${playBtn(exMp3, `Spill av lydeksempel fra ${kommuneVis(ex.kommune)}`)}<div><blockquote>«${esc(ex.tekst)}»</blockquote><p class="liten">En person fra ${esc(kommuneVis(ex.kommune))} forteller fritt (${Math.round(ex.sek)} sekunder). Teksten er skrevet på bokmål, slik Språkbanken har transkribert den.</p></div></div>` : ''}
-<h2>Kjennetegn</h2>
+${x.kjennetegn || `<h2>Kjennetegn</h2>
 <p><b>Hovedgruppe:</b> ${esc(t.hoved)}</p>
 <ul class="kjennetegn">${t.kjennetegn.map((k) => `<li>${esc(k.tekst)} <a href="${esc(k.kilde)}" rel="noopener">Kilde</a></li>`).join('')}</ul>
-<p>${esc(t.variasjon)}</p>
+<p>${esc(t.variasjon)}</p>`}
+${x.seksjoner}
+${x.faq}
 <h2>Hvor kommer stemmene fra?</h2>
 ${miniKart([...kom.values()].map(([lon, lat]) => [lon, lat]).concat(others), `Kart over Norge med kommunene ${iNavn(o)} markert`)}
 <p>Stemmene fra ${esc(o.navn)} i spillet kommer fra ${komListe.length > 1 ? esc(komListe.slice(0, -1).join(', ')) + ' og ' + esc(komListe.at(-1)) : esc(komListe[0])}. Grupperingen i områder er vår egen og følger omtrent fylkes- og regiongrensene.</p>
@@ -222,16 +227,17 @@ ${tidligere.length ? `<h2>Flere stemmer fra ${esc(o.navn)}</h2><p>Disse klippene
 ${playCta}
 ${naboer.length ? `<h2>Andre dialekter i samme landsdel</h2><ul class="omradeliste">${naboer.map((x) => `<li><a href="/dialekt/${x.slug}/">${esc(x.navn)}</a></li>`).join('')}</ul>` : ''}
 <h2>Kilder</h2>
-<ul class="kilder">${t.kilder.map((u) => `<li><a href="${esc(u)}" rel="noopener">${esc(decodeURIComponent(u.replace(/^https?:\/\//, '')))}</a></li>`).join('')}</ul>
+<ul class="kilder">${[...new Set([...t.kilder, ...x.kilder])].map((u) => `<li><a href="${esc(u)}" rel="noopener">${esc(decodeURIComponent(u.replace(/^https?:\/\//, '')))}</a></li>`).join('')}</ul>
 <p class="liten">Kjennetegnene er hentet fra Store norske leksikon. Dialektene varierer mye fra bygd til bygd og mellom generasjoner, så ikke alle i området snakker slik.</p>
 </main>`;
   await write(`dialekt/${o.slug}/index.html`, layout({
-    title: `Dialekten ${iNavn(o)} – kjennetegn og lydeksempel | ${NAVN}`,
-    description: `Hør hvordan folk fra ${o.navn} snakker, og les om kjennetegnene ved dialekten: ${t.kjennetegn.slice(0, 2).map((k) => k.tekst.replace(/[.:].*$/, '')).join(', ')}.`.slice(0, 158),
+    title: x.tittel ? `${x.tittel} | ${NAVN}` : `Dialekten ${iNavn(o)} – kjennetegn og lydeksempel | ${NAVN}`,
+    description: x.beskrivelse || `Hør hvordan folk fra ${o.navn} snakker, og les om kjennetegnene ved dialekten: ${t.kjennetegn.slice(0, 2).map((k) => k.tekst.replace(/[.:].*$/, '')).join(', ')}.`.slice(0, 158),
     canonical: `/dialekt/${o.slug}/`, body, scripts: lyttScript,
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Dialekter i Norge', item: `${BASE}/dialekt/` }, { '@type': 'ListItem', position: 2, name: o.navn, item: `${BASE}/dialekt/${o.slug}/` }] },
       ...(ex ? [{ '@context': 'https://schema.org', '@type': 'AudioObject', name: `Lydeksempel: dialekt fra ${kommuneVis(ex.kommune)}`, contentUrl: `${BASE}${exMp3}`, encodingFormat: 'audio/mpeg', duration: `PT${Math.round(ex.sek)}S`, inLanguage: 'nb', transcript: ex.tekst, license: 'https://creativecommons.org/publicdomain/zero/1.0/', creditText: 'NB Tale, Språkbanken ved Nasjonalbiblioteket', contentLocation: { '@type': 'Place', name: kommuneVis(ex.kommune) } }] : []),
+      ...x.jsonld,
     ],
   }));
   urls.push([`/dialekt/${o.slug}/`, 'weekly']);
@@ -254,41 +260,8 @@ ${playCta}
 }));
 urls.push(['/dialekt/', 'weekly']);
 
-// dialekttesten «Hvor kommer du fra?»
-{
-  const snl = (s) => `https://snl.no/${s}`;
-  const testData = {
-    omr: Object.fromEntries(OMRADER.map((o) => [o.slug, { navn: o.navn, i: iNavn(o), land: o.land }])),
-    land: LANDSDEL,
-    sp: SPORSMAL.map(({ id, sp, hjelp, valg }) => ({ id, sp, hjelp, valg })),
-  };
-  const dots = OMRADER.flatMap((o) => [...kommunerIOmr(o.slug).values()].map(([lon, lat]) => { const [x, y] = project(lon, lat); return `<circle class="punkt" data-omr="${o.slug}" cx="${Math.round(x)}" cy="${Math.round(y)}" r="13"/>`; })).join('');
-  const alleKilder = [...new Set(SPORSMAL.flatMap((q) => q.kilder))];
-  await write('test/index.html', layout({
-    title: `Dialekttesten: Hvor kommer du fra? ${SPORSMAL.length} spørsmål om dialekten din | ${NAVN}`,
-    description: `Svar på ${SPORSMAL.length} raske spørsmål om hvordan du sier «jeg», «ikke», «mann» og «sola», så gjetter vi hvilken dialekt du har. Gratis, uten innlogging.`,
-    canonical: '/test/', image: '/og-test.png',
-    body: `<main class="tekst">
-<h1>Dialekttesten: Hvor kommer du fra?</h1>
-<p class="ingress">Svar på ${SPORSMAL.length} raske spørsmål om hvordan du snakker, så gjetter testen hvilket av Norges 22 dialektområder du hører hjemme i.</p>
-<div id="test" data-fase="start"><div class="kort testkort"><p>Svar slik du snakker til vanlig med familie og venner, ikke slik du skriver. Er du usikker, trykker du «Vet ikke». Ingenting lagres.</p><button id="start" class="knapp hoved">Start testen</button></div></div>
-<figure class="minikart testkart" id="testkart" hidden><svg viewBox="${VIEWBOX.join(' ')}" role="img" aria-label="Kart over Norge der de mest sannsynlige dialektområdene er tydeligst"><path class="nabo" d="${MINI_NABO}"/><path class="fylke" d="${MINI_LAND}"/>${dots}</svg><figcaption class="liten">Jo sterkere farge, jo mer ligner svarene dine på dialektene der.</figcaption></figure>
-<script type="application/json" id="testdata">${JSON.stringify(testData).replace(/</g, '\\u003c')}</script>
-<h2>Slik virker dialekttesten</h2>
-<p>Hvert spørsmål handler om et kjent dialekttrekk: ordet for «jeg» og «ikke», hvordan verbene slutter, tjukk l, skarre-r, j-lyd i «mannj», bløte konsonanter og tonen i «sola». For hvert svar sjekker testen hvilke av de 22 dialektområdene som har det trekket ifølge Store norske leksikon. Områdene som passer best med alle svarene dine, får høyest sannsynlighet.</p>
-<p>Testen er en lek, ikke en fagdialektologisk analyse. Dialektene varierer mye fra bygd til bygd og mellom generasjoner, og mange unge snakker mer likt enn foreldrene. Trekk som ikke er beskrevet for et område, teller verken for eller mot det.</p>
-<h2>Spørsmålene</h2>
-<ol class="testliste">${SPORSMAL.map((q) => `<li><b>${esc(q.sp)}</b> ${q.valg.map((v) => esc(v.t)).join(' · ')}</li>`).join('')}</ol>
-<p>Vil du høre forskjellene? På <a href="/dialekt/">dialektsidene</a> finner du lydeksempler og kjennetegn for hvert område.</p>
-${playCta}
-<h2>Kilder</h2>
-<ul class="kilder">${alleKilder.map((s) => `<li><a href="${snl(s)}" rel="noopener">${esc(decodeURIComponent(s).replace(/_/g, ' '))} – Store norske leksikon</a></li>`).join('')}</ul>
-</main>`,
-    scripts: '<script type="module" src="/js/test.js"></script>',
-    jsonld: { '@context': 'https://schema.org', '@type': 'Quiz', name: 'Dialekttesten: Hvor kommer du fra?', url: `${BASE}/test/`, inLanguage: 'nb', about: 'Norske dialekter', educationalLevel: 'Alle', description: `${SPORSMAL.length} spørsmål om uttale og ord som gjetter hvilken norsk dialekt du har.` },
-  }));
-  urls.push(['/test/', 'monthly']);
-}
+// dialekttesten «Hvor kommer du fra?» og delingssidene /test/<område>/
+await byggTest({ layout, write, urls, esc, BASE, NAVN, MINI_LAND, MINI_NABO, kommunerIOmr, playCta });
 
 // arkiv
 const days = []; for (let n = todayN - 1; n >= 1; n--) if (schedule.days[n - 1]) days.push(n);
