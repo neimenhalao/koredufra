@@ -43,9 +43,20 @@ export function beskrivSted(steder, x, y) {
 
 // Velger navn som får plass uten å overlappe. Alt regnes i skjermpunkter: posisjon / s (km per punkt).
 // steder: sortert med de viktigste først. hindre: [{x0,y0,x1,y1}] i kartenheter. Svaret: Map(sted → 'h' | 'v').
-const TEGN = 6.3, HOYDE = 13, LUFT = 5, RUTE = 60;
+const RUTE = 60;
+// Tre nivåer, så øyet finner storbyene først: 1 storby, 2 kjent by, 3 mindre sted. f: bokstavhøyde, tegn: bredde per bokstav, luft: avstand til andre navn.
+const STORBY = new Set(['Oslo', 'Bergen', 'Trondheim', 'Stavanger', 'Kristiansand', 'Tromsø', 'Bodø', 'Ålesund', 'Drammen', 'Fredrikstad']);
+export const nivaa = (st) => (st.fylke ? 0 : STORBY.has(st.navn) ? 1 : st.nr < 46 ? 2 : 3);
+export const STIL = [
+  { f: 9.5, tegn: 8, luft: 8 },
+  { f: 14, h: 6, tegn: 7.8, luft: 0.5, r: 4 }, // lite luft: storbyene skal alltid få plass
+  { f: 11.5, tegn: 6.5, luft: 8, r: 2.6 },
+  { f: 10.5, tegn: 5.9, luft: 14, r: 1.9 },
+];
 // Oversikten viser bare kjente navn: hvor mange av stedene (fra toppen av lista) som er med ved hvert nivå
-export const antallVed = (s) => (s > 3 ? 62 : s > 1.7 ? 170 : s > 0.9 ? 380 : Infinity);
+export const antallVed = (s) => (s > 3 ? 46 : s > 1.7 ? 85 : s > 0.9 ? 220 : s > 0.45 ? 450 : Infinity);
+// venstre og høyre grense for navn, så de ikke kuttes i oversikten
+export const grenseFor = (vb) => [vb[0] - 60, vb[0] + vb[2]];
 export function plasserNavn(steder, s, hindre = [], grense = null) {
   const rutenett = new Map(), ut = new Map();
   const ruter = (b, f) => { for (let i = Math.floor(b.x0 / RUTE); i <= Math.floor(b.x1 / RUTE); i++) for (let j = Math.floor(b.y0 / RUTE); j <= Math.floor(b.y1 / RUTE); j++) if (f(`${i},${j}`)) return true; return false; };
@@ -53,12 +64,12 @@ export function plasserNavn(steder, s, hindre = [], grense = null) {
   const legg = (b) => ruter(b, (k) => { rutenett.has(k) ? rutenett.get(k).push(b) : rutenett.set(k, [b]); return false; });
   for (const h of hindre) legg({ x0: h.x0 / s, y0: h.y0 / s, x1: h.x1 / s, y1: h.y1 / s });
   for (const st of steder.slice(0, antallVed(s))) {
-    const x = st.x / s, y = st.y / s, w = st.navn.length * (st.fylke ? 8 : TEGN);
+    const x = st.x / s, y = st.y / s, { f, h = f * 0.6, tegn, luft } = STIL[nivaa(st)], w = st.navn.length * tegn;
     const sider = st.fylke ? [['m', { x0: x - w / 2, x1: x + w / 2 }]] : [['h', { x0: x - 3, x1: x + 7 + w }], ['v', { x0: x - 7 - w, x1: x + 3 }]];
     for (const [side, b] of sider) {
-      b.y0 = y - HOYDE / 2; b.y1 = y + HOYDE / 2;
+      b.y0 = y - h; b.y1 = y + h;
       if (grense && (b.x0 < grense[0] / s || b.x1 > grense[1] / s)) continue; // navnet ville blitt kuttet i kanten
-      if (opptatt({ x0: b.x0 - LUFT, x1: b.x1 + LUFT, y0: b.y0 - LUFT / 2, y1: b.y1 + LUFT / 2 })) continue;
+      if (opptatt({ x0: b.x0 - luft, x1: b.x1 + luft, y0: b.y0 - luft / 2, y1: b.y1 + luft / 2 })) continue;
       legg(b); ut.set(st, side); break;
     }
   }

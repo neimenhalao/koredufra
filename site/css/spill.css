@@ -100,6 +100,8 @@ main:has([data-fase="ferdig"]) .prikker, main:has([data-fase="ferdig"]) .spillho
   #sammendrag .resultat { order: 0; } #sammendrag .videre { order: 1; } #sammendrag .stemmer { order: 3; } #sammendrag .statistikk { order: 4; } #sammendrag .kryss { order: 5; }
   [data-fase="ferdig"] #kart { height: 340px; min-height: 0; }
 }
+/* smal skjerm: prikkene viser hvilket klipp det er, og teksten ville gått oppå dem. Skjult for øyet, ikke for skjermlesere. */
+@media (max-width: 460px) { .spillhode .rundetekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 @media (max-width: 400px) { .fasitliste li { grid-template-columns: 26px 1fr auto 44px; gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { .sprett span, .spiller .boelger i { animation: none; } }
 /* etter en bom: forklaringen øverst, så resultatet */
@@ -110,9 +112,14 @@ main:has([data-fase="ferdig"]) .prikker, main:has([data-fase="ferdig"]) .spillho
 .kartinfo { max-width: calc(100% - 20px); }
 .kart .byer { stroke: var(--land); stroke-linejoin: round; }
 .kart .byer text { paint-order: stroke; pointer-events: none; }
-.kart .bynavn { fill: var(--blekk); opacity: .82; }
-.kart .by { stroke: none; }
-.kart .fylkesnavn { fill: var(--dempet); font-family: var(--sans); font-size: .86em; letter-spacing: .08em; opacity: .75; }
+/* størrelsene (em = tideler av STIL.f i sted.js) må følge sted.js, ellers kan navn overlappe */
+.kart .bynavn.n1 { font-size: 1.4em; font-weight: 750; fill: var(--blekk); }
+.kart .bynavn.n2 { font-size: 1.15em; font-weight: 500; fill: var(--blekk); opacity: .85; }
+.kart .bynavn.n3 { font-size: 1.05em; fill: var(--dempet); }
+.kart .by { stroke: none; fill: var(--dempet); }
+.kart .by.n1 { fill: var(--blekk); }
+.kart .by.n3 { opacity: .7; }
+.kart .fylkesnavn { fill: var(--dempet); font-family: var(--sans); font-size: .95em; letter-spacing: .08em; opacity: .6; }
 .kartinfo { color: var(--blekk); font-weight: 600; }
 /* gjettknappen skal synes uten rulling på en vanlig bærbar */
 @media (min-width: 821px) { .spillside #kart { height: clamp(380px, calc(100vh - 270px), 720px); } }

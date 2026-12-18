@@ -2,7 +2,7 @@
 import { VIEWBOX, FYLKER, NABO } from './norge.js';
 import { project, unproject } from './proj.js';
 import { STEDER } from './steder.js';
-import { plasserNavn, beskrivSted } from './sted.js';
+import { plasserNavn, grenseFor, beskrivSted, nivaa, STIL } from './sted.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const FYLKESNAVN = [
@@ -59,10 +59,10 @@ export class NorgesKart {
         const x = +t.getAttribute('x'), y = +t.getAttribute('y'), w = (t.textContent.length * 4.2 + 6) * s;
         return { x0: x - w, x1: x + w, y0: y - (+t.dataset.dy + 13) * s, y1: y + 9 * s };
       });
-      this.#plass = plasserNavn(NAVN, s, hindre, [VIEWBOX[0] - 60, VIEWBOX[0] + VIEWBOX[2]]);
+      this.#plass = plasserNavn(NAVN, s, hindre, grenseFor(VIEWBOX));
     }
     const nyS = s !== this.#navnS; this.#navnS = s;
-    if (nyS) { this.byer.style.fontSize = 11 * s + 'px'; this.byer.style.strokeWidth = 3 * s + 'px'; }
+    if (nyS) { this.byer.style.fontSize = 10 * s + 'px'; this.byer.style.strokeWidth = 3 * s + 'px'; }
     const w = (this.svg.clientWidth || 300) * s, h = (this.svg.clientHeight || 300) * s, mx = this.vb[0] + this.vb[2] / 2, my = this.vb[1] + this.vb[3] / 2, kant = 130 * s;
     const iBildet = (st) => Math.abs(st.x - mx) < w / 2 + kant && Math.abs(st.y - my) < h / 2 + kant;
     for (const [st, e] of this.navn) if (!this.#plass.has(st) || !iBildet(st)) { e.t.remove(); e.c?.remove(); this.navn.delete(st); }
@@ -70,14 +70,14 @@ export class NorgesKart {
       if (!iBildet(st)) continue;
       let e = this.navn.get(st); const ny = !e;
       if (ny) {
-        e = { t: el('text', { class: st.fylke ? 'fylkesnavn' : 'bynavn' }), c: st.fylke ? null : el('circle', { cx: st.x, cy: st.y, class: 'by' }) };
+        e = { n: nivaa(st), t: el('text', { class: st.fylke ? 'fylkesnavn' : `bynavn n${nivaa(st)}` }), c: st.fylke ? null : el('circle', { cx: st.x, cy: st.y, class: `by n${nivaa(st)}` }) };
         e.t.textContent = st.navn; this.navn.set(st, e);
       }
       if (ny || nyS || e.side !== side) {
         e.side = side;
-        e.t.setAttribute('x', st.x + (side === 'h' ? 6 : side === 'v' ? -6 : 0) * s); e.t.setAttribute('y', st.y + 3.8 * s);
+        e.t.setAttribute('x', st.x + (side === 'h' ? 7 : side === 'v' ? -7 : 0) * s); e.t.setAttribute('y', st.y + 0.35 * STIL[e.n].f * s);
         e.t.setAttribute('text-anchor', side === 'h' ? 'start' : side === 'v' ? 'end' : 'middle');
-        e.c?.setAttribute('r', 2.4 * s);
+        e.c?.setAttribute('r', STIL[e.n].r * s);
       }
       if (ny) { if (e.c) this.byer.append(e.c); this.byer.append(e.t); }
     }

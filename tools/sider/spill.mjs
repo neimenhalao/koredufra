@@ -35,7 +35,7 @@ const spillflate = (PLAY, skjult = '') => `<div id="spill" data-fase="laster"${s
   <div class="hoyre">
    <div class="kort kartboks"><div id="kart"></div>
     <div class="kartknapper"><button id="zoom-inn" aria-label="Zoom inn">+</button><button id="zoom-ut" aria-label="Zoom ut">−</button><button id="zoom-hele" aria-label="Vis hele Norge">⤢</button></div>
-    <span class="kartinfo" id="kartinfo" aria-live="polite">Zoom inn for flere stedsnavn</span></div>
+    <span class="kartinfo" id="kartinfo" aria-live="polite">Zoom for flere navn</span></div>
    <div class="handling"><button id="gjett" disabled>Trykk på kartet for å gjette</button></div>
   </div>
  </div>
@@ -52,7 +52,7 @@ const modusrad = (her) => `<ul class="modusrad">${MODUSER.filter(([u]) => u !== 
 // ---------- forsiden = dagens spill ----------
 export const forsideBody = ({ NAVN, PLAY }) => `<main class="spillside">
 <p class="utfordret" id="utfordret" hidden></p>
-${hode(`${NAVN} <span id="dagnr"></span>`, '<span class="dato" id="dato"></span><span class="merke" id="arkivmerke" hidden>Arkiv</span><span class="poeng"><span id="runde"></span> · <b id="poengsum">0</b> poeng</span>')}
+${hode(`${NAVN} <span id="dagnr"></span>`, '<span class="dato" id="dato"></span><span class="merke" id="arkivmerke" hidden>Arkiv</span><span class="poeng"><span class="rundetekst"><span id="runde"></span> · </span><b id="poengsum">0</b> poeng</span>')}
 <div class="prikker" id="prikker"></div>
 ${spillflate(PLAY)}
 <section class="slik tekst">
@@ -107,7 +107,7 @@ export const frittSide = ({ NAVN, PLAY, BASE }) => ({
   scripts: '<script type="module" src="/js/fritt.js"></script>',
   jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Fritt spill', url: `${BASE}/fritt-spill/`, applicationCategory: 'GameApplication', operatingSystem: 'Alle', inLanguage: 'nb', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' }, description: 'Hør fem tilfeldige norske stemmer og gjett på kartet hvor de kommer fra.' },
   body: `<main class="spillside">
-${hode('Fritt spill', '<span id="status" class="statuslinje" hidden><span class="dato" id="hvor"></span><span class="poeng"><span id="runde"></span> · <b id="poengsum">0</b> poeng</span></span>')}
+${hode('Fritt spill', '<span id="status" class="statuslinje" hidden><span class="dato" id="hvor"></span><span class="poeng"><span class="rundetekst"><span id="runde"></span> · </span><b id="poengsum">0</b> poeng</span></span>')}
 <div class="prikker" id="prikker" hidden></div>
 <section id="velg" class="kort velg" aria-labelledby="velg-t"><h2 id="velg-t">Hvor skal stemmene komme fra?</h2><div id="velg-land" class="velg-land"><p>Henter stemmene …</p></div></section>
 ${spillflate(PLAY, ' hidden')}

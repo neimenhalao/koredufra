@@ -106,7 +106,7 @@ test('nedtelling til midnatt i Oslo, også når klokka stilles', () => {
 });
 
 test('stedsnavn: ingen overlapp, flere ved zoom, riktig fylke og sted', async () => {
-  const { plasserNavn, fylkeVed, beskrivSted } = await import('../site/js/sted.js');
+  const { plasserNavn, fylkeVed, beskrivSted, nivaa, STIL } = await import('../site/js/sted.js');
   const { STEDER } = await import('../site/js/steder.js');
   const { project } = await import('../site/js/proj.js');
   const st = STEDER.map(([navn, lon, lat], nr) => { const [x, y] = project(lon, lat); return { navn, x, y, nr }; });
@@ -114,10 +114,22 @@ test('stedsnavn: ingen overlapp, flere ved zoom, riktig fylke og sted', async ()
   for (const s of [4.6, 2.5, 1.2, 0.5]) {
     const r = plasserNavn(st, s);
     assert.ok(r.size > forrige); forrige = r.size;
-    const b = [...r].map(([p, side]) => { const w = p.navn.length * 6.3, x = p.x / s, y = p.y / s; return side === 'h' ? [x - 3, x + 7 + w, y] : [x - 7 - w, x + 3, y]; });
-    for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) assert.ok(Math.abs(b[i][2] - b[j][2]) >= 13 || b[i][0] >= b[j][1] || b[j][0] >= b[i][1], `overlapp ved ${s}`);
+    const b = [...r].map(([p, side]) => { const { tegn, f, h = f * 0.6 } = STIL[nivaa(p)], w = p.navn.length * tegn, x = p.x / s, y = p.y / s; return side === 'h' ? [x - 3, x + 7 + w, y, h] : [x - 7 - w, x + 3, y, h]; });
+    for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) assert.ok(Math.abs(b[i][2] - b[j][2]) >= b[i][3] + b[j][3] - 1e-9 || b[i][0] >= b[j][1] || b[j][0] >= b[i][1], `overlapp ved ${s}`);
   }
   assert.equal(fylkeVed(...project(5.85, 61.45)), 'Vestland');
   assert.equal(fylkeVed(...project(0, 60)), null);
   assert.equal(beskrivSted(st, ...project(5.85, 61.45)), 'Vestland, nær Førde');
+});
+
+test('de åtte største byene vises alltid i oversikten på mobil', async () => {
+  const { VIEWBOX } = await import('../site/js/norge.js');
+  const { plasserNavn, grenseFor } = await import('../site/js/sted.js');
+  const { STEDER } = await import('../site/js/steder.js');
+  const { project } = await import('../site/js/proj.js');
+  const st = STEDER.map(([navn, lon, lat], nr) => { const [x, y] = project(lon, lat); return { navn, x, y, nr }; });
+  for (const s of [3.2, 4, 4.4, 4.63, 4.66, 4.8, 5, 5.5, 5.7]) {
+    const navn = [...plasserNavn(st, s, [], grenseFor(VIEWBOX)).keys()].map((x) => x.navn);
+    for (const by of ['Oslo', 'Bergen', 'Trondheim', 'Stavanger', 'Kristiansand', 'Tromsø', 'Bodø', 'Ålesund']) assert.ok(navn.includes(by), `${by} mangler ved ${s}`);
+  }
 });

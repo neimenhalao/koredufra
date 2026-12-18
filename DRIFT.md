@@ -76,6 +76,7 @@ Kilde: **bare NB Tale modul 3** (spontantale), CC0, https://www.nb.no/sprakbanke
 
 - **2026-12-18: stort løft.** Nytt resultat med deling, utfordringslenke og bilde, «Nord eller sør?» (`/nord-sor/`), «Fritt spill» (`/fritt-spill/`), statistikk, ny dialekttest med 20 spørsmål og delingssider (noindex). `ferdig` telles nå bare når runden fullføres, ikke når resultatet åpnes på nytt, så tallet kan ikke sammenlignes direkte med før.
 - **2026-12-18, kartet** (tilbakemelding fra eieren: bare storbyer og ingen hjelp): 718 stedsnavn som dukker opp når man zoomer, fylkesnavn, «nær …» ved nåla, navn også i fasiten, og zoomknapper nede til høyre.
+  - Samme kveld: tre nivåer (ti storbyer i fet skrift, kjente byer, dempede småsteder) og færre navn om gangen (`STIL` og `antallVed` i `site/js/sted.js`). OpenStreetMap-fliser er vurdert og valgt bort: rotete med veier og småsteder, liten kontroll over navnene, og spillernes IP-adresser ville gått til en ekstern tjeneste.
 
 ## Kamp om synlighet
 Neste mottrekk (øverst = først):

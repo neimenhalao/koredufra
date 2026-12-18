@@ -78,7 +78,7 @@ export class Runde {
     this.picked = null;
     this.kart.locked = false; this.kart.clear(); this.kart.reset();
     if (this.utsnitt) this.kart.fit(this.utsnitt.map(([lon, lat]) => project(lon, lat)), 90);
-    $('#kartinfo').textContent = 'Zoom inn for flere stedsnavn';
+    $('#kartinfo').textContent = 'Zoom for flere navn';
     this.knapp(); this.prikker();
     const neste = this.klipp[this.nr + 1]; if (neste) fetch(neste.mp3).catch(() => {}); // forhåndslast
   }
