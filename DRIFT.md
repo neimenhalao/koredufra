@@ -14,6 +14,7 @@ Brukes av COO-ens daglige økt. Hold dokumentet oppdatert – det er hukommelsen
 - Hosting: GitHub Pages via Actions (`.github/workflows/deploy.yml`). Bygger ved push og hver kveld 22:05 UTC: morgendagens dagsfil kommer ut, og gårsdagens klipp havner på dialektsidene. Bygget feiler hvis det ikke finnes en dagsrunde for i morgen, og varsler når bufferen er under 14 dager (`tools/buffer.mjs`).
 - Repo-variabler: `NOINDEX=1` (satt). `SITE_DOMAIN` (ikke satt = forhåndsvisning på github.io med `BASE_PATH=/koredufra`; settes til `koredufra.no` når domenet er koblet). `GOATCOUNTER=koredufra` (satt 2026-11-27; endringer i variabler krever nytt bygg for å slå inn). GitHub tillater ikke tomme variabler, så «tom» betyr «ikke opprettet».
 - Statistikk: GoatCounter (når satt). Hendelser: `hendelse/spill-av`, `hendelse/gjett-1..5`, `hendelse/ferdig`, `hendelse/del`, `hendelse/lydeksempel`.
+  Fra 2026-12-18 også `nordsor-start`, `nordsor-ferdig`, `nordsor-del`, `fritt-start`, `fritt-ferdig` og `utfordret` (åpnet en gyldig utfordring). `hendelse/ferdig` telles nå bare når runden fullføres; før ble den også talt hver gang noen åpnet resultatet igjen, så tallet kan falle litt uten at færre spiller.
 - IndexNow: nøkkelfil `site/ec135e3430e6c97eb69aa803b728d78a.txt`. Hoppes over så lenge `NOINDEX=1` eller domenet ikke er satt.
 - Lokal forhåndsvisning: `node tools/build.mjs && node tools/serve.mjs 4322` → http://localhost:4322/. For å teste github.io-varianten fra Git Bash: `MSYS_NO_PATHCONV=1 BASE_PATH=/koredufra SITE_DOMAIN=neimenhalao.github.io NOINDEX=1 node tools/build.mjs` (uten `MSYS_NO_PATHCONV=1` gjør Git Bash om `/koredufra` til en Windows-sti). `BUILD_DATE=2026-12-10` simulerer en dato.
 
@@ -29,6 +30,9 @@ Brukes av COO-ens daglige økt. Hold dokumentet oppdatert – det er hukommelsen
 | `data/omrader-tekst.json` | Kjennetegn per område med kilde (SNL), skrevet og sjekket 2026-11-27. |
 | `data/test.mjs` | Dialekttestens spørsmål og vekter per område, med SNL-kilder. Bygges inn i `/test/`. |
 | `data/kommuner.json` | Koordinat (administrasjonssenter) per kommune (Wikidata + manuelle). |
+| `tools/sider/spill.mjs` | Forsiden, `/nord-sor/`, `/fritt-spill/` og `data/spill.json` (bare klipp fra dager før i dag; aldri klipp som står i planen fra i dag). |
+| `site/js/logikk.js` | Ren logikk: utfordring i lenken (`#p=0–25000`), titler, parvalg, statistikk, nedtelling. Testes med `npm test`. |
+| `site/js/runde.js` | Kartrunden, delt mellom dagens spill (`app.js`) og Fritt spill (`fritt.js`). `nordsor.js`, `deling.js`, `bilde.js` (delingsbilde) og `statistikk.js` er egne filer. |
 | `data/raw/` | **Ikke i git** (inneholder NB Tale-taler-ID-er): `kandidater.json`, `gjennomgang.*`, `vurdert.txt` (alle vurderinger: `ja`/`nei`/`kant`). Ligger i OneDrive-mappa. |
 
 ## Klippflyt (slik lages flere dagsrunder)
@@ -71,7 +75,7 @@ Kilde: **bare NB Tale modul 3** (spontantale), CC0, https://www.nb.no/sprakbanke
 ## Kamp om synlighet
 Neste mottrekk (øverst = først):
 - [ ] **Flere dagsrunder** (buffer 19 dager per 18.12, til og med 6. januar). Se «Klippflyt». Må gjøres før 24.12, da bygget begynner å varsle.
-- [ ] **Bedre deling og mer å gjøre etter fasiten:** 103 av 120 som startet, fullførte (17.–18.12), men bare 3 delte. Løft deleknappen i sammendraget, og vis «spill gårsdagens runde» og dialekttesten rett under resultatet.
+- [x] **Bedre deling og mer å gjøre etter fasiten** (bygd 2026-12-18): utfordringslenke, delingsbilde, titler, Nord eller sør?, Fritt spill og statistikk. Mål: andel som deler (3 av 103 før), `utfordret`, og hvor mange som starter en ny modus. Prøv deling og lyd på en ekte iPhone.
 - [ ] **Egen Finnmark-tekst:** tittel og H1 med «Finnmark dialekt», svaret i første setning, spørsmål og svar. Vi er ikke blant de 8 første på «finnmark dialekt» 14.12, selv om Search Console sier plass 8,2.
 - [ ] **Tittel som svarer på Østfold-siden** (tykk l, kjente ord, lydeksempel), og nevn Sarpsborg, Fredrikstad, Halden og Moss i egne avsnitt: «sarpsborg dialekt» og «halden dialekt» har visninger.
 - [ ] **Del Vestfold og Telemark i egne seksjoner** med hver sin H2, siden folk søker dem hver for seg.

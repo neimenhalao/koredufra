@@ -13,7 +13,8 @@ const el = (n, a = {}) => { const e = document.createElementNS(NS, n); for (cons
 export class NorgesKart {
   constructor(host, { onPick } = {}) {
     this.host = host; this.onPick = onPick; this.locked = false;
-    this.svg = el('svg', { class: 'kart', role: 'img', 'aria-label': 'Kart over Norge. Trykk der du tror personen kommer fra.' });
+    this.svg = el('svg', { class: 'kart', role: onPick ? 'application' : 'img', 'aria-label': 'Kart over Norge. Trykk der du tror personen kommer fra. Med tastatur: piltastene flytter nåla, pluss og minus zoomer, Enter gjetter.' });
+    if (onPick) this.svg.setAttribute('tabindex', '0');
     this.g = el('g');
     this.g.append(el('path', { d: NABO, class: 'nabo' }));
     for (const f of FYLKER) { const p = el('path', { d: f.d, class: 'fylke' }); const t = el('title'); t.textContent = f.name; p.append(t); this.g.append(p); }
@@ -66,6 +67,8 @@ export class NorgesKart {
     this.vb = [mx - (mx - this.vb[0]) * k, my - (my - this.vb[1]) * k, w, h];
     this.apply();
   }
+  // flytt utsnittet så punktet er synlig
+  vis(x, y) { const [a, b, w, h] = this.vb; if (x < a || x > a + w || y < b || y > b + h) { this.vb = [x - w / 2, y - h / 2, w, h]; this.apply(); } }
   reset() { this.vb = [...this.full]; this.apply(); }
 
   fit(points, pad = 60) {
@@ -111,21 +114,31 @@ export class NorgesKart {
     };
     this.svg.addEventListener('pointerup', end);
     this.svg.addEventListener('pointercancel', end);
-    this.svg.addEventListener('wheel', (e) => { e.preventDefault(); this.zoom(e.deltaY > 0 ? 1.2 : 1 / 1.2, e.clientX, e.clientY); }, { passive: false });
+    const retning = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    this.svg.addEventListener('keydown', (e) => {
+      if (e.key === '+' || e.key === '-') { const g = this.guess; this.zoom(e.key === '+' ? 1 / 1.6 : 1.6); if (g && e.key === '+') this.vis(...g); e.preventDefault(); return; }
+      const d = retning[e.key]; if (!d || this.locked) return;
+      e.preventDefault();
+      const steg = this.vb[2] / (e.shiftKey ? 12 : 50), [x, y] = this.guess || [this.vb[0] + this.vb[2] / 2, this.vb[1] + this.vb[3] / 2];
+      this.setGuess(x + d[0] * steg, y + d[1] * steg); this.vis(...this.guess);
+      this.onPick?.(unproject(...this.guess));
+    });
+    this.svg.addEventListener('wheel', (e) => { if (this.oversikt) return; e.preventDefault(); this.zoom(e.deltaY > 0 ? 1.2 : 1 / 1.2, e.clientX, e.clientY); }, { passive: false });
   }
 
+  // oversikt: siden kan rulles over kartet, så det ikke blir en felle midt i resultatet
   showAll(list) {
-    this.clear();
+    this.clear(); this.oversikt = true; this.svg.style.touchAction = this.host.style.touchAction = 'pan-y';
     const pts = [];
-    for (const { lon, lat, glon, glat, nr } of list) {
+    for (const { lon, lat, glon, glat, merke } of list) {
       const a = project(lon, lat); pts.push(a);
       if (glon != null) { const g = project(glon, glat); pts.push(g); this.lag.append(el('line', { x1: g[0], y1: g[1], x2: a[0], y2: a[1], class: 'avstand' }), el('circle', { cx: g[0], cy: g[1], class: 'gjett liten', 'data-r': 5 })); }
       this.lag.append(el('circle', { cx: a[0], cy: a[1], class: 'fasit', 'data-r': 7 }));
-      const t = el('text', { x: a[0], y: a[1], class: 'fasitnavn', 'data-dy': 13 }); t.textContent = nr; this.lag.append(t);
+      const t = el('text', { x: a[0], y: a[1], class: 'fasitnavn', 'data-dy': 13 }); t.textContent = merke; this.lag.append(t);
     }
     this.locked = true; this.fit(pts, 80);
   }
-  clear() { this.lag.replaceChildren(); this.guess = null; }
+  clear() { this.lag.replaceChildren(); this.guess = null; this.oversikt = false; this.svg.style.touchAction = this.host.style.touchAction = ''; }
   setGuess(x, y) {
     this.lag.querySelector('.gjett')?.remove();
     const c = el('circle', { cx: x, cy: y, class: 'gjett', 'data-r': 7 });

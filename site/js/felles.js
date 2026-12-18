@@ -1,0 +1,65 @@
+// Felles hjelpere for spillsidene: lagring, hendelser og «Spill videre».
+import { BASE } from './config.js';
+import { gyldigeGjett, fmt } from './logikk.js';
+
+export const $ = (s, r = document) => r.querySelector(s);
+// Er localStorage blokkert eller fullt, huskes ting så lenge siden er åpen.
+const minne = new Map();
+export const store = {
+  get(k, d) {
+    if (minne.has(k)) return JSON.parse(minne.get(k));
+    try { const v = localStorage.getItem(k); return (v && JSON.parse(v)) ?? d; } catch { return d; }
+  },
+  set(k, v) { const s = JSON.stringify(v); try { localStorage.setItem(k, s); minne.delete(k); } catch { minne.set(k, s); } },
+  nokler(prefiks) {
+    const ut = new Set(minne.keys());
+    try { for (let i = 0; i < localStorage.length; i++) ut.add(localStorage.key(i)); } catch {}
+    return [...ut].filter((k) => k.startsWith(prefiks));
+  },
+};
+export const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+export const rolig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Telleskriptet lastes asynkront, så hendelser rett ved sidestart venter til det er klart.
+export function track(name, forsok = 20) {
+  if (!document.querySelector('script[data-goatcounter]')) return;
+  if (!window.goatcounter?.count) { if (forsok > 0) setTimeout(() => track(name, forsok - 1), 500); return; }
+  try { window.goatcounter.count({ path: 'hendelse/' + name, title: name, event: true }); } catch {}
+}
+
+export const lesDag = (n) => { const v = store.get(`kd:dag:${n}`, null); return { ...(v && typeof v === 'object' && !Array.isArray(v) ? v : {}), guesses: gyldigeGjett(v) }; };
+export const erSpilt = (n) => lesDag(n).guesses.length >= 5;
+
+let spillfil;
+// Klipp fra tidligere dager (bygges av tools/sider/spill.mjs)
+export const hentSpillfil = () => (spillfil ||= fetch(`${BASE}/data/spill.json`, { cache: 'no-cache' })
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .catch((e) => { spillfil = null; throw e; }));
+
+// Valgene rett under et resultat. her: 'dag' (da er dag runden som vises), 'nordsor' eller 'fritt'
+export function videreKort({ her, dag, today }) {
+  const valg = [];
+  if (dag !== today && !erSpilt(today)) valg.push(['/', 'Dagens runde', 'Fem nye stemmer venter']);
+  if (today > 1 && dag !== today - 1 && !erSpilt(today - 1)) valg.push([`/?dag=${today - 1}`, `Gårsdagens runde #${today - 1}`, 'Den har du ikke spilt ennå']);
+  const ns = store.get('kd:nordsor', {}).rekord, fr = store.get('kd:fritt', {}).alle;
+  if (her !== 'nordsor') valg.push(['/nord-sor/', 'Nord eller sør?', ns > 0 ? `Rekorden din er ${ns} på rad` : 'To stemmer. Hvem kommer lengst nord?']);
+  if (her !== 'fritt') valg.push(['/fritt-spill/', 'Fritt spill', fr > 0 ? `Rekorden din er ${fmt(fr)} poeng` : 'Fem stemmer til, så ofte du vil']);
+  valg.push(['/test/', 'Dialekttesten', 'Hva røper din egen dialekt?']);
+  return `<nav class="kort videre" aria-labelledby="videre-t"><h2 id="videre-t">Spill videre</h2>${valg.map(([u, t, s]) => `<a href="${BASE}${u}"><span><b>${esc(t)}</b><small>${esc(s)}</small></span><i aria-hidden="true">→</i></a>`).join('')}</nav>`;
+}
+
+// Poeng som teller opp. Sluttallet settes også når fanen er skjult og requestAnimationFrame står stille.
+export function tellOpp(el, til, ms = 900) {
+  el.textContent = fmt(til);
+  if (rolig() || til <= 0) return;
+  const t0 = performance.now(); let ferdig = false;
+  const slutt = () => { ferdig = true; el.textContent = fmt(til); };
+  const steg = (t) => {
+    if (ferdig) return;
+    const x = Math.max(0, t - t0) / ms;
+    if (x >= 1) return slutt();
+    el.textContent = fmt(Math.round(til * (1 - (1 - x) ** 3)));
+    requestAnimationFrame(steg);
+  };
+  requestAnimationFrame(steg); setTimeout(slutt, ms + 100);
+}

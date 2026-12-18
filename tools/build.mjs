@@ -7,6 +7,7 @@ import { OMRADER, LANDSDEL, VISNING, iNavn } from '../data/omrader-def.mjs';
 import { project } from './proj.mjs';
 import { SPORSMAL } from '../data/test.mjs';
 import { VIEWBOX, FYLKER, NABO } from '../site/js/norge.js';
+import { lagSpillfil, forsideBody, nordSorSide, frittSide } from './sider/spill.mjs';
 
 const exists = (p) => access(p).then(() => true, () => false);
 const cfg = await readFile('site/js/config.js', 'utf8');
@@ -39,6 +40,8 @@ const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<
 const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4h24a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H19l-8 7v-7H8a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#ffc23d"/><g stroke="#0f4c5c" stroke-width="2.6" stroke-linecap="round"><path d="M12 14v6"/><path d="M17 10v14"/><path d="M22 12v10"/><path d="M27 15v4"/></g></svg>`;
 const PLAY = `<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/></svg>`;
 
+const MENY = `<a href="/nord-sor/">Nord eller sør?</a><a href="/fritt-spill/">Fritt spill</a><a href="/test/">Dialekttest</a><a href="/dialekt/">Dialekter</a><a href="/arkiv/">Arkiv</a><a href="/om/">Om</a>`;
+
 function layout({ title, description, canonical, body, jsonld, scripts = '', noindex = false, image }) {
   const img = BASE + (image || '/og.png');
   return `<!doctype html>
@@ -64,18 +67,20 @@ ${noindex || NOINDEX ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/spill.css">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 ${GOAT ? `<script data-goatcounter="https://${GOAT}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>` : ''}
 </head>
 <body>
 <header class="topp"><div class="indre">
 <a class="logo" href="/">${LOGO}<span>${NAVN}</span></a>
-<nav><a href="/test/">Test</a><a href="/dialekt/">Dialekter</a><a href="/arkiv/">Arkiv</a><a href="/om/">Om</a></nav>
+<nav class="bred">${MENY}</nav>
+<details class="meny"><summary>Meny</summary><nav><a href="/">Dagens runde</a>${MENY}</nav></details>
 </div></header>
 ${body}
 <footer class="bunn"><div class="indre">
 <p>${NAVN} er et gratis daglig dialektspill. Lydklippene er spontantale fra NB Tale, Språkbanken ved Nasjonalbiblioteket (CC0). Kart: © Kartverket (CC BY 4.0).</p>
-<p><a href="/test/">Dialekttesten</a> · <a href="/om/">Om spillet</a> · <a href="/personvern/">Personvern</a> · <a href="/dialekt/">Dialekter i Norge</a> · <a href="/arkiv/">Arkiv</a></p>
+<p><a href="/nord-sor/">Nord eller sør?</a> · <a href="/fritt-spill/">Fritt spill</a> · <a href="/test/">Dialekttesten</a> · <a href="/om/">Om spillet</a> · <a href="/personvern/">Personvern</a> · <a href="/dialekt/">Dialekter i Norge</a> · <a href="/arkiv/">Arkiv</a></p>
 </div></footer>
 ${scripts}
 </body>
@@ -137,11 +142,14 @@ for (let n = 1; n <= maxDay; n++) {
   const data = { n, date: dateOf(n), klipp: [] };
   for (const k of list) {
     const o = omr.get(k.omr);
-    data.klipp.push({ id: k.id, mp3: BP + (await lyd(k.id)), sek: k.sek, omr: k.omr, omrNavn: o.navn, omrI: iNavn(o), kort: kortNavn(o), kommune: k.kommune, kommuneVis: kommuneVis(k.kommune), lat: k.lat, lon: k.lon, tekst: k.tekst });
+    data.klipp.push({ id: k.id, mp3: BP + (await lyd(k.id)), sek: k.sek, land: o.land, omr: k.omr, omrNavn: o.navn, omrI: iNavn(o), kort: kortNavn(o), kommune: k.kommune, kommuneVis: kommuneVis(k.kommune), lat: k.lat, lon: k.lon, tekst: k.tekst });
     if (n < todayN) published.push({ ...k, day: n });
   }
   await write(`data/dag/${n}.json`, JSON.stringify(data));
 }
+
+// klipp fra tidligere dager, til Nord eller sør?, Fritt spill og statistikken
+await write('data/spill.json', JSON.stringify(lagSpillfil({ published, schedule, todayN, BP })));
 
 // delingssider per dag: /dag/N/ sender spilleren videre til riktig dag
 for (let n = 1; n <= maxDay; n++) {
@@ -151,47 +159,25 @@ for (let n = 1; n <= maxDay; n++) {
     description: 'Hør fem ekte nordmenn snakke, og gjett hvor i landet de kommer fra. Gratis dialektspill, uten innlogging.',
     canonical: `/dag/${n}/`, noindex: true,
     body: `<main class="tekst"><h1>${NAVN} #${n}</h1><p class="ingress">Fem stemmer fra hele Norge. Hvor kommer de fra?</p><p><a class="knapp hoved" href="${target}">Spill ${NAVN} #${n}</a></p></main>
-<script type="module">import { dayNumber } from '${BP}/js/dag.js'; const n = ${n}; location.replace(n >= dayNumber() ? '${BP}/' : '${BP}${target}');</script>`,
+<script type="module">import { dayNumber } from '${BP}/js/dag.js'; import { malForDag } from '${BP}/js/logikk.js'; location.replace(malForDag(${n}, dayNumber(), location.hash, '${BP}'));</script>`,
   }));
 }
 
 // forsiden = spillet
-const gameBody = `<main>
-<div class="spillhode"><h1>${NAVN} <span id="dagnr"></span></h1><span class="dato" id="dato"></span><span class="merke" id="arkivmerke" hidden>Arkiv</span><span class="poeng"><span id="runde"></span> · <b id="poengsum">0</b> poeng</span></div>
-<div class="prikker" id="prikker"></div>
-<div id="spill" data-fase="laster">
- <div class="spillflate">
-  <div class="venstre">
-   <div class="kort lydkort" id="spiller">
-    <div class="lyd"><button class="spillerknapp" id="spill-av" aria-label="Spill av klippet">${PLAY}</button>
-     <div class="lydtekst"><b>Hvor kommer hen fra?</b><span id="lydstatus">Trykk for å høre hvem som snakker</span>
-      <div class="boelger" aria-hidden="true">${'<i></i>'.repeat(16)}</div><span class="liten" id="lengde"></span></div></div>
-   </div>
-   <div id="fasit" class="kort fasitkort" hidden><div id="fasit-innhold"></div><button id="neste">Neste stemme →</button></div>
-   <div id="sammendrag" hidden></div>
-  </div>
-  <div>
-   <div class="kort kartboks"><div id="kart"></div>
-    <div class="kartknapper"><button id="zoom-inn" aria-label="Zoom inn">+</button><button id="zoom-ut" aria-label="Zoom ut">−</button><button id="zoom-hele" aria-label="Vis hele Norge">⤢</button></div>
-    <span class="kartinfo">Trykk for å sette nål</span></div>
-   <div class="handling"><button id="gjett" disabled>Trykk på kartet der du tror hen kommer fra</button></div>
-  </div>
- </div>
-</div>
-<section class="slik tekst">
-<h2>Slik spiller du ${NAVN}</h2>
-<p>Hver dag får alle de samme fem lydklippene. Det er ekte nordmenn som forteller om sommerferien, hobbyer eller hverdagen – på sin egen dialekt. Lytt så mange ganger du vil, og trykk på kartet der du tror personen kommer fra. Jo nærmere du treffer hjemkommunen, jo flere poeng får du: opptil 5 000 per klipp og 25 000 per dag.</p>
-<p>Del resultatet med familien uten å avsløre svarene, og kom tilbake i morgen for fem nye stemmer. Lurer du på hva som skiller dialektene? Se <a href="/dialekt/">dialektene i Norge</a> med lydeksempler og kjennetegn.</p>
-</section>
-</main>`;
 await write('index.html', layout({
   title: `${NAVN} – daglig dialektspill: hør stemmen, gjett hvor i Norge`,
   description: 'Hør fem korte klipp av ekte nordmenn hver dag, og trykk på kartet der du tror de kommer fra. Gratis dialektquiz, uten innlogging.',
-  canonical: '/', body: gameBody,
+  canonical: '/', body: forsideBody({ NAVN, PLAY }),
   jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: NAVN, url: BASE + '/', applicationCategory: 'GameApplication', operatingSystem: 'Alle', inLanguage: 'nb', offers: { '@type': 'Offer', price: '0', priceCurrency: 'NOK' }, description: 'Daglig dialektspill: hør fem nordmenn snakke og gjett hvor i Norge de kommer fra.' },
   scripts: `<script type="module" src="/js/app.js"></script>`,
 }));
 urls.push(['/', 'daily']);
+
+// flere moduser: Nord eller sør? og Fritt spill
+for (const side of [nordSorSide, frittSide].map((f) => f({ NAVN, PLAY, BASE }))) {
+  await write(`${side.canonical.slice(1)}index.html`, layout(side));
+  urls.push([side.canonical, 'weekly']);
+}
 
 // ---------- dialektsider ----------
 const lyttScript = '<script type="module" src="/js/lytt.js"></script>';
@@ -297,9 +283,11 @@ await write('arkiv/index.html', layout({
   description: `Gikk du glipp av en dag? Spill alle tidligere runder av ${NAVN}.`,
   canonical: '/arkiv/',
   body: `<main class="tekst"><h1>Arkiv</h1><p class="ingress">Spill tidligere dager. Arkivspill teller ikke på dager på rad.</p>
+<section class="kort statistikk" id="arkivstatistikk" hidden></section>
 <ul class="dagsliste">${days.map((n) => `<li><a href="/?dag=${n}">${NAVN} #${n}</a><span class="liten">${dateNo(dateOf(n))}</span><span class="ok" data-dag="${n}"></span></li>`).join('') || '<li>Arkivet fylles opp fra og med i morgen.</li>'}</ul>
 <script>document.querySelectorAll('[data-dag]').forEach(function(e){try{var s=JSON.parse(localStorage.getItem('kd:dag:'+e.dataset.dag)||'null');if(s&&s.guesses&&s.guesses.length>=5){var t=s.guesses.reduce(function(a,g){return a+g.p},0);e.textContent='✓ '+t.toLocaleString('nb-NO')+' poeng'}}catch(x){}})</script>
 ${playCta}</main>`,
+  scripts: '<script type="module" src="/js/statistikk.js"></script>',
 }));
 urls.push(['/arkiv/', 'daily']);
 
@@ -332,8 +320,9 @@ await write('personvern/index.html', layout({
   canonical: '/personvern/',
   body: `<main class="tekst"><h1>Personvern</h1>
 <p class="ingress">${NAVN} har ingen innlogging, ingen annonser og ingen informasjonskapsler (cookies) som sporer deg.</p>
-<h2>Det som lagres hos deg</h2><p>Resultatene dine og hvor mange dager på rad du har spilt, lagres bare i nettleseren din (localStorage). Det sendes ikke til oss. Du kan slette det ved å tømme nettstedsdataene i nettleseren.</p>
-<h2>Telling av besøk</h2><p>Vi teller sidevisninger med <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>. GoatCounter bruker ikke informasjonskapsler, lagrer ikke IP-adresser og sporer deg ikke på tvers av nettsteder. Vi ser bare samlede tall, for eksempel hvor mange som spilte i dag og hvilke sider som er mest besøkt.</p>
+<h2>Det som lagres hos deg</h2><p>Resultatene dine og hvor mange dager på rad du har spilt, lagres bare i nettleseren din (localStorage). Det samme gjelder rekordene i Nord eller sør? og Fritt spill, og poengsummen du skal slå hvis noen har utfordret deg. Statistikken din regnes ut på din egen enhet. Ingenting av dette sendes til oss. Du kan slette det ved å tømme nettstedsdataene i nettleseren.</p>
+<h2>Når du deler</h2><p>Lenken du deler, inneholder poengsummen din, men ikke navn eller andre opplysninger om deg. Resultatbildet lages på enheten din og lastes ikke opp til oss. Du velger selv hvem du sender det til.</p>
+<h2>Telling av besøk</h2><p>Vi teller sidevisninger med <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>. GoatCounter bruker ikke informasjonskapsler, lagrer ikke IP-adresser og sporer deg ikke på tvers av nettsteder. Vi ser bare samlede tall, for eksempel hvor mange som spilte i dag, hvor mange som delte, og hvilke sider som er mest besøkt.</p>
 <h2>Drift</h2><p>Nettstedet ligger på GitHub Pages. Som alle nettjenester logger GitHub tekniske opplysninger som IP-adresse når du henter sidene. Vi har ikke tilgang til disse loggene. Les mer i <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHubs personvernerklæring</a>.</p>
 <h2>Stemmene i spillet</h2><p>Lydklippene er hentet fra NB Tale, som Språkbanken ved Nasjonalbiblioteket har publisert fritt (CC0). Opptakene ble gjort i 2012–2015 for en åpen taledatabase. Vi viser aldri navn eller andre opplysninger om talerne, bare kommunen de oppga som hjemsted. Vi har lest gjennom alle transkripsjonene og utelatt klipp med personopplysninger.</p>
 <p>Kjenner du igjen din egen stemme og vil at klippet skal fjernes fra spillet? Si fra via <a href="https://github.com/neimenhalao/koredufra/issues" rel="noopener">GitHub-siden til prosjektet</a>, så fjerner vi det.</p>
