@@ -43,6 +43,9 @@ const PLAY = `<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="
 
 const MENY = `<a href="/nord-sor/">Nord eller sør?</a><a href="/fritt-spill/">Fritt spill</a><a href="/test/">Dialekttest</a><a href="/dialekt/">Dialekter</a><a href="/arkiv/">Arkiv</a><a href="/om/">Om</a>`;
 
+// GitHub Pages svarer av og til 503 på enkeltfiler. Skript og stilark som feiler, hentes på nytt opptil tre ganger.
+const LASTIGJEN = `<script>function lastIgjen(e){var n=+(e.dataset.n||0)+1,a=e.href?'href':'src',u=e[a].split('?')[0];if(n>3){if(a=='src'&&!document.getElementById('lastefeil'))document.querySelector('main').insertAdjacentHTML('afterbegin','<p class="kort melding" id="lastefeil" role="alert">Siden ble ikke lastet ferdig. <a href="">Last den på nytt</a></p>');return}setTimeout(function(){var k=document.createElement(e.tagName);if(a=='href')k.rel='stylesheet';else k.type='module';k.dataset.n=n;k.onerror=function(){lastIgjen(k)};k[a]=u+'?p='+n;e.after(k)},600*n)}</script>`;
+
 function layout({ title, description, canonical, body, jsonld, scripts = '', noindex = false, image, head = '' }) {
   const img = BASE + (image || '/og.png');
   return `<!doctype html>
@@ -67,8 +70,9 @@ ${noindex || NOINDEX ? '<meta name="robots" content="noindex">' : ''}
 <meta name="theme-color" content="#0f4c5c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/spill.css">
+${LASTIGJEN}
+<link rel="stylesheet" href="/css/style.css" onerror="lastIgjen(this)">
+<link rel="stylesheet" href="/css/spill.css" onerror="lastIgjen(this)">
 ${head}
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 ${GOAT ? `<script data-goatcounter="https://${GOAT}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>` : ''}
@@ -84,7 +88,7 @@ ${body}
 <p>${NAVN} er et gratis daglig dialektspill. Lydklippene er spontantale fra NB Tale, Språkbanken ved Nasjonalbiblioteket (CC0). Kart: © Kartverket (CC BY 4.0).</p>
 <p><a href="/nord-sor/">Nord eller sør?</a> · <a href="/fritt-spill/">Fritt spill</a> · <a href="/test/">Dialekttesten</a> · <a href="/om/">Om spillet</a> · <a href="/personvern/">Personvern</a> · <a href="/dialekt/">Dialekter i Norge</a> · <a href="/arkiv/">Arkiv</a></p>
 </div></footer>
-${scripts}
+${scripts.replace(/(<script type="module" src="[^"]+")>/g, '$1 onerror="lastIgjen(this)">')}
 </body>
 </html>`;
 }
@@ -319,4 +323,11 @@ if (BP) {
   const m = await readFile('dist/manifest.webmanifest', 'utf8');
   await writeFile('dist/manifest.webmanifest', m.replace(/"\//g, `"${BP}/`));
 }
+// Én skriptfil per spill i stedet for 14 små: færre filer som kan feile, og aldri blanding av gammel og ny kode.
+// Mangler esbuild eller feiler pakkingen, publiseres de løse filene, så dagens runde alltid kommer ut.
+try {
+  const { build } = await import('esbuild');
+  await build({ entryPoints: ['app', 'nordsor', 'fritt', 'test', 'lytt', 'statistikk'].map((n) => `dist/js/${n}.js`), outdir: 'dist/js', allowOverwrite: true, bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'error' });
+  console.log('Skriptene er pakket i én fil per side');
+} catch (e) { console.log(`::warning::Skriptene er ikke pakket (${e.message.split('\n')[0]}). Løse filer publiseres.`); }
 console.log(`Bygget ${TODAY} (dag ${todayN}): ${maxDay} dagsfiler, ${copied.size} lydfiler, ${published.length} publiserte klipp, ${OMRADER.length} dialektsider. Dager i plan: ${schedule.days.length} (buffer: ${schedule.days.length - todayN} dager etter i dag)`);

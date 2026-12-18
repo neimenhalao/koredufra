@@ -75,6 +75,7 @@ Kilde: **bare NB Tale modul 3** (spontantale), CC0, https://www.nb.no/sprakbanke
 - Klippene er valgt fra transkripsjonene; ingen har lyttet til dem. Avspilling, nivå og kutt er kontrollert maskinelt (normalisert til ca. −19 dBFS, kuttet i pauser). Første lytting på ekte telefon er backlogg 1.
 
 - **2026-12-18: stort løft.** Nytt resultat med deling, utfordringslenke og bilde, «Nord eller sør?» (`/nord-sor/`), «Fritt spill» (`/fritt-spill/`), statistikk, ny dialekttest med 20 spørsmål og delingssider (noindex). `ferdig` telles nå bare når runden fullføres, ikke når resultatet åpnes på nytt, så tallet kan ikke sammenlignes direkte med før.
+- **2026-12-18, tåler feil hos GitHub**: live svarte GitHub Pages 503 på `bilde.js`, og da stoppet hele spillet. Bygget pakker nå skriptene i én fil per side (esbuild; mangler det, publiseres løse filer). Skript og stilark prøves på nytt tre ganger (`lastIgjen` i `tools/build.mjs`), dagsdata to ganger (`hentJson`). Test feilen lokalt: `FEIL=js/app.js:2 node tools/serve.mjs 4331`.
 - **2026-12-18, kartet** (tilbakemelding fra eieren: bare storbyer og ingen hjelp): 718 stedsnavn som dukker opp når man zoomer, fylkesnavn, «nær …» ved nåla, navn også i fasiten, og zoomknapper nede til høyre.
   - Samme kveld: tre nivåer (ti storbyer i fet skrift, kjente byer, dempede småsteder) og færre navn om gangen (`STIL` og `antallVed` i `site/js/sted.js`). OpenStreetMap-fliser er vurdert og valgt bort: rotete med veier og småsteder, liten kontroll over navnene, og spillernes IP-adresser ville gått til en ekstern tjeneste.
 

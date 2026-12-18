@@ -51,6 +51,7 @@ export class Runde {
   spillAv() {
     const a = this.audio;
     if (!a.paused) { a.pause(); return; }
+    if (a.error) a.load(); // etter en nettfeil må fila hentes på nytt
     if (a.ended) a.currentTime = 0;
     a.play().catch(() => { $('#lydstatus').textContent = 'Trykk på knappen for å spille av'; });
     this.onSpill?.();

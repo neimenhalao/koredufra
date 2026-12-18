@@ -1,7 +1,7 @@
 // Kor e du frå? – dagens spill og arkivdager
 import { BASE } from './config.js';
 import { dayNumber } from './dag.js';
-import { $, store, track, lesDag, videreKort, tellOpp } from './felles.js';
+import { $, store, track, lesDag, hentJson, videreKort, tellOpp } from './felles.js';
 import { fmt, sum, tittel, duell, delingstekst, lesUtfordring, sekTilMidnatt, klokke, MAKS } from './logikk.js';
 import { Runde } from './runde.js';
 import { deleknapper, bindDeling, tilResultat } from './deling.js';
@@ -19,9 +19,7 @@ let state, runde;
 async function init() {
   let day;
   try {
-    const res = await fetch(`${BASE}/data/dag/${dayN}.json`, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(res.status);
-    day = await res.json();
+    day = await hentJson(`${BASE}/data/dag/${dayN}.json`);
   } catch {
     $('#spill').innerHTML = `<div class="kort melding"><h2>Dagens klipp er ikke klare ennå</h2><p>Prøv igjen om litt.</p></div>`;
     return;

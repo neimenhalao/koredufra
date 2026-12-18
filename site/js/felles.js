@@ -30,10 +30,19 @@ export function track(name, forsok = 20) {
 export const lesDag = (n) => { const v = store.get(`kd:dag:${n}`, null); return { ...(v && typeof v === 'object' && !Array.isArray(v) ? v : {}), guesses: gyldigeGjett(v) }; };
 export const erSpilt = (n) => lesDag(n).guesses.length >= 5;
 
+// Henter JSON. Nettfeil og 5xx fra GitHub Pages er forbigående, så de prøves på nytt to ganger. 404 gjør ikke det.
+export async function hentJson(url, forsok = 3, pause = 500) {
+  for (let i = 1; ; i++) {
+    let r;
+    try { r = await fetch(url, { cache: 'no-cache' }); if (r.ok) return await r.json(); } catch (e) { if (i >= forsok) throw e; }
+    if (r && !r.ok && (r.status < 500 || i >= forsok)) throw new Error(r.status);
+    await new Promise((ok) => setTimeout(ok, pause * i));
+  }
+}
+
 let spillfil;
 // Klipp fra tidligere dager (bygges av tools/sider/spill.mjs)
-export const hentSpillfil = () => (spillfil ||= fetch(`${BASE}/data/spill.json`, { cache: 'no-cache' })
-  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+export const hentSpillfil = () => (spillfil ||= hentJson(`${BASE}/data/spill.json`)
   .catch((e) => { spillfil = null; throw e; }));
 
 // Valgene rett under et resultat. her: 'dag' (da er dag runden som vises), 'nordsor' eller 'fritt'

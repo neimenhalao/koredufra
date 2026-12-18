@@ -133,3 +133,16 @@ test('de åtte største byene vises alltid i oversikten på mobil', async () => 
     for (const by of ['Oslo', 'Bergen', 'Trondheim', 'Stavanger', 'Kristiansand', 'Tromsø', 'Bodø', 'Ålesund']) assert.ok(navn.includes(by), `${by} mangler ved ${s}`);
   }
 });
+
+test('hentJson prøver på nytt ved 503 og nettfeil, men ikke ved 404', async () => {
+  const { hentJson } = await import('../site/js/felles.js');
+  const ekte = globalThis.fetch;
+  const kjor = async (svar) => { let n = 0; globalThis.fetch = async () => { const s = svar[Math.min(n++, svar.length - 1)]; if (s === 'nett') throw new TypeError('nett'); return { ok: s === 200, status: s, json: async () => 'data' }; }; const ut = await hentJson('x', 3, 1).catch((e) => 'feil ' + e.message); return [ut, n]; };
+  try {
+    assert.deepEqual(await kjor([503, 200]), ['data', 2]);
+    assert.deepEqual(await kjor(['nett', 503, 200]), ['data', 3]);
+    assert.deepEqual(await kjor([404]), ['feil 404', 1]);
+    assert.deepEqual(await kjor([503]), ['feil 503', 3]);
+    assert.deepEqual(await kjor(['nett']), ['feil nett', 3]);
+  } finally { globalThis.fetch = ekte; }
+});

@@ -21,6 +21,7 @@ const rekord = () => store.get('kd:nordsor', {}).rekord || 0;
 function spill(i, begge = false) {
   if (na === i && !audio.paused && !begge) { audio.pause(); return; }
   if (na !== i || begge || audio.ended) { if (na !== i) { audio.src = par[i].mp3; na = i; } audio.currentTime = 0; }
+  if (audio.error) audio.load(); // etter en nettfeil må fila hentes på nytt
   kjede = begge;
   if (!startet) { startet = true; track('nordsor-start'); }
   audio.play().catch((e) => { if (e?.name !== 'AbortError') lydfeil(); });
