@@ -71,11 +71,11 @@ ${hylle(s.slug)}
 });
 
 export const oversiktSide = ({ NAVN, BASE }) => ({
-  title: `${ANTALL} gratis spill om Norge og dialekter | ${NAVN}`,
-  description: `${ANTALL} korte spill om Norge: dialekter, stedsnavn, fjell, øyer, kommuner og gamle bilder. Spill alene eller mot en venn på samme mobil. Gratis.`,
+  title: `Dialekt-spill og Norge-quiz: ${ANTALL} gratis spill | ${NAVN}`,
+  description: `Gjett dialekten, eller prøv ${ANTALL} korte spill om Norge: dialekter, stedsnavn, fjell, øyer, kommuner og gamle bilder. Spill alene eller mot en venn på samme mobil. Gratis.`,
   canonical: '/spill/', verden: verden('dagens'),
   jsonld: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Spill om Norge', itemListElement: ALLE.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.navn, url: `${BASE}${adr(s)}` })) },
   body: `<main class="spillside fl-side"><h1>${ANTALL} korte spill om Norge</h1>
 <p>Alle er gratis og uten innlogging, og de fleste tar bare et par minutter. I nesten alle kan du utfordre andre med en lenke eller spille mot hverandre på samme mobil.</p>
-<h2>Hør dialektene</h2>${kort(LYD)}<h2>Steder, fjell og folk</h2>${kort(S)}</main>`,
+<h2>Dialekt-spill: hør stemmen og gjett</h2>${kort(LYD)}<h2>Steder, fjell og folk</h2>${kort(S)}</main>`,
 });

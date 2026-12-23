@@ -99,6 +99,15 @@ Neste mottrekk (øverst = først):
 - [x] **Tittel som svarer på Østfold-siden** (bygget 18.12) (tykk l, kjente ord, lydeksempel), og nevn Sarpsborg, Fredrikstad, Halden og Moss i egne avsnitt: «sarpsborg dialekt» og «halden dialekt» har visninger.
 - [x] **Del Vestfold og Telemark i egne seksjoner** (bygget 18.12) med hver sin H2, siden folk søker dem hver for seg.
 
+### 2026-12-23
+Snittplass 6,2 (7,5 for ti dager siden). 20–37 klikk om dagen fra Google 18.–21.12, mot 0–8 før toppen. Kjerneoppdateringen (2.–18.12) har ikke rammet oss.
+| Søk (siste 7 dager) | Visn. / klikk | Plass (SC) | Plass i Google 23.12 | Over oss |
+|---|---|---|---|---|
+| hvor er jeg fra dialekt spill | 734 / 55 | 3,3 | **2** (også 6) | hvorerjegfra.no |
+| gjett dialekten | 110 / 4 | 7,1 | **6** (ikke blant de 7 første 18.12) | Kart i skolen, Nationen, NRK TV, hvorerjegfra.no, VG |
+| dialekt spill | få | – | ikke blant de 9 første | Kart i skolen, hvorerjegfra.no, ordkongen.no, spraksafari.no |
+- **Gjort 23.12:** `/spill/` har fått «Dialekt-spill» og «Gjett dialekten» i tittel, beskrivelse og H2. Mål «dialekt spill» 2027-01-04.
+
 ### 2026-12-18: toppen 17.12 (COO)
 - **891 «besøk» i GoatCounter 17.12 er ca. 120 besøk på forsiden.** Resten er mest hendelser: hver hele runde gir 7 (spill-av, gjett-1..5, ferdig). 18.12 til kl. 17.39: 157 (20 på forsiden).
 - **Årsak:** folk googler et annet spill, «Dialektgjetteren – Hvor er jeg fra?» (hvorerjegfra.no, Raven Labs AS, delt på Reddit og LinkedIn). Search Console siste 24 timer: «hvor er jeg fra dialekt spill» 440 visninger, 42 klikk, plass 2,2. Totalt 80 klikk og 636 visninger, mot 0–8 klikk per dag før.
