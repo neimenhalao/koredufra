@@ -92,12 +92,25 @@ Kilde: **bare NB Tale modul 3** (spontantale), CC0, https://www.nb.no/sprakbanke
 
 ## Kamp om synlighet
 Neste mottrekk (øverst = først):
+- [ ] **Ta tilbake «hvor er jeg fra dialekt spill»** (28.12: borte fra de 8 øverste, var nr. 2 den 23.12): skriv spørsmålet «Hvor er stemmen fra?» og «gratis, uten innlogging» synlig i ingressen på forsiden. Ikke bruk konkurrentens navn, og ikke rør tittelen, som virker på «dialektspill».
+- [ ] **«dialekt spill» (to ord):** lenk fra forsiden til /spill/ med teksten «dialekt-spill». Måles 2027-01-04 (tittelen på /spill/ ble endret 23.12).
 - [x] **Flere dagsrunder** (2026-12-18): 27 nye, til og med dag 68 = 2. februar 2027. NB Tale er nå brukt opp.
 - [ ] **Ny kilde til stemmer før 3. januar 2027** (da er bufferen under 30 dager). Se backlogg 4. Trenger avgjørelse fra eieren.
 - [x] **Bedre deling og mer å gjøre etter fasiten** (bygd 2026-12-18): utfordringslenke, delingsbilde, titler, Nord eller sør?, Fritt spill og statistikk. Mål: andel som deler (3 av 103 før), `utfordret`, og hvor mange som starter en ny modus. Prøv deling og lyd på en ekte iPhone.
 - [x] **Egen Finnmark-tekst** (bygget 18.12)**:** tittel og H1 med «Finnmark dialekt», svaret i første setning, spørsmål og svar. Vi er ikke blant de 8 første på «finnmark dialekt» 14.12, selv om Search Console sier plass 8,2.
 - [x] **Tittel som svarer på Østfold-siden** (bygget 18.12) (tykk l, kjente ord, lydeksempel), og nevn Sarpsborg, Fredrikstad, Halden og Moss i egne avsnitt: «sarpsborg dialekt» og «halden dialekt» har visninger.
 - [x] **Del Vestfold og Telemark i egne seksjoner** (bygget 18.12) med hver sin H2, siden folk søker dem hver for seg.
+
+### 2026-12-28
+Search Console siste 7 dager (20.–26.12). Google søkt 28.12 uten personlig tilpasning (norske søk fra Bergen, engelske med gl=us). Snittplass 6,2 (som 23.12).
+| Søk | Visn. / klikk (7 d) | Plass (SC) | Plass i Google 28.12 | Over oss |
+|---|---|---|---|---|
+| hvor er jeg fra dialekt spill | se 28 d: 771 / 59 | 3,4 (28 d) | **ikke blant de 8 første** (2 den 23.12) | hvorerjegfra.no (1 og 3), kode24, dialectdetective.com, Kart i skolen, ordkongen.no |
+| gjett dialekten | se 28 d: 170 / 5 | 7,0 (28 d) | **5** (6 den 23.12) | Kart i skolen, hvorerjegfra.no, Nationen, NRK TV |
+| dialekt spill | få | – | ikke blant de 8 første | hvorerjegfra.no, Kart i skolen, ordkongen.no, spraksafari.no |
+| østfold dialekt | se 28 d: 50 / 0 | 9,7 (28 d) | ikke blant de 7 første (6 den 14.12) | SNL, sarpjazz.no, Språkrådet, Morgenbladet, NRK |
+- **Ny konkurrent på to søk:** dialectdetective.com/no. hvorerjegfra.no har også fått omtale i kode24. Ingen ny kartlegging, de er kartlagt 18.12.
+- **Målt 28.12 (GoatCounter 19.–27.12, 9 dager):** 200 besøk på forsiden, 138 startet dagens runde, 120 fullførte (87 %). Nye spill: «Hvor ligger det?» 35 starter / 28 fullført, dialektord 20 starter, ekte eller oppdiktet 20, duell 16 startet / 10 ferdig / 1 delt, fritt spill 15, nord eller sør 14. `utfordret` 2. Delt: 2 av 120 fullførte (3 av 103 før). Den nye delingen har altså ikke hjulpet.
 
 ### 2026-12-23
 Snittplass 6,2 (7,5 for ti dager siden). 20–37 klikk om dagen fra Google 18.–21.12, mot 0–8 før toppen. Kjerneoppdateringen (2.–18.12) har ikke rammet oss.
