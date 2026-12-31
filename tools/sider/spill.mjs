@@ -49,6 +49,7 @@ ${hylle('')}
 <p class="utfordret" id="utfordret" hidden></p>
 ${hode(`${NAVN} <span id="dagnr"></span>`, '<span class="dato" id="dato"></span><span class="merke" id="arkivmerke" hidden>Arkiv</span><span class="poeng"><span class="rundetekst"><span id="runde"></span> · </span><b id="poengsum">0</b> poeng</span>')}
 <div class="prikker" id="prikker"></div>
+<p class="forsideingress"><b>Hvor er stemmen fra?</b> Gjett på kartet, gratis, uten innlogging. Se flere <a href="/spill/">dialekt-spill</a>.</p>
 ${spillflate(PLAY)}
 <section class="flere"><h2>${ANTALL} spill om Norge</h2>${spillkort('')}</section>
 <section class="slik tekst">
