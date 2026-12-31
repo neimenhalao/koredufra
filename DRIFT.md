@@ -92,8 +92,8 @@ Kilde: **bare NB Tale modul 3** (spontantale), CC0, https://www.nb.no/sprakbanke
 
 ## Kamp om synlighet
 Neste mottrekk (øverst = først):
-- [ ] **Ta tilbake «hvor er jeg fra dialekt spill»** (28.12: borte fra de 8 øverste, var nr. 2 den 23.12): skriv spørsmålet «Hvor er stemmen fra?» og «gratis, uten innlogging» synlig i ingressen på forsiden. Ikke bruk konkurrentens navn, og ikke rør tittelen, som virker på «dialektspill».
-- [ ] **«dialekt spill» (to ord):** lenk fra forsiden til /spill/ med teksten «dialekt-spill». Måles 2027-01-04 (tittelen på /spill/ ble endret 23.12).
+- [x] **Ta tilbake «hvor er jeg fra dialekt spill»** (28.12: borte fra de 8 øverste, var nr. 2 den 23.12): skriv spørsmålet «Hvor er stemmen fra?» og «gratis, uten innlogging» synlig i ingressen på forsiden. Ikke bruk konkurrentens navn, og ikke rør tittelen, som virker på «dialektspill». **Gjort 2026-12-31 (4891d97):** ingress over lydkortet, skjult på mobil etter første gjett. Måles mandag 2027-01-11. Utgangspunkt: plass 3,4 siste 28 dager, ikke blant de 8 første i Google 28.12.
+- [x] **«dialekt spill» (to ord):** lenk fra forsiden til /spill/ med teksten «dialekt-spill». Måles 2027-01-04 (tittelen på /spill/ ble endret 23.12). **Lenken gjort 2026-12-31 (4891d97):** står i ingressen på forsiden. Lenken måles mandag 2027-01-11. Utgangspunkt: ikke blant de 8 første i Google 28.12.
 - [x] **Flere dagsrunder** (2026-12-18): 27 nye, til og med dag 68 = 2. februar 2027. NB Tale er nå brukt opp.
 - [ ] **Ny kilde til stemmer før 3. januar 2027** (da er bufferen under 30 dager). Se backlogg 4. Trenger avgjørelse fra eieren.
 - [x] **Bedre deling og mer å gjøre etter fasiten** (bygd 2026-12-18): utfordringslenke, delingsbilde, titler, Nord eller sør?, Fritt spill og statistikk. Mål: andel som deler (3 av 103 før), `utfordret`, og hvor mange som starter en ny modus. Prøv deling og lyd på en ekte iPhone.
